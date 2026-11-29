@@ -5,7 +5,7 @@ description: Use when building, changing or reviewing any user-facing product su
 
 # Produkt-Regelwerk
 
-Verbindliche Regeln für Bedienbarkeit, Webdesign, Conversion, Retention und Launch, branchenübergreifend für Apps, SaaS, Shops und Websites. Ersetzt `ux-regelwerk` und übernimmt alle seine Regeln. Gebündelt aus `ux-details-audit`, `emil-design-eng`, `apple-design`, `accessibility` (WCAG 2.2), Vercels Web Interface Guidelines, `signup`, `onboarding`, `review-animations`, `motion-design`, `break-ui`, `mobile-native`, 27 ausgewerteten Instagram-Reels (aus 460 gespeicherten Posts) und einer Recherche in Primärquellen (Baymard, NN/g, W3C, web.dev, Stripe, Duolingo, RIS, EUR-Lex; Rechtsstand AT/EU 15.11.2026, gegengeprüft).
+Verbindliche Regeln für Bedienbarkeit, Webdesign, Conversion, Retention und Launch, branchenübergreifend für Apps, SaaS, Shops und Websites. Ersetzt `ux-regelwerk` und übernimmt alle seine Regeln. Gebündelt aus `ux-details-audit`, `emil-design-eng`, `apple-design`, `accessibility` (WCAG 2.2), Vercels Web Interface Guidelines, `signup`, `onboarding`, `review-animations`, `motion-design`, `break-ui`, `mobile-native`, 39 ausgewerteten Instagram-Reels (aus 486 gespeicherten Posts, zuletzt 29.11.2026) und einer Recherche in Primärquellen (Baymard, NN/g, W3C, web.dev, Stripe, Duolingo, RIS, EUR-Lex; Rechtsstand AT/EU 15.11.2026, gegengeprüft).
 
 **Kernprinzip 1: Eine Regel gilt erst als erfüllt, wenn sie im laufenden Produkt nachweisbar ist.** Geschriebener Code, ein importiertes Paket oder ein CSS-Property ist kein Beleg. Die meisten Fehler entstehen, weil ein Zustand (Laden, Leer, Fehler, Doppeltap, langer Name, Tastatur offen, Zahlung abgelehnt, Kündigung) beim Bauen nie angesehen wurde.
 
@@ -41,7 +41,7 @@ Bedienbarkeit gilt immer. Die übrigen Domänen kommen dazu, sobald der Auftrag 
 
 **Formulare**
 - FO1 K: Sichtbares Label über jedem Feld. FO2 H: Fehler erst beim Verlassen, dann live. FO3/FO4 H: Fehler am Feld mit Lösung, Submit springt nicht.
-- FO5 K: Codes, PLZ, Telefon, Karten nie `type="number"`. FO7 H: richtige Tastatur und `autocomplete`. FO13 H: Eingaben überleben Fehler.
+- FO5 K: Codes, PLZ, Telefon, Karten nie `type="number"`. FO7 H: richtige Tastatur und `autocomplete`. FO13 H: Eingaben überleben Fehler. FO17 H: Upload mit Dragover, echtem Fortschritt, Retry, Vorschau.
 
 **Touch, Navigation, Laden, Extremfälle**
 - T1 K: Trefferfläche 44 × 44 pt bzw. 48 dp (Untergrenze 24 × 24). T3/T4 H: Safe Areas, `dvh`/`svh` statt `100vh`.
@@ -56,7 +56,7 @@ Bedienbarkeit gilt immer. Die übrigen Domänen kommen dazu, sobald der Auftrag 
 - WD1/WD3 H: Zeilen 45 bis 90 Zeichen, Text ≥ 16 px in `rem`. WD9 M: weder reines Schwarz noch reines Weiß als Textfläche. WD10/11 H: Dark Mode als eigene Palette, ohne Flash.
 - WD15 H: ein H1, lückenlose Überschriften, H1 sagt was und für wen. WD19/WD20 H: Hero beantwortet in 5 s was, für wen, welcher Nutzen; ein konkreter primärer CTA.
 - WD22 H: Desktop-Navigation sichtbar. WD25 H: LCP ≤ 2,5 s, CLS ≤ 0,1, Seite < 1,5 MB. WD29 H: Platz für deutschen Text, Buttons stapeln statt kürzen. WD31 H: `39,99 €` über `Intl`.
-- LA1 K: echte 404. LA2 bis LA5 H: Title, Description, OG-Bild, Favicon, robots/Sitemap. LA7 K: Impressum und Datenschutz im Footer (Inhalt über `legal-at`).
+- LA1 K: echte 404. LA2 bis LA5 H: Title, Description, OG-Bild, Favicon, robots/Sitemap. LA7 K: Impressum und Datenschutz im Footer (Inhalt über `legal-at`). WD32 H: Anfrageformular kurz, eine Frage pro Schritt.
 
 **Conversion**
 - CV1 K: Bestell-Button "zahlungspflichtig bestellen" oder gleichartig eindeutig. CV2 K: Gesamtpreis und Abo-Bedingungen direkt darüber.
@@ -170,4 +170,4 @@ Für Tiefe in einem Teilgebiet zusätzlich laden, falls installiert: `ux-details
 - `references/verifikation.md`: Start, agentfenster-Ablauf, Mess-Skripte, Extremdaten, Domänen-Prüfungen
 - `references/widersprueche.md`: W1 bis W21, welche Quelle wo nachgibt
 - `references/mythen.md`: Y1 bis Y17, Behauptungen, die nicht als Regel gelten
-- `references/quellen.md`: Skill-Kürzel, Reels R01 bis R42 mit Post-Code, Primärquellen
+- `references/quellen.md`: Skill-Kürzel, Reels R01 bis R54 mit Post-Code, Primärquellen

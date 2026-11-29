@@ -112,6 +112,10 @@ Quelle: NNG Comparison Tables, CV2.
 **CV30 (M) IKEA-Effekt nutzen, wo das Produkt konfigurierbar ist:** Nutzer stellen ihr Angebot selbst zusammen (Konfigurator mit Maßen, Material, Farbe, Live-Preis), statt ein fertiges Angebot zu bekommen. Der Effekt wirkt nur, wenn der Nutzer fertig wird: wenige Schritte, Zwischenstand gespeichert, Preis jederzeit sichtbar.
 Quelle: Norton, Mochon, Ariely 2012 (Bereitschaft zu zahlen +63 % bei selbst aufgebauter IKEA-Box), R27.
 
+**CV34 (M) Planreihe mit Anker und klarer Empfehlung.** Drei Pläne sind die Regel; der Plan, auf dem die meisten landen sollen, ist hervorgehoben und als "Empfohlen" markiert ("Beliebteste Wahl" nur, wenn es nach Verkaufszahlen stimmt, CV14). Der Preisabstand zum nächsthöheren Plan ist so gewählt, dass das Upgrade sichtbar lohnt (Decoy-Effekt); jeder Plan muss dabei für eine echte Zielgruppe sinnvoll sein, kein Scheinplan. Was ein günstigerer Plan nicht enthält, steht ausgegraut in der Zeile, statt zu fehlen. Jahrespreis darf als Monatsbetrag mit Ersparnis daneben stehen, wenn der Jahresgesamtbetrag gleich gut sichtbar ist (CV29).
+Prüfen: Lässt sich in 3 s sagen, welcher Plan empfohlen ist? Steht bei Monatsumrechnung der Jahresbetrag daneben? Ist "Beliebteste" belegbar?
+Quelle: R52, Ariely (Economist-Abo), CV29, UWG § 2 (Irreführung).
+
 ---
 
 ## CV-D. Nach dem Kauf

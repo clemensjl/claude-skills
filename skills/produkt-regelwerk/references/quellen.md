@@ -47,8 +47,22 @@ Kurzcode = Instagram-Post `instagram.com/p/<code>/`. Reels sind Anlass, nicht Be
 | R39 | DfhabhTNW1- | harting.pascal | H1 und Überschriften-Hierarchie |
 | R41 | DfSOWtfBSBa | buildwithnico | Bilder über 1 MB, Lazy Loading, Lighthouse |
 | R42 | DdcbiG5AUjd | moneymindnews | Abo-Preis sinkt mit Treue (Idee ohne Daten) |
+| R43 | DgPWL12I4eM | theglidestudio | Zeile löschen: ausblenden, Rest rückt nach, Undo |
+| R44 | DgDlMjfhNhc | theglidestudio | Push-Abfrage: warten, Nutzen nennen, eigene Karte zuerst |
+| R45 | DaVf7YVKkwc | mattxwebb | Kontaktformular durch Eine-Frage-pro-Schritt-Anfrage ersetzen |
+| R46 | DgL50yjRL8G | buildercult | Endowed Progress: Fortschrittsbalken nie bei null |
+| R47 | DgKTVnOyUyA | arshan.adili | Missbrauchs-Testfälle (Doppeltap, zwei Tabs, Zukunftsdatum, 10-GB-Upload) |
+| R48 | Df5UFrADYCN | designmotionhq | Notification-Badge: 99+, Punkt vs. Zahl, beim Öffnen weg |
+| R49 | Df2asmwDvzX | designmotionhq | Datei-Upload: Dragover, echter Fortschritt, Retry, Vorschau |
+| R50 | Df2jIVJxcTM | charles.unemployed | Animationsregeln: Stepper-Richtung, Shake, interpolate-size, Theme-Wechsel, Tooltip-Verzögerung |
+| R51 | Df3Oi9Atj63 | theecommguy | 10 Details: Tabellenziffern, optische Mitte, Radien, Schatten, Scroll-Kanten |
+| R52 | Df8IEdknIY9 | brochbuilds | Decoy-Effekt, Empfohlen-Plan, Jahrespreis als Monatsbetrag |
+| R53 | Df2XnVoSm4b | ahmadw.ai | App-Store-Review: 8 Ablehnungsgründe |
+| R54 | DfszQPdIZNx | uxy.app | Häufige Aktion unten mittig, seltene oben |
 
 Ausgewertet, ohne neue Regel: Ddi5_OkoiDa (Tastatur, Alt-Text; deckt A2/A8, Zahlen Clickbait), DezZ8h7AnWZ (Werbung für Apple-HIG-Skills). 21 Grenzfälle (Tool-Listen, Inspirationsseiten) nicht aufgenommen.
+
+Durchgang 29.11.2026 (26 neue Posts der Sammlung "KI"): R43 bis R54 aufgenommen. Ohne neue Regel, weil schon abgedeckt: DfAIessIV3z (Tabellenziffern, E6), Df7ehKURrLy (19 Motion-Begriffe, M1 bis M12), De-D3TxhKCs (wiederholt R35), Df2lenNgHJ5 (Performance, L4/WD28), DgK53zbSRlh (Psychologie-Effekte, RT/CV), DgBeGjWkUXU und DgNmnbySo6H (Anti-Slop und Designprozess, `design-unslop`). Anderer Skill: DfsWbkrB6vN (20 Angriffe, `security-review`), Df74-zmDrAz (Search-Console-Filter für lange Fragen, `ai-seo`). Nur Werkzeug-Hinweise: DgDmHi_AQTR (Cloudflare-Gratisstufen), Ddbf0vwNqpz (Blobatar-Avatare, passt zu E7), DfS2zN8oPg- (Glisse Liquid Glass), Df8THu_x3YJ (Schrift Allo), DgKocLcP2uU (Dashboard-Vorlage).
 
 ## Primärquellen (Recherche 15.11.2026)
 

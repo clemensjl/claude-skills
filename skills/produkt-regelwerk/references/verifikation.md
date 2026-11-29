@@ -74,6 +74,7 @@ Plausibel, nie Zufallsmüll. Mehrere Fälle auf die ersten sichtbaren Zeilen ver
 | Zeit | jetzt, 23:59 und 00:01 (Tagesgrenze), vor 12 Tagen, Zukunft |
 | Bild | 404, fehlend, 4000 × 200 |
 | Umgebung | 320 px Breite, 200 % Zoom bzw. größte Systemschrift, Dark Mode, Netz aus |
+| Missbrauch | Doppeltap auf Bezahlen, Tap vor fertigem Laden, App in zwei Tabs gleichzeitig, Konto löschen und mit derselben Mail neu anlegen, Link an nicht eingeloggte Person, negatives Alter, Geburtsdatum in der Zukunft, Telefonnummer mit Bindestrichen, Adresse mit Stiege/Tür, Upload 10 GB bzw. unlesbares Bild (R47) |
 
 ## 4a. Domänen-Prüfungen (Web, Conversion, Retention)
 

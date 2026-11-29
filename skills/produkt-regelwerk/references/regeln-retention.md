@@ -22,7 +22,8 @@ Quelle: § 1a Abs. 1 iVm Abs. 2 Z 4 UWG, DSA Art. 25 Abs. 3 lit. c (Plattformen)
 Quelle: Recurly/Hanover (66 % der Kündigungen im ersten Jahr, Herstellerumfrage), N7.
 
 **RT3 (M) Onboarding kurz, überspringbar, wieder aufrufbar.** Erklärungen kontextuell beim ersten Bedarf statt Pflicht-Tutorial vor der Nutzung. Checkliste mit Fortschritt höchstens 3 bis 5 Schritte, die zur Aktivierungsaktion führen.
-Quelle: NNG Onboarding Tutorials, N7 (Praxis für Checkliste).
+Fortschrittsbalken (Endowed Progress): ab mehr als einem Schritt sichtbar, startet nie bei null (bereits Erledigtes wie die Registrierung zählt als Schritt 1, aber nur Echtes), der schnellste Schritt kommt zuerst, gegen Ende zeigt er, was fehlt ("Noch 2 Schritte"), nicht was erledigt ist.
+Quelle: NNG Onboarding Tutorials, N7 (Praxis für Checkliste), R46 (Nunes/Drèze 2006: Stempelkarte 19 % vs. 34 % Abschluss).
 
 **RT4 (M) Im Onboarding keine Werbung, keine Bewertungsbitte, keine Push-Abfrage vor dem ersten Wertmoment** (RT8).
 Quelle: MAT3 Notifications.
@@ -44,8 +45,8 @@ Quelle: Duolingo (Weekend Amulet: +4 % Rückkehr), DFA-Vorschlag, UWG Anhang Z 2
 
 ## RT-C. Benachrichtigungen
 
-**RT8 (H) System-Abfrage für Push nie beim ersten Start.** Auslöser ist ein Wertmoment (Bestellung aufgegeben, Eintrag gespeichert, Session beendet), davor ein eigener Hinweis, der konkret nennt, was kommt ("Wir melden uns, wenn deine Bestellung unterwegs ist"). Auf iOS ist eine Ablehnung nicht wiederholbar.
-Quelle: NNG Push Notifications.
+**RT8 (H) System-Abfrage für Push nie beim ersten Start.** Auslöser ist ein Wertmoment (Bestellung aufgegeben, Eintrag gespeichert, Session beendet), davor ein eigener Hinweis, der konkret nennt, was kommt ("Wir melden uns, wenn deine Bestellung unterwegs ist") mit "Erlauben" und "Später"; erst nach "Erlauben" kommt die System-Abfrage. Auf iOS ist eine Ablehnung nicht wiederholbar.
+Quelle: NNG Push Notifications, R44.
 
 **RT9 (H) Einstellungen nach Kategorien in der App,** Ein/Aus in höchstens 2 Taps, nicht nur in den Systemeinstellungen.
 Quelle: NNG, MAT3.
