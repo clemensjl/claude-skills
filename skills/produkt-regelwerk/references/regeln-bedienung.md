@@ -53,6 +53,10 @@ Quelle: R31, R06.
 **Z10 (H) Antwort auf eine Aktion innerhalb von 400 ms** (Doherty-Schwelle), sonst Fortschritt zeigen (L1, Z2). Das Feedback selbst beginnt nach Z1 in 100 ms.
 Quelle: R32.
 
+**Z11 (M) Badges sind Zählung oder Status, nie beides.** Punkt = "etwas ist neu", Zahl = "wie viel"; Zahl ab 100 als "99+", damit die Form stabil bleibt. Badge sitzt fest an der oberen Ecke des Icons, das Icon verschiebt sich bei 1 oder 3 Ziffern nicht. Farbe hat eine Bedeutung (Rot = Handlung nötig, Grün = online) und wird nicht für Deko verwendet. Badge verschwindet, sobald der Nutzer die Ansicht öffnet. Steigt die Zahl, zählt sie hoch, statt kurz auf 0 zu springen. Nur Dinge mit Badge, die eine Entscheidung brauchen.
+Prüfen: Testfall 1, 9, 100, 250 ungelesen: Form und Icon-Position gleich? Ansicht öffnen, zurück: Badge weg? Zeigt ein Screen mehr als 3 Badges gleichzeitig, Befund.
+Quelle: R48.
+
 ---
 
 ## FO. Formulare und Eingabe
@@ -113,6 +117,10 @@ Quelle: MN §4, WIG Anti-patterns.
 **FO16 (N) Formatierung tolerant.** Telefonnummer mit oder ohne Leerzeichen, Bindestrich, Klammern; E-Mail mit Leerzeichen am Ende; Tippfehler-Hinweis bei bekannten Domains ("gmial.com").
 Quelle: R22, SU Email.
 
+**FO17 (H) Datei-Upload antwortet in jedem Schritt.** Dropzone reagiert schon beim Darüberziehen (Rahmen, Fläche, Text wechselt auf "Loslassen zum Hochladen"); Fortschritt als Prozent bzw. Balken, bei großen Dateien mit Restzeit, statt Spinner; Abbruch nennt den Grund ("Datei größer als 10 MB", "Format nicht unterstützt") und bietet "Erneut versuchen" inline, ohne die Datei neu wählen zu müssen; nach dem Upload Vorschau mit Thumbnail, Dateiname, Typ und Größe. Mehrere Dateien: jede mit eigenem Fortschritt und eigenem Retry, ein Fehler blockiert die anderen nicht. Format- und Größenlimit stehen vor der Auswahl sichtbar und werden vor dem Upload geprüft.
+Prüfen: Testfälle zu große Datei, falsches Format, Netz während des Uploads trennen, 10 Dateien mit einer defekten. Fehlt ein Zustand, Befund.
+Quelle: R49, R47.
+
 ---
 
 ## T. Touch und Mobile
@@ -143,7 +151,7 @@ Quelle: A11Y 2.5.7, WIG Touch, UDA 10.
 **T8 (M) Sheets lassen sich wegwischen und haben einen Schließen-Button.** Wischen folgt dem Finger 1:1, entscheidet nach Distanz oder Geschwindigkeit (> ca. 0,11 px/ms).
 Quelle: UDA 10, EMIL Gestures, APL §2.
 
-**T9 (M) Primäraktion im Daumenbereich.** Auf Mobile liegt die Hauptaktion unten oder ist als fixe Leiste erreichbar; eine fixe Leiste verdeckt nie den fokussierten Inhalt (A11Y 2.4.11).
+**T9 (M) Primäraktion im Daumenbereich.** Auf Mobile liegt die Hauptaktion unten (mittig erreicht sie linke und rechte Hand auch auf großen Geräten) oder ist als fixe Leiste erreichbar; häufig genutzte Aktionen (Hinzufügen) nie allein oben in der Ecke, selten genutzte (Export, Einstellungen) dürfen oben bleiben; eine fixe Leiste verdeckt nie den fokussierten Inhalt (A11Y 2.4.11).
 Quelle: SU Mobile (Sticky CTA), A11Y 2.4.11.
 
 **T10 (H) Systemschriftgröße wird respektiert.** Web: Zoom bis 200 % ohne Verlust; RN: kein globales `allowFontScaling={false}`, höchstens `maxFontSizeMultiplier` an engen Stellen; Flutter: kein fixer `TextScaler.noScaling`. Layout wächst mit (keine festen Höhen um Text).
@@ -305,6 +313,19 @@ Quelle: R10, APL §2/§3, EMIL.
 **M12 (N) Zustandswechsel lesbar machen:** Icons per Crossfade mit leichter Skalierung (0,9 bis 1) und Blur wechseln statt hart zu tauschen; Erfolg mit kurzem Puls bestätigen; geteilte Elemente zwischen Screens als Shared-Element- bzw. View-Transition. Marketing-Reveals unter 1 s, ganze Szenen knapp über 1 s; Produkt-UI bleibt bei M2.
 Quelle: R10, R34, W6.
 
+**M13 (M) Listen schließen Lücken weich.** Ein gelöschter Eintrag blendet aus (Opacity, leicht verkleinert), danach rücken die übrigen per Layout-Animation nach, statt zu springen; Undo nach Z5. Ebenso beim Einfügen und Umsortieren. Web: FLIP bzw. `motion` `layout`/`AnimatePresence`, View Transitions; RN: Reanimated `exiting`/`layout`, `LayoutAnimation`; Flutter `AnimatedList`.
+Prüfen: Eintrag in der Mitte löschen: springen die Nachbarn ohne Übergang? Befund.
+Quelle: R43.
+
+**M14 (M) Richtung und Fehler sind Bewegung, nicht nur Farbe.** Schritte im Stepper oder Wizard gleiten in Laufrichtung (vor: von rechts, zurück: von links) statt zu überblenden. Falsches Passwort bzw. abgelehnter Code: Feld schüttelt kurz horizontal (ca. 360 ms, abklingend 0, −10, 10, −6, 6, −3, 0 px) zusätzlich zu Rot und Fehlertext (FO3); bei Reduced Motion nur Farbe und Text (M7).
+Quelle: R50.
+
+**M15 (M) Akkordeons öffnen auf echte Höhe, nicht per Sprung.** Web, überall lauffähig: `grid-template-rows: 0fr → 1fr` mit Transition; zusätzlich `:root { interpolate-size: allow-keywords }` für Transition auf `height: auto` (Stand 11/2026 nur Chromium, anderswo springt es ohne Schaden), `<details>` per `::details-content` (Baseline 2025). Kein `max-height: 9999px`-Trick (falsches Timing).
+Quelle: R50.
+
+**M16 (N) Theme-Wechsel ohne Transition-Gewitter.** Während Hell/Dunkel umschaltet, alle Transitions für einen Frame aus (`.theme-switching * { transition: none !important }`), sonst blenden hunderte Elemente gleichzeitig unterschiedlich schnell um.
+Quelle: R50.
+
 ---
 
 ## X. Texte und Mikrocopy
@@ -359,3 +380,9 @@ Quelle: R35.
 
 **Q8 (M) Idempotency Keys für alles, was Geld kostet oder Daten anlegt** (Z2, CV21).
 Quelle: R35, UDA 19.
+
+**Q9 (N) Tooltips: nur der erste wartet.** Erster Tooltip nach ca. 400 bis 600 ms Verweilzeit; ist einer offen, erscheinen benachbarte sofort und ohne Animation, bis der Zeiger die Gruppe verlässt.
+Quelle: R50, EMIL.
+
+**Q10 (N) Scrollbereiche zeigen, dass es weitergeht.** Horizontale Leisten und Listen mit abgeschnittenem Inhalt bekommen an der Kante eine weiche Ausblendung (`mask-image: linear-gradient(...)`) oder einen angeschnittenen nächsten Eintrag, statt hart abzuschneiden. Die Ausblendung verschwindet am Ende.
+Quelle: R51.

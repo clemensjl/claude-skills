@@ -98,6 +98,10 @@ Quelle: NNG Auto-Forwarding, web.dev Carousels.
 **WD24 (M) Betriebs- und Dienstleister-Websites zeigen Vertrauenssignale:** echtes Teamfoto, echte Bewertungen (CV14), Referenzen/Fallbeispiele, Antwortzeit-Versprechen beim Kontaktformular, Karte und Anfahrt bei Standort, echte Kontaktadresse statt nur Formular, Danke-Seite nach Anfrage mit nächstem Schritt.
 Quelle: R36, R37 (Praxis).
 
+**WD32 (H) Anfrageformular so kurz, wie die erste Antwort es erlaubt.** Für Betriebe reicht meist: Was soll gemacht werden, wie erreichen wir dich (Telefon oder E-Mail), optional PLZ und Foto. Bei mehr als 3 Feldern Schritt für Schritt, eine Frage pro Schritt, mit Fortschritt (RT3); die Anfrage landet sofort beim Betrieb (Mail, Push, SMS), die Danke-Seite nennt die Antwortzeit (WD24). Alles Weitere klärt das Erstgespräch.
+Prüfen: Felder zählen; mehr als 5 Pflichtfelder in einem Kontaktformular sind ein Befund.
+Quelle: R45, CV16.
+
 ---
 
 ## WD-E. Bilder und Performance

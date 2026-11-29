@@ -77,6 +77,17 @@ Spalte "Richtig" ist das Muster beim BAUEN, Spalte "Befund-Suchmuster" der Grep-
 
 Expo Web: Was als `Pressable` gebaut ist, wird ein `div` mit `role="button"`. Tastaturbedienung (Enter, Leertaste, Tab-Reihenfolge) und Fokusring im Web-Build gesondert prüfen.
 
+**Store-Review (iOS, vor jedem Submit; Android sinngemäß).** Häufigste Ablehnungsgründe, vor dem Upload prüfen und die aktuellen App Review Guidelines gegenlesen, weil sich 3.1 (Zahlungen) je Storefront ändert:
+- Kein Platzhalter: kein Lorem ipsum, kein "Coming soon", keine toten Buttons, keine Stock-Screens (X6).
+- Login nötig: Demo-Zugang in den Review Notes.
+- Digitale Inhalte und Abos über In-App-Kauf; externe Kauf-Links nur, wo die Guidelines es für die Storefront erlauben (z. B. US-Storefront, EU unter DMA-Bedingungen).
+- Jede Berechtigung (Kamera, Standort, Mikrofon, Fotos) hat einen konkreten Zweck-Text (`NSCameraUsageDescription` usw., Expo `ios.infoPlist`), und die App bleibt bei Ablehnung sinnvoll nutzbar.
+- KI-generierte Inhalte als solche gekennzeichnet; bei nutzergenerierten Inhalten Melde- und Blockierweg.
+- Screenshots zeigen nur, was die App wirklich kann.
+- Bietet die App Drittanbieter-Login (Google, Facebook), gibt es zusätzlich eine gleichwertige datensparsame Option: nur Name und E-Mail, E-Mail verbergbar, keine Werbe-Auswertung ohne Einwilligung; in der Praxis "Mit Apple anmelden" (Guideline 4.8, Ausnahmen u. a. reines Eigen-Login, Firmen- oder Schul-Login).
+- Wer ein Konto anlegen kann, kann es in der App löschen (Guideline 5.1.1(v)), nicht nur per Mail.
+Quelle: R53, Apple App Review Guidelines.
+
 ---
 
 ## Flutter
