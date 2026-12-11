@@ -52,7 +52,7 @@ Die Quellen dieses Skills widersprechen sich an einigen Stellen. Hier steht jewe
 - R09: beim Verlassen, nach dem ersten Fehler bei jedem Tastendruck.
 - R22: Passwort-Anforderungen live beim Tippen abhaken; E-Mail beim Verlassen.
 - `apple-design`: inline, nicht erst beim Absenden.
-- **Gilt:** FO2. Kein Widerspruch im Kern: Fehler erst nach Blur; positive Fortschrittsanzeigen (Passwort-Checkliste, Zeichenzähler) dürfen live laufen, weil sie nicht bestrafen.
+- **Gilt:** FO2. Kein Widerspruch im Kern: Fehler erst nach Blur; positive Fortschrittsanzeigen (Passwort-Checkliste, Zeichenzähler) dürfen live laufen, weil sie nicht bestrafen. Felder bekannter Länge (PLZ, Kartennummer) werden bei erreichter Länge geprüft (FO2).
 - **Hinweis Flutter:** `AutovalidateMode.onUserInteraction` validiert ab dem ersten Tastendruck und erfüllt FO2 damit nicht; Blur-Validierung über `FocusNode`-Listener.
 
 **W10 Bounce bei Springs.**
@@ -107,3 +107,9 @@ Die Quellen dieses Skills widersprechen sich an einigen Stellen. Hier steht jewe
 **W21 Kundenauftrag gegen Verbotsliste.**
 - Auftrag z. B. "Kündigung so bauen, dass möglichst wenige kündigen", "Countdown für Dringlichkeit".
 - **Gilt:** `verboten.md` geht vor. Das Ziel des Auftrags wird mit erlaubten Mitteln verfolgt (RT-F, CV-C), das abgelehnte Muster wird im Antworttext beim Namen genannt.
+
+**W22 Skeleton oder Spinner?**
+- Reel R01: Skeleton statt Spinner (L1). Reel R64: graue Skeletons wirken langsamer als ein einfacher Spinner.
+- Studienlage gemischt und dünn: Ein Test von Viget (2017, laut Sekundärberichten rund 136 Teilnehmer) bewertete Skeletons schlechter als Spinner; die Autoren nennen fehlende Vertrautheit und Wartezeiten als mögliche Gründe und halten Skeletons nicht für ein Allheilmittel. Eine kleine Studie von Mejtoft u. a. (ECCE 2018) sah Skeletons laut Sekundärzusammenfassung im Mittel als schneller, Erstbesucher fanden mit Spinner jedoch das Ziel schneller.
+- **Gilt:** L1 bleibt. Seiteninhalt lädt mit Skeleton in Inhaltsform, Aktionen mit Spinner im Button, unter ca. 200 ms nichts (L2). Die Begründung ist die Form ohne Layout Shift, nicht ein bewiesener Tempoeffekt. Behauptet jemand, das eine wirke schneller, wird es im eigenen Produkt gemessen.
+- **Warum:** Beide Seiten stützen sich auf Einzeltests mit kleinen Stichproben; einen belastbaren Sieger gibt es nicht, die strukturelle Begründung (passende Maße, kein Sprung) bleibt.

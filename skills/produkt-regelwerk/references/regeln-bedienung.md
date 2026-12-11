@@ -30,10 +30,10 @@ Quelle: APL §16 (vier Feedback-Arten), MD state-feedback.
 Prüfen: Testfall Netz aus, Aktion auslösen: alter Zustand kommt zurück plus Meldung.
 Quelle: UDA 2, R24.
 
-**Z5 (H) Umkehrbares Löschen: Undo statt Bestätigungsdialog. Unumkehrbares: Dialog mit benannter Aktion.** Undo-Toast mindestens 5 s, pausiert bei Hover/Fokus, Löschung wird bis Ablauf zurückgehalten oder als Soft Delete umgesetzt. Dialog-Button heißt wie die Aktion ("Konto löschen"), nicht "OK"/"Ja" (W2).
-Prüfen: `confirm(`, `Alert.alert` oder `AlertDialog` vor umkehrbarer Aktion ist ein Befund; ebenso Löschen ganz ohne Schutz.
+**Z5 (H) Umkehrbares Löschen: Undo statt Bestätigungsdialog. Unumkehrbares: Dialog mit benannter Aktion.** Undo-Toast mindestens 5 s mit schmaler Restzeit-Linie (schrumpft über die Toast-Dauer, steht bei Pause still), pausiert bei Hover/Fokus, Löschung wird bis Ablauf zurückgehalten oder als Soft Delete umgesetzt. Dialog-Button heißt wie die Aktion ("Konto löschen"), nicht "OK"/"Ja" (W2).
+Prüfen: `confirm(`, `Alert.alert` oder `AlertDialog` vor umkehrbarer Aktion ist ein Befund; ebenso Löschen ganz ohne Schutz. Undo-Toast unter 5 s oder ohne sichtbare Restzeit: Befund **M**.
 Dialoge selbst: Titel ist die konkrete Frage ("Fahrt stornieren?", nicht "Bist du sicher?"); Text ist ein Satz mit der Folge ("Es fällt eine Gebühr von 5 € an."); Buttons benennen beide Ausgänge ("Fahrt behalten" / "Fahrt stornieren"), nie "OK"/"Abbrechen", wenn "Abbrechen" doppeldeutig ist; destruktive Aktion farblich als solche; gleichmäßiger Innenabstand ca. 24 px.
-Quelle: UDA 5, APL §16 Agency, WIG Navigation, R26.
+Quelle: UDA 5, APL §16 Agency, WIG Navigation, R26, R57.
 
 **Z6 (M) Zustandsänderung ist nicht nur Farbe.** Ausgewählt, aktiv, fehlerhaft, deaktiviert werden zusätzlich über Form, Icon, Text oder Gewicht unterschieden.
 Prüfen: Screenshot in Graustufen: Zustand noch erkennbar?
@@ -46,15 +46,15 @@ Quelle: R22, WIG Forms.
 Prüfen: Touch-Testfall: Gibt es Aktionen, die erst bei Hover erscheinen (`opacity-0 group-hover:opacity-100`)? Dann Befund **H**.
 Quelle: MN §1, EMIL, BU Environment.
 
-**Z9 (H) Jeder Button hat sechs Zustände: Ruhe, Hover (nur mit Zeiger, Z8), Fokus (A1), Gedrückt (Z1), Laden, Deaktiviert.** Ruhe-Zustand sieht klickbar aus (Fläche oder klare Kontur). Laden läuft im Button selbst (Spinner plus Verb, Breite bleibt gleich), nicht als Vollbild-Loader. Deaktiviert nur nach W1/Z7.
-Prüfen: Für jeden Button-Typ alle sechs Zustände im Stylesheet bzw. in der Komponente vorhanden; Screenshot je Zustand.
-Quelle: R31, R06.
+**Z9 (H) Jeder Button hat sechs Zustände: Ruhe, Hover (nur mit Zeiger, Z8), Fokus (A1), Gedrückt (Z1), Laden, Deaktiviert.** Ruhe-Zustand sieht klickbar aus (Fläche oder klare Kontur). Laden läuft im Button selbst (Spinner plus Verb, Breite bleibt gleich), nicht als Vollbild-Loader. Erfolg darf im Button selbst erscheinen (Haken bzw. "Kopiert" für ca. 1 bis 2 s, danach zurück in Ruhe, Breite bleibt, Ansage nach A5). Deaktiviert nur nach W1/Z7.
+Prüfen: Für jeden Button-Typ alle sechs Zustände im Stylesheet bzw. in der Komponente vorhanden; Screenshot je Zustand. Erfolg im Button: nach ca. 1 bis 2 s (Richtwert) zurück in Ruhe, Breite unverändert, Ansage vorhanden?
+Quelle: R31, R06, R60 (Dauer Praxis).
 
 **Z10 (H) Antwort auf eine Aktion innerhalb von 400 ms** (Doherty-Schwelle), sonst Fortschritt zeigen (L1, Z2). Das Feedback selbst beginnt nach Z1 in 100 ms.
 Quelle: R32.
 
-**Z11 (M) Badges sind Zählung oder Status, nie beides.** Punkt = "etwas ist neu", Zahl = "wie viel"; Zahl ab 100 als "99+", damit die Form stabil bleibt. Badge sitzt fest an der oberen Ecke des Icons, das Icon verschiebt sich bei 1 oder 3 Ziffern nicht. Farbe hat eine Bedeutung (Rot = Handlung nötig, Grün = online) und wird nicht für Deko verwendet. Badge verschwindet, sobald der Nutzer die Ansicht öffnet. Steigt die Zahl, zählt sie hoch, statt kurz auf 0 zu springen. Nur Dinge mit Badge, die eine Entscheidung brauchen.
-Prüfen: Testfall 1, 9, 100, 250 ungelesen: Form und Icon-Position gleich? Ansicht öffnen, zurück: Badge weg? Zeigt ein Screen mehr als 3 Badges gleichzeitig, Befund.
+**Z11 (M) Badges sind Zählung oder Status, nie beides.** Punkt = "etwas ist neu", Zahl = "wie viel"; Zahl ab 100 als "99+", damit die Form stabil bleibt. Badge sitzt fest an der oberen Ecke des Icons, das Icon verschiebt sich bei 1 oder 3 Ziffern nicht. Farbe hat eine Bedeutung (Rot = Handlung nötig, Grün = online) und wird nicht für Deko verwendet. Badge verschwindet, sobald der Nutzer die Ansicht öffnet (gilt für Neu-Hinweise; Mengenzähler wie am Warenkorb bleiben stehen, bis sich die Menge ändert). Steigt die Zahl, zählt sie hoch, statt kurz auf 0 zu springen. Nur Dinge mit Badge, die eine Entscheidung brauchen.
+Prüfen: Testfall 1, 9, 100, 250 ungelesen: Form und Icon-Position gleich? Ansicht öffnen, zurück: Neu-Badge weg? Zeigt ein Screen mehr als 3 Badges gleichzeitig, Befund.
 Quelle: R48.
 
 ---
@@ -65,9 +65,9 @@ Quelle: R48.
 Prüfen: Feld mit Text gefüllt: ist noch erkennbar, wofür es steht? Web: `<label for>` bzw. umschließendes `<label>`; RN/Flutter: sichtbarer `Text` über dem Feld plus `accessibilityLabel` bzw. `InputDecoration.labelText`.
 Quelle: R09, SU Microcopy, WIG Forms, A11Y 3.3.2.
 
-**FO2 (H) Validierung: beim Verlassen des Felds, nach dem ersten Fehler bei jedem Tastendruck.** Kein Rot beim ersten Zeichen; der Fehler verschwindet in dem Moment, in dem er behoben ist. Ausnahme: Passwort-Anforderungen als Checkliste live beim Tippen, positiv formuliert (W9).
-Prüfen: Testfall: ungültige E-Mail tippen ohne das Feld zu verlassen: kein Fehler. Feld verlassen: Fehler. Zurück ins Feld, korrigieren: Fehler weg ohne erneutes Verlassen.
-Quelle: R09, R22, APL §16, SU Error Handling.
+**FO2 (H) Validierung: beim Verlassen des Felds, nach dem ersten Fehler bei jedem Tastendruck.** Kein Rot beim ersten Zeichen; der Fehler verschwindet in dem Moment, in dem er behoben ist. Ausnahme: Passwort-Anforderungen als Checkliste live beim Tippen, positiv formuliert (W9); Felder mit bekannter Länge (PLZ, IBAN, Kartennummer nach erkanntem Kartentyp) prüfen, sobald diese Länge erreicht ist, nicht bei jeder Ziffer; Felder variabler Länge (Telefon) beim Verlassen.
+Prüfen: Testfall: ungültige E-Mail tippen ohne das Feld zu verlassen: kein Fehler. Feld verlassen: Fehler. Zurück ins Feld, korrigieren: Fehler weg ohne erneutes Verlassen. Kartennummer tippen: nach der dritten Ziffer kein Fehler, bei erreichter Länge Prüfung.
+Quelle: R09, R22, APL §16, SU Error Handling, Baymard Inline Form Validation (01/2024).
 
 **FO3 (H) Fehlertext direkt am Feld, mit Lösung.** "Bitte eine gültige E-Mail eingeben, z. B. name@beispiel.at" statt "Ungültig". Feld bekommt `aria-invalid="true"` und `aria-describedby` auf den Fehlertext; nicht nur roter Rahmen (Z6).
 Quelle: WIG Content, A11Y 3.3.1/3.3.3.
@@ -158,6 +158,10 @@ Quelle: SU Mobile (Sticky CTA), A11Y 2.4.11.
 Prüfen: Größte Systemschrift bzw. 200 % Zoom: abgeschnittener Text, überlappende Elemente?
 Quelle: APL §15, A11Y 1.4.4, BU Environment.
 
+**T11 (M) Wisch-Gesten folgen dem Finger, zählen den Flick und vollenden sich selbst.** Gilt für Karten, Listenzeilen, Toasts, Sheets und die Zurück-Geste von der Bildschirmkante. (1) Das Element folgt dem Finger ohne Verzögerung (M11). (2) Beim Loslassen entscheidet Tempo oder Strecke: ein kurzer, schneller Flick (ab ca. 0,11 px/ms wie in T8) zählt als Wischen, auch wenn die Strecke kurz war; langsam gezogen entscheidet die Strecke (Richtwert: mehr als die Hälfte der Elementbreite bzw. -höhe). (3) Ist entschieden, läuft die Bewegung von selbst zu Ende, mit dem Tempo des Loslassens (M11): das Element fliegt weiter hinaus bzw. kehrt per Spring zurück; es springt nie ruckartig zurück, wenn die Schwelle erreicht war. (4) Löscht oder verwirft die Geste etwas, gilt Z5; jede Geste hat eine Tap-Alternative (T7).
+Prüfen: Karte langsam knapp über die Hälfte ziehen und loslassen: verlässt sie den Bildschirm von selbst? Kurz und schnell flicken (unter der Hälfte): zählt es? Langsam bis etwa ein Drittel ziehen und loslassen: kehrt sie weich zurück? Beim Ziehen: ist ein Abstand zwischen Finger und Element (Verzögerung) zu sehen? Befund.
+Quelle: R59, R65, T8, M11 (Schwellen: T8 belegt, Hälfte Praxis).
+
 ---
 
 ## N. Navigation und Entscheidungen
@@ -190,6 +194,10 @@ Quelle: R32, APL §16 Familiarity.
 **N9 (M) Inhalte in Häppchen (Chunking):** lange Formulare in Abschnitte oder Schritte, Zahlen gruppiert (IBAN, Telefon, Kartennummer in Blöcken), Listen mit Zwischenüberschriften. Keine starre "höchstens 7 Menüpunkte"-Regel (Mythos, `mythen.md`).
 Quelle: R32, NNG.
 
+**N10 (M) Tap auf den aktiven Tab führt nach oben.** Tippt jemand in der mobilen Tab-Leiste den bereits aktiven Tab an, scrollt dessen Inhalt an den Anfang; liegt der Nutzer tiefer im Stack dieses Tabs, geht er zuerst zur Wurzel des Tabs. Praxis: verbreitete iOS-Konvention; eine ausdrückliche Vorgabe in den Plattformrichtlinien wurde nicht gefunden.
+Prüfen: Liste scrollen, aktiven Tab antippen: Sprung an den Anfang? In eine Detailansicht gehen, aktiven Tab antippen: Rückkehr zur Wurzel des Tabs?
+Quelle: R65, N8.
+
 ---
 
 ## L. Laden und gefühlte Geschwindigkeit
@@ -213,6 +221,10 @@ Quelle: UDA 8, WIG Images.
 **L6 (M) Pull-to-Refresh oder Aktualisieren-Weg** auf Listen mit Serverdaten (Mobile).
 Quelle: Plattformkonvention; MN §6 (nicht kaputtmachen).
 
+**L7 (M) Pull-to-Refresh antwortet in drei Schritten.** (1) Der Indikator erscheint, sobald der Finger zieht, und folgt ihm (M11; Gestenfeedback, nicht von der Verzögerung in L2 betroffen); über der Schwelle löst das Loslassen aus, davor bricht es ab. (2) Nach dem Laden steht sichtbar, wann zuletzt aktualisiert wurde ("Gerade aktualisiert", "Aktualisiert vor 2 Min.", E8), auch wenn nichts Neues kam. (3) Neue Einträge gleiten ein oder sind markiert, statt dass die Liste still ausgetauscht wird (M13); schlägt der Abruf fehl, bleibt die alte Liste stehen und eine Meldung mit "Erneut versuchen" erscheint (E2).
+Prüfen: Liste ziehen: Indikator in höchstens 100 ms (Z1)? Nach dem Ende ein Zeitstempel sichtbar? Neue Einträge erkennbar? Netz aus und ziehen: alte Liste plus Meldung?
+Quelle: R58, L6, E2, E8, M13 (Schwelle und Fehlerfall Praxis).
+
 ---
 
 ## E. Leer-, Fehler- und Extremzustände
@@ -225,8 +237,9 @@ Quelle: ON Empty States, WIG Content, BU Collections.
 Prüfen: Testfall Netz aus bzw. Server-Fehler.
 Quelle: BU States, WIG Content.
 
-**E3 (H) Offline erkennbar.** Ohne Netz sagt die App das, statt endlos zu laden; Eingaben gehen nicht verloren.
-Quelle: R24 (schlechtes Netz testen).
+**E3 (H) Offline erkennbar.** Ohne Netz sagt die App das, statt endlos zu laden; Eingaben gehen nicht verloren. Jeder Abruf hat ein Timeout (benannte Konstante im Code, Wert begründet) und endet danach im Fehlerzustand mit "Erneut versuchen" (E2), nie in einem endlos laufenden Ladezustand.
+Prüfen: Antwort hängen lassen (Proxy oder gedrosseltes Netz, Verbindung bleibt offen): erscheint nach der Timeout-Zeit der Fehlerzustand statt eines endlos laufenden Skeletons oder Spinners? Konstante im Code finden und die Frist im Test abwarten.
+Quelle: R24 (schlechtes Netz testen), R68 (Timeouts; im Reel für externe API-Aufrufe, hier auf jeden Abruf der Oberfläche übertragen).
 
 **E4 (H) Lange Texte brechen nichts.** `min-width: 0` an Flex-Kindern mit Text, `overflow-wrap: anywhere` bei E-Mails/URLs, `flex-shrink: 0` an Icons/Avataren/Aktionen. RN: `numberOfLines` plus `flexShrink: 1`; Flutter: `Expanded`/`Flexible` plus `overflow: TextOverflow.ellipsis`. Entscheidung je Feld: umbrechen, Ende kürzen, Mitte kürzen, klemmen; Zahlen und Beträge nie kürzen.
 Prüfen: Extremdatensatz aus `verifikation.md` laden.
@@ -310,12 +323,12 @@ Quelle: A11Y 2.2.2/2.3.1, WIG.
 **M11 (M) Was am Finger hängt, wird nicht getweent.** Drag, Slider, Sheet folgen dem Zeiger 1:1 ohne Easing; erst beim Loslassen übernimmt eine Spring mit der Wurfgeschwindigkeit. Über Grenzen hinaus Rubber-Band statt hartem Stopp; Slider-Griff darf sich beim Ziehen leicht strecken (ca. 12 %).
 Quelle: R10, APL §2/§3, EMIL.
 
-**M12 (N) Zustandswechsel lesbar machen:** Icons per Crossfade mit leichter Skalierung (0,9 bis 1) und Blur wechseln statt hart zu tauschen; Erfolg mit kurzem Puls bestätigen; geteilte Elemente zwischen Screens als Shared-Element- bzw. View-Transition. Marketing-Reveals unter 1 s, ganze Szenen knapp über 1 s; Produkt-UI bleibt bei M2.
-Quelle: R10, R34, W6.
+**M12 (N) Zustandswechsel lesbar machen:** Icons per Crossfade mit leichter Skalierung (0,9 bis 1) und Blur wechseln statt hart zu tauschen; Erfolg mit kurzem Puls bestätigen; geteilte Elemente zwischen Screens als Shared-Element- bzw. View-Transition (eine Karte öffnet sich aus ihrer Position zur Detailansicht, damit der Nutzer den Ort nicht verliert). Marketing-Reveals unter 1 s, ganze Szenen knapp über 1 s; Produkt-UI bleibt bei M2.
+Quelle: R10, R34, R55, W6.
 
-**M13 (M) Listen schließen Lücken weich.** Ein gelöschter Eintrag blendet aus (Opacity, leicht verkleinert), danach rücken die übrigen per Layout-Animation nach, statt zu springen; Undo nach Z5. Ebenso beim Einfügen und Umsortieren. Web: FLIP bzw. `motion` `layout`/`AnimatePresence`, View Transitions; RN: Reanimated `exiting`/`layout`, `LayoutAnimation`; Flutter `AnimatedList`.
-Prüfen: Eintrag in der Mitte löschen: springen die Nachbarn ohne Übergang? Befund.
-Quelle: R43.
+**M13 (M) Listen schließen Lücken weich.** Ein gelöschter Eintrag blendet aus (Opacity, leicht verkleinert), danach rücken die übrigen per Layout-Animation nach, statt zu springen; Undo nach Z5. Ebenso beim Einfügen und Umsortieren; beim Drag-and-drop weichen die übrigen Einträge schon während des Ziehens aus, nicht erst nach dem Loslassen. Undo setzt den Eintrag an seinen alten Platz zurück, nicht ans Listenende. Web: FLIP bzw. `motion` `layout`/`AnimatePresence`, View Transitions; RN: Reanimated `exiting`/`layout`, `LayoutAnimation`; Flutter `AnimatedList`.
+Prüfen: Eintrag in der Mitte löschen: springen die Nachbarn ohne Übergang? Befund. Eintrag ziehen: machen die Nachbarn schon vor dem Loslassen Platz? Löschen und Rückgängig: kehrt der Eintrag an seine alte Position zurück?
+Quelle: R43, R55.
 
 **M14 (M) Richtung und Fehler sind Bewegung, nicht nur Farbe.** Schritte im Stepper oder Wizard gleiten in Laufrichtung (vor: von rechts, zurück: von links) statt zu überblenden. Falsches Passwort bzw. abgelehnter Code: Feld schüttelt kurz horizontal (ca. 360 ms, abklingend 0, −10, 10, −6, 6, −3, 0 px) zusätzlich zu Rot und Fehlertext (FO3); bei Reduced Motion nur Farbe und Text (M7).
 Quelle: R50.
@@ -325,6 +338,10 @@ Quelle: R50.
 
 **M16 (N) Theme-Wechsel ohne Transition-Gewitter.** Während Hell/Dunkel umschaltet, alle Transitions für einen Frame aus (`.theme-switching * { transition: none !important }`), sonst blenden hunderte Elemente gleichzeitig unterschiedlich schnell um.
 Quelle: R50.
+
+**M17 (N) Hervorhebungen wandern, Kennzahlen zählen.** Ein Auswahlmarker (Tab-Indikator, Segment-Pille, aktive Navigation) gleitet zum neuen Ziel, statt zu springen (Dauer nach M2; bei Tastaturbedienung und hochfrequenten Wechseln entfällt die Bewegung nach M1). Ein Zähler oder eine Kennzahl, die sich durch eine Aktion ändert (Warenkorbzähler, Streak, Dashboard-Wert), zählt vom alten zum neuen Wert (Tabellenziffern E6, als Badge Z11); Screenreader hören nur einmal den Endwert (A5), bei Reduced Motion wechselt der Wert direkt (M7). Preise und Beträge, die bezahlt werden, wechseln ohne Zählanimation und sind sofort exakt (eigene Schutzregel, Praxis; CV2, CV3).
+Prüfen: Tab wechseln: gleitet der Marker (Transition vorhanden) oder springt er? Menge ändern: zählt der Zähler, wird nur der Endwert angesagt, und steht der Preis ohne Zählen sofort da?
+Quelle: R55 (Praxis).
 
 ---
 
@@ -366,7 +383,7 @@ Quelle: R35, UDA.
 **Q3 (M) Verschachtelte Hover-Menüs mit Safe Triangle** (diagonale Mausbewegung zum Untermenü schließt es nicht), alternativ kurze Schließverzögerung (ca. 300 ms).
 Quelle: R35 (Amazon Mega-Menü).
 
-**Q4 (N) Kontinuierliche Ecken (Squircle) für große Radien** auf Apple-nahen Oberflächen (`corner-shape: squircle` mit Fallback bzw. SVG-Maske); innere Radien = äußerer Radius minus Abstand.
+**Q4 (N) Kontinuierliche Ecken (Squircle) für große Radien** auf Apple-nahen Oberflächen (`corner-shape: squircle` mit Fallback bzw. SVG-Maske); innere Radien nach Q11.
 Quelle: R30, R35, UDA.
 
 **Q5 (N) Listenende fühlt sich wie ein Ende an:** Overscroll-Bounce bzw. Glow nicht abschalten (außer W13-App-Shell), Ladeende sichtbar ("Alle 42 Einträge geladen").
@@ -386,3 +403,7 @@ Quelle: R50, EMIL.
 
 **Q10 (N) Scrollbereiche zeigen, dass es weitergeht.** Horizontale Leisten und Listen mit abgeschnittenem Inhalt bekommen an der Kante eine weiche Ausblendung (`mask-image: linear-gradient(...)`) oder einen angeschnittenen nächsten Eintrag, statt hart abzuschneiden. Die Ausblendung verschwindet am Ende.
 Quelle: R51.
+
+**Q11 (N) Verschachtelte Rundungen sind konzentrisch.** Eine gerundete Fläche in einer gerundeten Fläche teilt sich den Kreismittelpunkt der Ecke mit ihr: innerer Radius = äußerer Radius minus Rand minus Innenabstand (Karte 12, Rand 1, Abstand 4: Button 7). Bei sehr großem Innenabstand nicht unter den halben äußeren Radius gehen (Richtwert); voll gerundete Pillen sind ausgenommen. Derselbe Radius an beiden Ebenen lässt die Lücke an den Ecken größer wirken als an den Seiten.
+Prüfen: Radien per `getComputedStyle` lesen: weicht der innere Radius um mehr als 1 px von `max(R - Rand - Abstand, R / 2)` ab (z. B. `rounded-xl` in `rounded-xl` bei 4 px Abstand), ist das ein Befund.
+Quelle: R62, R51; Radius minus Abstand belegt (Cloud Four, 30 seconds of code), der Randterm folgt aus derselben Geometrie, die Untergrenze (halber Radius) stammt nur aus R62 (Richtwert, nicht belegt).

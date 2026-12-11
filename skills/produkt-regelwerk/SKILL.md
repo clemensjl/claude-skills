@@ -5,7 +5,7 @@ description: Use when building, changing or reviewing any user-facing product su
 
 # Produkt-Regelwerk
 
-Verbindliche Regeln für Bedienbarkeit, Webdesign, Conversion, Retention und Launch, branchenübergreifend für Apps, SaaS, Shops und Websites. Ersetzt `ux-regelwerk` und übernimmt alle seine Regeln. Gebündelt aus `ux-details-audit`, `emil-design-eng`, `apple-design`, `accessibility` (WCAG 2.2), Vercels Web Interface Guidelines, `signup`, `onboarding`, `review-animations`, `motion-design`, `break-ui`, `mobile-native`, 39 ausgewerteten Instagram-Reels (aus 486 gespeicherten Posts, zuletzt 29.11.2026) und einer Recherche in Primärquellen (Baymard, NN/g, W3C, web.dev, Stripe, Duolingo, RIS, EUR-Lex; Rechtsstand AT/EU 15.11.2026, gegengeprüft).
+Verbindliche Regeln für Bedienbarkeit, Webdesign, Conversion, Retention und Launch, branchenübergreifend für Apps, SaaS, Shops und Websites. Ersetzt `ux-regelwerk` und übernimmt alle seine Regeln. Gebündelt aus `ux-details-audit`, `emil-design-eng`, `apple-design`, `accessibility` (WCAG 2.2), Vercels Web Interface Guidelines, `signup`, `onboarding`, `review-animations`, `motion-design`, `break-ui`, `mobile-native`, 53 ausgewerteten Instagram-Reels (aus 516 gespeicherten Posts, zuletzt 11.12.2026) und einer Recherche in Primärquellen (Baymard, NN/g, W3C, web.dev, Stripe, Duolingo, RIS, EUR-Lex; Rechtsstand AT/EU 15.11.2026, gegengeprüft).
 
 **Kernprinzip 1: Eine Regel gilt erst als erfüllt, wenn sie im laufenden Produkt nachweisbar ist.** Geschriebener Code, ein importiertes Paket oder ein CSS-Property ist kein Beleg. Die meisten Fehler entstehen, weil ein Zustand (Laden, Leer, Fehler, Doppeltap, langer Name, Tastatur offen, Zahlung abgelehnt, Kündigung) beim Bauen nie angesehen wurde.
 
@@ -37,7 +37,7 @@ Bedienbarkeit gilt immer. Die übrigen Domänen kommen dazu, sobald der Auftrag 
 - Z1 K: Jeder Tap zeigt in ≤ 100 ms einen Gedrückt-Zustand, ausgelöst wird beim Loslassen. Z10 H: Antwort ≤ 400 ms, sonst Fortschritt.
 - Z2 K: Ab dem ersten Tap gesperrt bis zur Antwort ("Wird gespeichert…"); Doppeltap = ein Request; Geld oder Datensätze zusätzlich mit Idempotency Key.
 - Z3 H: Jede Mutation hat Lade-, Erfolgs-, Fehlerzustand; kein leerer `catch`. Z9 H: Buttons mit allen sechs Zuständen, Laden im Button.
-- Z5 H: Umkehrbares mit Undo, Unumkehrbares mit Dialog: Titel als konkrete Frage, ein Satz Folge, Buttons benennen beide Ausgänge.
+- Z5 H: Umkehrbares mit Undo (mindestens 5 s, mit Restzeit-Linie), Unumkehrbares mit Dialog: Titel als konkrete Frage, ein Satz Folge, Buttons benennen beide Ausgänge.
 
 **Formulare**
 - FO1 K: Sichtbares Label über jedem Feld. FO2 H: Fehler erst beim Verlassen, dann live. FO3/FO4 H: Fehler am Feld mit Lösung, Submit springt nicht.
@@ -157,17 +157,17 @@ Unter der Tabelle: **Hält** (was stimmt), **Nicht geprüft** (mit Grund, z. B. 
 
 ## Abgrenzung
 
-Für Tiefe in einem Teilgebiet zusätzlich laden, falls installiert: `ux-details-audit` (20 Politur-Details als eigener Bericht), `accessibility` (WCAG-Vollaudit), `review-animations` (Animationen im Diff), `break-ui` (Extremdaten-Toggle), `mobile-native` (Web am Handy), `web-quality-audit`/`core-web-vitals` (gemessene Ladezeit), `legal-at` (Rechtstexte, Freigabe). Visuelle Richtung (Stil, Schriftwahl, Markenfarben) liefern `frontend-design`, die taste-Skills und `design-unslop`; dieses Regelwerk setzt nur die messbaren Grenzen.
+Für Tiefe in einem Teilgebiet zusätzlich laden, falls installiert: `ux-details-audit` (20 Politur-Details als eigener Bericht), `accessibility` (WCAG-Vollaudit), `review-animations` (Animationen im Diff), `break-ui` (Extremdaten-Toggle), `mobile-native` (Web am Handy), `web-quality-audit`/`core-web-vitals` (gemessene Ladezeit), `legal-at` (Rechtstexte, Freigabe). Visuelle Richtung (Stil, Schriftwahl, Markenfarben) liefern `frontend-design`, die taste-Skills und `design-unslop`; dieses Regelwerk setzt die messbaren Grenzen und prüft nur, dass Schriftwahl und Stilbegriffe begründet bzw. benannt sind (WD33, WD34).
 
 ## Referenzen
 
 - `references/regeln-bedienung.md`: Z, FO, T, N, L, E, A, M, X, Q mit Prüfung und Quelle
-- `references/regeln-web.md`: WD (Typografie, Farbe, Layout, Landing, Navigation, Bilder, Lokalisierung), LA (Launch)
+- `references/regeln-web.md`: WD (Typografie, Farbe, Layout, Landing, Navigation, Bilder, Lokalisierung, Stilbegriffe), LA (Launch)
 - `references/regeln-conversion.md`: CV (Recht vor dem Kauf, Checkout, Warenkorb, Pricing, nach dem Kauf)
 - `references/regeln-retention.md`: RT (Onboarding, Streaks, Push, E-Mail-Recht, Abo, Kündigung, Win-back)
 - `references/verboten.md`: D1 bis D23 mit Erkennung, Alternative, Rechtsgrundlage, Rationalisierungen
 - `references/stacks.md`: Stack-Erkennung, richtige Umsetzung, Suchmuster
 - `references/verifikation.md`: Start, agentfenster-Ablauf, Mess-Skripte, Extremdaten, Domänen-Prüfungen
-- `references/widersprueche.md`: W1 bis W21, welche Quelle wo nachgibt
-- `references/mythen.md`: Y1 bis Y17, Behauptungen, die nicht als Regel gelten
-- `references/quellen.md`: Skill-Kürzel, Reels R01 bis R54 mit Post-Code, Primärquellen
+- `references/widersprueche.md`: W1 bis W22, welche Quelle wo nachgibt
+- `references/mythen.md`: Y1 bis Y22, Behauptungen, die nicht als Regel gelten
+- `references/quellen.md`: Skill-Kürzel, Reels R01 bis R68 mit Post-Code, Primärquellen

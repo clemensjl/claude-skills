@@ -31,6 +31,10 @@ Quelle: BUT.
 **WD7 (N) Optische Korrektur:** Play-Dreieck leicht nach rechts versetzen, Icons optisch statt mathematisch zentrieren; Überschriften `text-wrap: balance` (X5).
 Quelle: R30.
 
+**WD33 (N) Schriftwahl folgt der Produktart und ist begründet.** Richtwerte (Praxis, kein Messwert): Charts, Tabellen, Dashboards: neutrale Grotesk mit Tabellenziffern (E6), damit Zahlen gut lesbar bleiben; Alltags-App: runde, freundliche Sans; Entwicklerwerkzeug: Monospace (alle Zeichen gleich breit); Premium-Shop: scharfe, moderne Serif; Blog und Langtext: weiche, für Fließtext gezeichnete Serif; Studio-Portfolio: Old-Style-Serif mit Charakter. Inter, Roboto, Space Grotesk und Fraunces sind häufige KI-Voreinstellungen (Beobachtung, nicht gemessen): wer sie nimmt, nennt den Grund. Vor der Wahl zwei Kandidaten am echten Headline-Text des Projekts vergleichen; Familienzahl nach WD5. In nativen Apps gilt die Systemschrift der Plattform (SF, Roboto) nach N8 als begründet.
+Prüfen: `font-family` im Stylesheet lesen: Ist die Erstwahl eine dieser vier Schriften, und steht irgendwo der Grund (Design-Datei, Kommentar, Bericht)? Passt die Schriftgattung zur Produktart?
+Quelle: R66 (Praxis).
+
 ---
 
 ## WD-B. Farbe, Kontrast, Dark Mode
@@ -98,9 +102,9 @@ Quelle: NNG Auto-Forwarding, web.dev Carousels.
 **WD24 (M) Betriebs- und Dienstleister-Websites zeigen Vertrauenssignale:** echtes Teamfoto, echte Bewertungen (CV14), Referenzen/Fallbeispiele, Antwortzeit-Versprechen beim Kontaktformular, Karte und Anfahrt bei Standort, echte Kontaktadresse statt nur Formular, Danke-Seite nach Anfrage mit nächstem Schritt.
 Quelle: R36, R37 (Praxis).
 
-**WD32 (H) Anfrageformular so kurz, wie die erste Antwort es erlaubt.** Für Betriebe reicht meist: Was soll gemacht werden, wie erreichen wir dich (Telefon oder E-Mail), optional PLZ und Foto. Bei mehr als 3 Feldern Schritt für Schritt, eine Frage pro Schritt, mit Fortschritt (RT3); die Anfrage landet sofort beim Betrieb (Mail, Push, SMS), die Danke-Seite nennt die Antwortzeit (WD24). Alles Weitere klärt das Erstgespräch.
-Prüfen: Felder zählen; mehr als 5 Pflichtfelder in einem Kontaktformular sind ein Befund.
-Quelle: R45, CV16.
+**WD32 (H) Anfrageformular so kurz, wie die erste Antwort es erlaubt.** Für Betriebe reicht meist: Was soll gemacht werden, wie erreichen wir dich (Telefon oder E-Mail), optional PLZ und Foto. Bei mehr als 3 Feldern Schritt für Schritt, eine Frage pro Schritt, mit Fortschritt (RT3); wo die Antworten vorhersehbar sind (z. B. Art der Leistung), als Tippauswahl mit optionalem Freitext statt leerem Textfeld, Kontaktdaten zuletzt; die Anfrage landet sofort beim Betrieb (Mail, Push, SMS), die Danke-Seite nennt die Antwortzeit (WD24). Alles Weitere klärt das Erstgespräch.
+Prüfen: Felder zählen; mehr als 5 Pflichtfelder in einem Kontaktformular sind ein Befund. Beginnt ein mehrstufiges Formular mit Kontaktdaten oder einem leeren Nachrichtenfeld: Befund **N**.
+Quelle: R45, R63, CV16 (Praxis; Reel-Zahlen ohne Beleg, Y22).
 
 ---
 
@@ -132,6 +136,14 @@ Quelle: Praxis.
 
 **WD31 (H) Formate nach Locale** über `Intl.*`: Datum `15.11.2026`, Zahl `1.234,56`, Betrag `39,99 €` (Betrag vor €, geschütztes Leerzeichen), nie `39.99` oder `€39.99` in deutscher UI. Anrede einheitlich (X3).
 Quelle: E5, BU, WIG Locale.
+
+---
+
+## WD-G. Stil beschreiben
+
+**WD34 (N) Stile mit ihrem Fachbegriff benennen, nicht umschreiben.** Beschreibt ein Auftrag einen Stil vage ("Text mit Icons", "verpixelte Schrift", "glasige Linien"), wird er vor dem Bauen mit dem Fachbegriff benannt und gegen eine Referenz bestätigt (Bild, URL, Beispiel des Auftraggebers), statt zu raten; mitgelieferte Beispiele gelten als Referenz, nicht als Anregung. Drei oft verwechselte Begriffe: Rebus (Wörter durch Symbole oder Bilder ergänzt oder ersetzt), Glassmorphism (halbtransparente Flächen mit Hintergrundunschärfe, `backdrop-filter`; Kontrast nach A4 messen), modulare Schrift (Buchstaben aus wenigen Bausteinen auf einem Raster gebaut; nicht die modulare Schriftgrößenskala aus WD4). Fehlt die Referenz, steht die gewählte Deutung als Annahme im Bericht.
+Prüfen: Nennt die erste Antwort bzw. das Briefing den Stil beim Begriff und eine Referenz? Eine vage Umschreibung ohne Rückfrage umzusetzen ist ein Befund.
+Quelle: R67, R61; Begriffe geprüft (AIGA Eye on Design, NN/g, Creative Bloq).
 
 ---
 

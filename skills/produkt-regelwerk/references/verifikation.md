@@ -118,6 +118,14 @@ Shell: `curl -sI https://<domain>/gibt-es-nicht` (404 erwartet), `curl -sIL http
 
 Emulation und Desktop-Browser zeigen nicht: klebende Hover-Zustände, Tap-Highlight, Tap-Verzögerung, Input-Zoom auf iOS, Safe Areas mit Notch, Software-Tastatur über Feldern, Rubber-Banding, Haptik, Gestengefühl. Diese Punkte im Bericht als "Gerät nötig" führen, nicht als bestanden.
 
+Fünf Gerätetests mit dem Daumen am echten Gerät (R65), bei Apps vor "fertig":
+1. Von der linken Kante langsam bis zur Hälfte zurückwischen: die Seite folgt dem Daumen und springt nicht (T11).
+2. Den bereits aktiven Tab antippen: der Inhalt springt an den Anfang (N10).
+3. Ein Sheet halb herunterziehen und loslassen: es setzt sich weich zurück oder schließt, ohne Sprung (T8, T11).
+4. Ein Textfeld antippen: die Seite zoomt nicht (FO15).
+5. Einen Button drücken und halten: er reagiert, sobald der Finger aufliegt (Z1).
+Je Test steht im Bericht bestanden, durchgefallen oder nicht geprüft (mit Grund).
+
 ## 6. Beleg im Bericht
 
 Je geprüftem Screen: URL bzw. Fenster, Breiten, ausgelöste Zustände, Tastatur-Durchlauf ja/nein, Screenshot-Pfade oder Beobachtung in einem Satz. Ohne diese Zeile gilt der Screen als nicht geprüft.

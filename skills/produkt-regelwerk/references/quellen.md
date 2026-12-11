@@ -16,7 +16,7 @@
 | BU | `break-ui` und dessen `CATALOG.md` |
 | MN | `mobile-native` |
 
-## Reels (Instagram, gespeichert von Clemens; ausgewertet 31.10. und 15.11.2026)
+## Reels (Instagram, gespeichert von Clemens; ausgewertet 31.10., 15.11., 29.11. und 11.12.2026)
 
 Kurzcode = Instagram-Post `instagram.com/p/<code>/`. Reels sind Anlass, nicht Beleg: Wo eine Reel-Zahl ohne Quelle war, steht in der Regel eine Primärquelle daneben oder die Regel ist als Praxis markiert.
 
@@ -59,12 +59,28 @@ Kurzcode = Instagram-Post `instagram.com/p/<code>/`. Reels sind Anlass, nicht Be
 | R52 | Df8IEdknIY9 | brochbuilds | Decoy-Effekt, Empfohlen-Plan, Jahrespreis als Monatsbetrag |
 | R53 | Df2XnVoSm4b | ahmadw.ai | App-Store-Review: 8 Ablehnungsgründe |
 | R54 | DfszQPdIZNx | uxy.app | Häufige Aktion unten mittig, seltene oben |
+| R55 | DgsEoveSQFd | shiv.remastered | 13 Mikrointeraktionen (Teil 1): Tab-Indikator, Zahl zählt, Karte wächst aus ihrer Position, Drag-Nachbarn weichen |
+| R56 | DgpGKYfs2cZ | theglidestudio | In den Warenkorb: Artikel fliegt, Zähler +1, Seite bleibt |
+| R57 | Dgn9ny7vZ8p | theglidestudio | Undo etwa 5 s mit Restzeit-Linie |
+| R58 | DgDE8_5hBOe | theglidestudio | Pull-to-Refresh antwortet: Indikator, letzte Aktualisierung, neue Einträge |
+| R59 | DgXElo3oS4- | theglidestudio | Karte wegwischen: Flick zählt, folgt dem Finger, vollendet sich |
+| R60 | Dgp_nxgSOdu | arshan.adili | Button-Zustände: Erfolg im Button, "Kopiert", grauer Button mit Grund |
+| R61 | Dgi1WLvI2zV | kopp | 11 Button-Muster als Beispielliste für die KI (nur Referenzen) |
+| R62 | DgiKcMYRHZc | charles.unemployed | Konzentrischer Radius: innen = außen minus Rand minus Abstand |
+| R63 | DgYKQcHhy9K | alfiewoelfe | Anfrageformulare nach Güte: Tippauswahl, eine Frage pro Schritt, Kontaktdaten zuletzt |
+| R64 | DfqVpPklPvK | brochbuilds | Conversion-Tierliste mit Zahlen (Expedia, Skeleton, Inline-Fehler, Apple Pay, Tempo), Zahlen geprüft: Y18 bis Y21, W22 |
+| R65 | DgWLrV9vj0T | buildercult | Fünf Gerätetests für App-Gefühl: Kantenwisch, aktiver Tab, Sheet, Zoom, Press |
+| R66 | DgTUn23gNWr | designdifferently.co | Schriften nach Produktart |
+| R67 | Df76BMXMkQX | anthonyalxnder | Stilbegriffe für die KI: Rebus, Glassmorphism, modulare Schrift |
+| R68 | DgW9VKZicne | maximilian_kauffmann | 31 Tempo-Fixes (neu nur Timeouts; UX-Teile durch L1, L4, L5, WD5, WD27, WD28, Z4 abgedeckt; Backend-Punkte wie Indizes, N+1, Redis, Pooling, Load Balancer, Queue und Tracing liegen außerhalb dieses Skills) |
 
 Ausgewertet, ohne neue Regel: Ddi5_OkoiDa (Tastatur, Alt-Text; deckt A2/A8, Zahlen Clickbait), DezZ8h7AnWZ (Werbung für Apple-HIG-Skills). 21 Grenzfälle (Tool-Listen, Inspirationsseiten) nicht aufgenommen.
 
 Durchgang 29.11.2026 (26 neue Posts der Sammlung "KI"): R43 bis R54 aufgenommen. Ohne neue Regel, weil schon abgedeckt: DfAIessIV3z (Tabellenziffern, E6), Df7ehKURrLy (19 Motion-Begriffe, M1 bis M12), De-D3TxhKCs (wiederholt R35), Df2lenNgHJ5 (Performance, L4/WD28), DgK53zbSRlh (Psychologie-Effekte, RT/CV), DgBeGjWkUXU und DgNmnbySo6H (Anti-Slop und Designprozess, `design-unslop`). Anderer Skill: DfsWbkrB6vN (20 Angriffe, `security-review`), Df74-zmDrAz (Search-Console-Filter für lange Fragen, `ai-seo`). Nur Werkzeug-Hinweise: DgDmHi_AQTR (Cloudflare-Gratisstufen), Ddbf0vwNqpz (Blobatar-Avatare, passt zu E7), DfS2zN8oPg- (Glisse Liquid Glass), Df8THu_x3YJ (Schrift Allo), DgKocLcP2uU (Dashboard-Vorlage).
 
-## Primärquellen (Recherche 15.11.2026)
+Durchgang 11.12.2026 (30 neue Posts der Sammlung "KI"): R55 bis R68 aufgenommen. Ohne neue Regel, weil schon abgedeckt: DfaudXHIA9K (Fehler beim Verlassen zeigen, bei Korrektur ausblenden, FO2; die Frage "jede Ziffer oder alle 16" beantwortet Baymard, jetzt in FO2). Anderer Skill: Dgs7P7HOEqh (Schutz vor KI-Klonen, `security-review`). Nur Werkzeug-Hinweise: Dfrhmo1veqI (GameDev-Skills), DgzwS5qpYlP (GitHub-Repos), Dghu02nIVbv (Komponentenbibliothek Bencho), DfPGngMg3mx (Awwwards- und Apple-Design-Skills), DgnR4v4IO-t (Scroll-Effekte als Inspiration), DglR6-yseJG und DgeL7IxosZL (3D-Werkzeug Forma). Nicht Thema: DgqOogHyStY (Prompt-Pyramide), DgnZjX_izKI (KI-Kurse), DgfYFitShio (Reel-Automation), DgiCNMfI60I (Sprach-KI), DgSd987hcDW (Lernvideos), DfpNtCJMnmv (Rezept), DeeR2JyNrx- (ohne Inhalt). Bewusst nicht aufgenommen aus R55, R60, R61: Magnetic Button, Mouse Spotlight, Expanding Button und Hover-Effekt-Buttons (Dekoration oder nur per Hover, Z8; keine prüfbaren Werte) sowie Hold-to-confirm und Slide-to-confirm (Bestätigung bei Unumkehrbarem deckt Z5, Gesten brauchen eine Alternative nach T7, keine prüfbaren Werte).
+
+## Primärquellen (Recherche 15.11. und 11.12.2026)
 
 | Kürzel | Quelle |
 |---|---|
@@ -79,5 +95,16 @@ Durchgang 29.11.2026 (26 neue Posts der Sammlung "KI"): R43 bis R54 aufgenommen.
 | Recht AT | RIS: FAGG (§ 4, § 8, § 13a, § 19, § 20 idF BGBl. I 59/2026), KSchG § 6c, PrAG § 9/§ 9a, ZaDiG 2018 § 56, TKG 2021 § 174, UWG § 1a und Anhang (idF BGBl. I 58/2026), ECG § 5 |
 | Recht EU | VRRL 2011/83/EU idF 2023/2673 und 2024/825, RL 98/6/EG Art. 6a, UCPD 2005/29/EG, DSA Art. 25, DSGVO Art. 4/7/20, EDPB Guidelines 03/2022, EuGH C-249/21, C-330/23, Kommissionsleitlinie 2021/C 526/02, CPC-Sweep 2022, DFA-Vorschlag COM(2026) 1100 |
 | Hersteller | Recurly, Recharge, Churnkey/ChurnWard, ChartMogul, Airship: nur Größenordnung, keine Kausalität |
+| ALA | alistapart.com: Inline Validation in Web Forms (2009); ergänzend Baymard: Inline Form Validation (01/2024) |
+| Deloitte | web.dev und Deloitte: Milliseconds Make Millions (im Auftrag von Google, Daten Fifty-Five) |
+| Stripe Sessions | stripe.com/sessions/2024: A look under Stripe's hood; Stripe Blog: Testing the conversion impact of 50+ global payment methods (Herstellerzahlen) |
+| Viget | viget.com/articles/a-bone-to-pick-with-skeleton-screens (2017; Ergebnisse nur über Sekundärberichte gelesen) |
+| Mejtoft | Mejtoft, Långström, Söderström: The effect of skeleton screens (ECCE 2018; Ergebnisse nur über eine Sekundärzusammenfassung gelesen) |
+| Venture Harbour | ventureharbour.com/multi-step-lead-forms-get-300-conversions/ (Stand 04/2026; Eigenangabe) |
+| Megibow | Joe Megibow (Expedia) 2010 zum Feld "Company", berichtet von ZDNet bzw. Silicon.com; Originalbericht nicht abgerufen |
+| Radien | cloudfour.com: The math behind nesting rounded corners; 30secondsofcode.org: nested border radius |
+| Begriffe | AIGA Eye on Design (Nouveau Rebus), nngroup.com: Glassmorphism, Creative Bloq (modulare Schrift) |
+
+Zahlen aus den Reels vom 11.12.2026 wurden gegen diese Quellen geprüft, Ergebnis in `mythen.md` (Y18 bis Y22) und `widersprueche.md` (W22).
 
 Die Rechtsnormen wurden am 15.11.2026 von einem unabhängigen Prüfer am RIS bzw. EUR-Lex gegengeprüft (u. a. Stichtag § 13a FAGG = Verträge ab 01.10.2026, § 6c KSchG für Zusatzzahlungen).
