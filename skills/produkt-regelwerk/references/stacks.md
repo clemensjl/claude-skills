@@ -36,12 +36,14 @@ Spalte "Richtig" ist das Muster beim BAUEN, Spalte "Befund-Suchmuster" der Grep-
 | T3/T4 Safe Area | `viewport-fit=cover`, `env(safe-area-inset-bottom)`, `100dvh` | `100vh`, `h-screen` bei fixer Leiste; `env(` ohne `viewport-fit=cover` |
 | L1 Skeleton | `loading.tsx`, `<Suspense fallback={<Skeleton/>}>`, `aria-busy` | `isLoading && <Spinner/>` als Seiteninhalt |
 | E1 Empty | Leerzweig vor `.map()` | `.map(` ohne `length === 0`-Zweig |
+| E3 Timeout | `fetch(url, { signal: AbortSignal.timeout(ms) })` oder `AbortController`, danach Fehlerzustand (E2) | `fetch(` ohne `signal`; Ladezustand ohne Obergrenze |
 | E4 Überlauf | `min-w-0`, `truncate`, `break-words`/`[overflow-wrap:anywhere]`, `shrink-0` | Flex-Zeile mit Text ohne `min-w-0` |
 | E5 Zahlen | `Intl.NumberFormat("de-AT")`, `Intl.PluralRules` | `toFixed(` für Anzeige, `+ " Einträge"` |
 | A1 Fokus | `focus-visible:ring-2` | `outline-none`/`outline: none` ohne `focus-visible` |
 | A3 Name | `aria-label` an Icon-Buttons, `aria-hidden` am Icon | `<button>` mit nur `<svg>` |
 | A5 Live | `role="status"`, `aria-live="polite"` | Toast-Container ohne Live-Region |
 | M5/M7 Motion | `transition: transform 200ms var(--ease-out)`; `@media (prefers-reduced-motion: reduce)`; Motion `useReducedMotion()` | `transition: all`, `transition-all`, `ease-in`, `scale(0)`, keine `prefers-reduced-motion`-Regel |
+| Q11 Radien | an der inneren Fläche `border-radius: max(calc(var(--r) - var(--rand) - var(--abstand)), calc(var(--r) / 2))` | gleiche `rounded-*`-Klasse an Karte und Kind (z. B. `rounded-xl` in `rounded-xl`) bei kleinem Innenabstand |
 
 ---
 
@@ -66,6 +68,7 @@ Spalte "Richtig" ist das Muster beim BAUEN, Spalte "Befund-Suchmuster" der Grep-
 | L1 Skeleton | Platzhalter-Views in Inhaltsmaßen | `<ActivityIndicator` als einziger Ladezustand eines Screens |
 | L6 Refresh | `refreshControl={<RefreshControl …/>}` an Listen | Serverlisten ohne Refresh |
 | E1 Empty | `FlatList ListEmptyComponent={…}` | `FlatList` ohne `ListEmptyComponent`; `.map(` ohne Leerzweig |
+| E3 Timeout | `AbortController` mit `setTimeout(() => controller.abort(), ms)` am `fetch`, danach Fehlerzustand (E2) | `fetch(` ohne `signal`; Ladezustand ohne Obergrenze |
 | E4 Überlauf | `numberOfLines`, `flexShrink: 1` am Text, `flexShrink: 0` am Icon | Text in `flexDirection: "row"` ohne `flexShrink` |
 | E6 Ziffern | `fontVariant: ["tabular-nums"]` | wechselnde Zahlen ohne `fontVariant` |
 | A1 Fokus (Web-Build) | Fokusstil über `:focus-visible` im Web-CSS oder sichtbarer Fokusrahmen | `outlineStyle: "none"`, `outlineWidth: 0` |
@@ -110,6 +113,7 @@ Quelle: R53, Apple App Review Guidelines.
 | L1 Skeleton | `Skeletonizer(enabled: loading, child: …)` | `Center(child: CircularProgressIndicator())` als Seiteninhalt |
 | L6 Refresh | `RefreshIndicator` | — |
 | E1 Empty | Leerzweig vor `ListView.builder` | `ListView.builder` ohne `itemCount == 0`-Zweig |
+| E3 Timeout | `future.timeout(Duration(…))` am Abruf, `TimeoutException` führt in den Fehlerzustand (E2) | Abruf ohne `timeout`; Ladezustand ohne Obergrenze |
 | E4 Überlauf | `Expanded`/`Flexible` + `overflow: TextOverflow.ellipsis`, `maxLines` | `Row` mit `Text` ohne `Expanded` (gelb-schwarzer Overflow-Balken) |
 | E6 Ziffern | `FontFeature.tabularFigures()` | — |
 | A3 Semantik | `Semantics(label:, button: true)`, `tooltip:` an `IconButton` | `IconButton` ohne `tooltip`; `GestureDetector` ohne `Semantics` |

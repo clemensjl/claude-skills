@@ -103,6 +103,10 @@ Quelle: R38, Baymard (Gratisversand-Info in die Warenkorbsumme), Schwellenwert P
 **CV27 (H) Warenkorb ist bearbeitbar:** Bild, Name, Variante, Menge (+/−), Entfernen mit Undo (Z5), Einzel- und Gesamtpreis im Locale-Format (WD31), Versand und voraussichtliche Lieferung schon hier.
 Quelle: Baymard (Praxis), CV4.
 
+**CV35 (M) "In den Warenkorb" antwortet dreifach.** (1) Der Artikel (Bild oder Marker) fliegt zum Warenkorb-Symbol, damit sichtbar ist, wohin er ging. (2) Der Zähler am Warenkorb steigt um genau die gelegte Menge (Form und Position nach Z11). (3) Der Nutzer bleibt auf der Seite, Scrollposition und gewählte Variante bleiben; kein Redirect in den Warenkorb. Der Button ist bis zur Antwort gesperrt (Z2). Ist das Warenkorb-Symbol nicht im Bild oder läuft Reduced Motion (M7), ersetzt eine Bestätigung am Button oder ein Toast "Im Warenkorb" mit Link "Zum Warenkorb" den Flug (Z9, A5).
+Prüfen: Artikel hinzufügen: Rückmeldung in höchstens 100 ms (Z1)? Zähler um die gelegte Menge erhöht? Seite und Scrollposition unverändert? Mit Reduced Motion und mit verdecktem Warenkorb-Symbol: Bestätigung vorhanden und angesagt?
+Quelle: R56, Z11, CV27 (Praxis).
+
 **CV28 (H) Pricing-Seite zeigt Preise,** mindestens "ab"-Preise oder Preise für typische Szenarien. Reiner "Kontakt aufnehmen"-Plan nur für wirklich individuelle Leistung, dann mit Startpreis. Kein Rechner als einzige Preisquelle.
 Quelle: NNG Show Price.
 
