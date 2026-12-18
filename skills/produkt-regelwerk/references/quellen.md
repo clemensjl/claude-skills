@@ -83,7 +83,7 @@ Kurzcode = Instagram-Post `instagram.com/p/<code>/`. Reels sind Anlass, nicht Be
 | R76 | Dg5TzkfSU9- | charles.unemployed | Optische Ausrichtung: Icons nach Gewicht, weniger Padding auf der Icon-Seite (WD7) |
 | R77 | Dgfh2K8gUN4 | eeshan.devs | App Store: andere Plattformen in Metadaten, DSA-Trader-Adresse, Small Business Program, Force-Update, Featuring-Nominierung (`stacks.md`; Behauptung "Solo-Dev zeigt Wohnadresse" widerlegt, Postfach erlaubt) |
 | R78 | DgwrQW-T4Lz | aidendjohnston | Schneller durchs Review: alles durchklicken, Rechtliches und Preise vollständig, ungewöhnliche Preise begründen, Expedited nur im Notfall (`stacks.md`; Durchklicken deckt X6 und Kernprinzip 1) |
-| R79 | Dg5lPm9uvAB | byizayuh | KI-Crawler führen kein JavaScript aus, Inhalt serverseitig rendern, Prüfung per Seitenquelltext (LA10) |
+| R79 | Dg5lPm9uvAB | byizayuh | Die gemessenen KI-Crawler (OpenAI, Anthropic u. a., Stand 12/2024) führen kein JavaScript aus, Inhalt serverseitig rendern, Prüfung per Seitenquelltext (LA10) |
 
 Ausgewertet, ohne neue Regel: Ddi5_OkoiDa (Tastatur, Alt-Text; deckt A2/A8, Zahlen Clickbait), DezZ8h7AnWZ (Werbung für Apple-HIG-Skills). 21 Grenzfälle (Tool-Listen, Inspirationsseiten) nicht aufgenommen.
 
