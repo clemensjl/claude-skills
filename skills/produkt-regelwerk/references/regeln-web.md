@@ -28,8 +28,9 @@ Quelle: BUT, R24 (Ziel zwei Schnitte), web.dev (Praxis).
 **WD6 (M) Versalien nur für einzeilige Labels, dann mit 5 bis 12 % Laufweite** (`letter-spacing: .05em` bis `.12em`). Fließtext nie in Versalien. Blocksatz nur mit `hyphens: auto` und `lang`; zentriert nur bei höchstens 3 Zeilen.
 Quelle: BUT.
 
-**WD7 (N) Optische Korrektur:** Play-Dreieck leicht nach rechts versetzen, Icons optisch statt mathematisch zentrieren; Überschriften `text-wrap: balance` (X5).
-Quelle: R30.
+**WD7 (N) Optische Korrektur:** Play-Dreieck leicht nach rechts versetzen, Icons optisch statt mathematisch zentrieren; Überschriften `text-wrap: balance` (X5). Icons mit ungleich verteiltem Gewicht (Download-Pfeil über Ablage, Dropdown-Chevron, Play) werden nach Gewicht statt nach Begrenzungsrahmen ausgerichtet, Versatz meist 1 bis 2 px. Buttons mit Icon und Text: auf der Icon-Seite 2 bis 4 px weniger Innenabstand als auf der Textseite, weil das Icon eigenen Leerraum mitbringt (Pfeil rechts: rechts weniger). Werte Praxis.
+Prüfen: Screenshot auf 400 % vergrößern: wirkt das Icon in Kreis bzw. Button mittig, wirkt der Button links und rechts gleich gepolstert?
+Quelle: R30, R76 (Praxis).
 
 **WD33 (N) Schriftwahl folgt der Produktart und ist begründet.** Richtwerte (Praxis, kein Messwert): Charts, Tabellen, Dashboards: neutrale Grotesk mit Tabellenziffern (E6), damit Zahlen gut lesbar bleiben; Alltags-App: runde, freundliche Sans; Entwicklerwerkzeug: Monospace (alle Zeichen gleich breit); Premium-Shop: scharfe, moderne Serif; Blog und Langtext: weiche, für Fließtext gezeichnete Serif; Studio-Portfolio: Old-Style-Serif mit Charakter. Inter, Roboto, Space Grotesk und Fraunces sind häufige KI-Voreinstellungen (Beobachtung, nicht gemessen): wer sie nimmt, nennt den Grund. Vor der Wahl zwei Kandidaten am echten Headline-Text des Projekts vergleichen; Familienzahl nach WD5. In nativen Apps gilt die Systemschrift der Plattform (SF, Roboto) nach N8 als begründet.
 Prüfen: `font-family` im Stylesheet lesen: Ist die Erstwahl eine dieser vier Schriften, und steht irgendwo der Grund (Design-Datei, Kommentar, Bericht)? Passt die Schriftgattung zur Produktart?
@@ -180,3 +181,7 @@ Quelle: R36 (Praxis), legal-at.
 
 **LA9 (M) Abnahmelauf:** Lighthouse Mobile ≥ 90 in allen vier Kategorien, axe ohne kritische Fehler, keine Konsolenfehler und kein Mixed Content, "Zum Inhalt springen"-Link, Formularfehler- und Ladezustände vorhanden, Danke-Seite nach jedem Formular.
 Quelle: R41, R36 (Praxis).
+
+**LA10 (H) Kerninhalt steht im ersten HTML.** Hauptüberschrift, Fließtext, Preise, Kontakt (Telefon, Adresse, Öffnungszeiten), Navigation sowie Title und Description kommen in der Serverantwort an (SSR oder statisch generiert), nicht erst per Client-JavaScript; Interaktives darf clientseitig bleiben. Grund: Die KI-Crawler von OpenAI und Anthropic haben in einer Messung von Vercel und MERJ (12/2024) JavaScript-Dateien geladen, aber nicht ausgeführt, und lesen clientseitig gerenderten Inhalt deshalb nicht; die Crawler-Dokus der Hersteller sagen dazu nichts, das Verhalten kann sich ändern. Google rendert JavaScript, verlässt sich aber besser nicht allein darauf. Tiefe für KI-Sichtbarkeit: `ai-seo`.
+Prüfen: `curl -s https://domain/ | grep -i "<Telefonnummer>"`, ebenso Hauptüberschrift und einen Preis; bzw. Seitenquelltext (nicht das DevTools-DOM) durchsuchen. Fehlt es in der Serverantwort, Befund.
+Quelle: R79, Vercel/MERJ (The rise of the AI crawler, 17.12.2024), OpenAI Bots-Doku, Anthropic Hilfeartikel ClaudeBot.

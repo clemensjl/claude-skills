@@ -16,7 +16,7 @@
 | BU | `break-ui` und dessen `CATALOG.md` |
 | MN | `mobile-native` |
 
-## Reels (Instagram, gespeichert von Clemens; ausgewertet 31.10., 15.11., 29.11. und 11.12.2026)
+## Reels (Instagram, gespeichert von Clemens; ausgewertet 31.10., 15.11., 29.11., 11.12. und 18.12.2026)
 
 Kurzcode = Instagram-Post `instagram.com/p/<code>/`. Reels sind Anlass, nicht Beleg: Wo eine Reel-Zahl ohne Quelle war, steht in der Regel eine Primärquelle daneben oder die Regel ist als Praxis markiert.
 
@@ -73,6 +73,17 @@ Kurzcode = Instagram-Post `instagram.com/p/<code>/`. Reels sind Anlass, nicht Be
 | R66 | DgTUn23gNWr | designdifferently.co | Schriften nach Produktart |
 | R67 | Df76BMXMkQX | anthonyalxnder | Stilbegriffe für die KI: Rebus, Glassmorphism, modulare Schrift |
 | R68 | DgW9VKZicne | maximilian_kauffmann | 31 Tempo-Fixes (neu nur Timeouts; UX-Teile durch L1, L4, L5, WD5, WD27, WD28, Z4 abgedeckt; Backend-Punkte wie Indizes, N+1, Redis, Pooling, Load Balancer, Queue und Tracing liegen außerhalb dieses Skills) |
+| R69 | DhEblJfhCV8 | bendoescareer | 8 Hebel von ethisch bis illegal (neu nur Sunk-Cost-Paywall, D21; Endowed Progress RT3, Anker CV34, Confirmshaming D12, Forced Continuity D10/D15, Fake-Timer D1, Fake-Social-Proof D6, Roach Motel D11 schon vorhanden) |
+| R70 | DhDg9sQh8-P | shiv.remastered | Kognitive Last senken (neu nur Wiedererkennen statt Erinnern und Kontext im Schritt, N11; Progressive Disclosure N2, Defaults FO12, Hierarchie N1, Chunking N9 schon vorhanden) |
+| R71 | DbQ-cgmu56T | synsation_ | Skeleton: animiert, langsame Welle links nach rechts, exakte Form, bei langer Ladezeit Fortschritt (L1, W22) |
+| R72 | Dg_HJgoSMzt | arshan.adili | Motion: nie linear, ease-out, 200 bis 300 ms, aus dem Auslöser, schneller raus, so schließen wie geöffnet (M3, M4; Dauern M2) |
+| R73 | Dg-fU23yC_4 | charles.unemployed | Dateinamen, Pfade, IDs in der Mitte kürzen, Titel am Ende (E4) |
+| R74 | Dg8QpFINLoK | timbuildingapps | Login-Screen: ein Weg statt Tabs, Apple/Google zuerst, "Mit E-Mail fortfahren", "Zuletzt verwendet", Daumenbereich (CV36; Bildwahl und Fülltext als Geschmack nicht übernommen) |
+| R75 | DgvFnnDRWrz | bendoescareer | Hick, Postel, Tesler, Goal Gradient, Doherty (neu: Ableiten nach Tesler FO12, Normalisieren nach Postel FO16; Rest N1, RT3, Z10) |
+| R76 | Dg5TzkfSU9- | charles.unemployed | Optische Ausrichtung: Icons nach Gewicht, weniger Padding auf der Icon-Seite (WD7) |
+| R77 | Dgfh2K8gUN4 | eeshan.devs | App Store: andere Plattformen in Metadaten, DSA-Trader-Adresse, Small Business Program, Force-Update, Featuring-Nominierung (`stacks.md`; Behauptung "Solo-Dev zeigt Wohnadresse" widerlegt, Postfach erlaubt) |
+| R78 | DgwrQW-T4Lz | aidendjohnston | Schneller durchs Review: alles durchklicken, Rechtliches und Preise vollständig, ungewöhnliche Preise begründen, Expedited nur im Notfall (`stacks.md`; Durchklicken deckt X6 und Kernprinzip 1) |
+| R79 | Dg5lPm9uvAB | byizayuh | Die gemessenen KI-Crawler (OpenAI, Anthropic u. a., Stand 12/2024) führen kein JavaScript aus, Inhalt serverseitig rendern, Prüfung per Seitenquelltext (LA10) |
 
 Ausgewertet, ohne neue Regel: Ddi5_OkoiDa (Tastatur, Alt-Text; deckt A2/A8, Zahlen Clickbait), DezZ8h7AnWZ (Werbung für Apple-HIG-Skills). 21 Grenzfälle (Tool-Listen, Inspirationsseiten) nicht aufgenommen.
 
@@ -80,7 +91,9 @@ Durchgang 29.11.2026 (26 neue Posts der Sammlung "KI"): R43 bis R54 aufgenommen.
 
 Durchgang 11.12.2026 (30 neue Posts der Sammlung "KI"): R55 bis R68 aufgenommen. Ohne neue Regel, weil schon abgedeckt: DfaudXHIA9K (Fehler beim Verlassen zeigen, bei Korrektur ausblenden, FO2; die Frage "jede Ziffer oder alle 16" beantwortet Baymard, jetzt in FO2). Anderer Skill: Dgs7P7HOEqh (Schutz vor KI-Klonen, `security-review`). Nur Werkzeug-Hinweise: Dfrhmo1veqI (GameDev-Skills), DgzwS5qpYlP (GitHub-Repos), Dghu02nIVbv (Komponentenbibliothek Bencho), DfPGngMg3mx (Awwwards- und Apple-Design-Skills), DgnR4v4IO-t (Scroll-Effekte als Inspiration), DglR6-yseJG und DgeL7IxosZL (3D-Werkzeug Forma). Nicht Thema: DgqOogHyStY (Prompt-Pyramide), DgnZjX_izKI (KI-Kurse), DgfYFitShio (Reel-Automation), DgiCNMfI60I (Sprach-KI), DgSd987hcDW (Lernvideos), DfpNtCJMnmv (Rezept), DeeR2JyNrx- (ohne Inhalt). Bewusst nicht aufgenommen aus R55, R60, R61: Magnetic Button, Mouse Spotlight, Expanding Button und Hover-Effekt-Buttons (Dekoration oder nur per Hover, Z8; keine prüfbaren Werte) sowie Hold-to-confirm und Slide-to-confirm (Bestätigung bei Unumkehrbarem deckt Z5, Gesten brauchen eine Alternative nach T7, keine prüfbaren Werte).
 
-## Primärquellen (Recherche 15.11. und 11.12.2026)
+Durchgang 18.12.2026 (12 Kandidaten): R69 bis R79 aufgenommen. Ohne neue Regel: Dg_ZLhWy0RE (UI-Bauteile beim Namen nennen: Action Sheet, Context Menu, Picker Wheel; Vokabular für Aufträge an die KI, kein prüfbares Produktkriterium, Begriffe für Bewegung liefert `animation-vocabulary`, für Stile WD34). Aus R70 nicht übernommen: kontextuelle Bedienelemente, direkte Manipulation, Visualisierung statt Zahlenkolonnen (richtig, aber ohne prüfbare Grenze).
+
+## Primärquellen (Recherche 15.11., 11.12. und 18.12.2026)
 
 | Kürzel | Quelle |
 |---|---|
@@ -104,6 +117,10 @@ Durchgang 11.12.2026 (30 neue Posts der Sammlung "KI"): R55 bis R68 aufgenommen.
 | Megibow | Joe Megibow (Expedia) 2010 zum Feld "Company", berichtet von ZDNet bzw. Silicon.com; Originalbericht nicht abgerufen |
 | Radien | cloudfour.com: The math behind nesting rounded corners; 30secondsofcode.org: nested border radius |
 | Begriffe | AIGA Eye on Design (Nouveau Rebus), nngroup.com: Glassmorphism, Creative Bloq (modulare Schrift) |
+| NNG (18.12.) | nngroup.com: Skeleton Screens 101 (06/2023, überprüft 09/2026), Memory Recognition and Recall in User Interfaces |
+| Skeleton-Umfrage | uxdesign.cc: What you should know about skeleton screens (Welle vs. Pulsieren; kleine Stichprobe, nur Praxis) |
+| Apple | developer.apple.com: App Review Guidelines (2.3.10, 3.1.2(c), 4.8, 5.1.1(i), Einleitung Abschnitt 3, After You Submit), App Store Connect Hilfe (DSA Trader Requirements, Featuring Nominations), Small Business Program (abgerufen 18.12.2026) |
+| KI-Crawler | vercel.com/blog/the-rise-of-the-ai-crawler (Vercel und MERJ, 17.12.2024); developers.openai.com/api/docs/bots (GPTBot, OAI-SearchBot, ChatGPT-User; nichts zu JavaScript); support.claude.com Artikel 8896518 (ClaudeBot, Claude-SearchBot, Claude-User; nichts zu JavaScript) |
 
 Zahlen aus den Reels vom 11.12.2026 wurden gegen diese Quellen geprüft, Ergebnis in `mythen.md` (Y18 bis Y22) und `widersprueche.md` (W22).
 

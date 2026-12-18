@@ -26,7 +26,7 @@ Status: **gilt** = geltendes Recht (AT/EU, Stand 15.11.2026); **Auslegung** = ü
 | D18 | **Widerruf/Abmeldung schwerer als Zustimmung** | Opt-in mit 1 Klick, Opt-out über 4 Ebenen | gleich viele Schritte | Art. 7 Abs. 3 DSGVO | gilt |
 | D19 | **Datenverlust als Kündigungshebel** | Konto bei Kündigung sofort gelöscht, Export gesperrt | Zugang bis Periodenende, Export (RT27) | § 1a UWG, Art. 20 DSGVO | Auslegung |
 | D20 | **Druck auf Kinder** | "Dein Streak stirbt, kauf jetzt" an Minderjährige | RT7 ohne Kaufbezug | UWG Anhang Z 28 | gilt |
-| D21 | **"Gratis" mit versteckten Kosten** | Gratis-Badge, Folgekosten im Kleingedruckten | Kosten neben "gratis" | UWG Anhang Z 20 | gilt |
+| D21 | **"Gratis" mit versteckten Kosten** | Gratis-Badge, Folgekosten im Kleingedruckten; Sunk-Cost-Paywall: Speichern, Export oder Veröffentlichen erst nach getaner Arbeit kostenpflichtig, ohne dass es vorher stand | Kosten neben "gratis"; Bezahlgrenze vor dem Start sichtbar ("Export ab Pro"). Erst nutzen, dann registrieren bleibt erlaubt | UWG Anhang Z 20; Sunk-Cost-Paywall Art. 7 UCPD (wesentliche Information vorenthalten) | gilt; Sunk-Cost-Paywall Auslegung |
 | D22 | **Zahlart-Aufschlag** | Gebühr für Karte oder PayPal | Rabatt für die günstige Zahlart | § 56 Abs. 3 ZaDiG 2018 | gilt |
 | D23 | **Widerrufsfunktion mit Hürden** | Gegenangebot oder Zusatztext im "Widerruf bestätigen"-Schritt, Funktion nur im Kleingedruckten | CV9 | § 13a FAGG | gilt (Verträge ab 01.10.2026) |
 

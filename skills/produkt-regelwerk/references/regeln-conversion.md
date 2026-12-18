@@ -65,6 +65,10 @@ Quelle: Baymard (18 % Abbruch wegen Kontozwang; 62 % der Shops machen Gast nicht
 **CV16 (H) Nur Felder, ohne die der nächste Schritt nicht geht.** Ziel 12 bis 14 Formularelemente im Checkout (Durchschnitt 23). Geburtsdatum, Firma, "Wie hast du uns gefunden?", Telefon nur wenn wirklich nötig, sonst weglassen oder nach dem Kauf optional. Ein Feld "Vollständiger Name" statt Vor- und Nachname, Adresse mit Autovervollständigung. Signup (SaaS/App): E-Mail plus Passwort oder Passkey/Social, Zahlungsdaten nicht vor dem ersten Nutzen außer transparent bei Testphase.
 Quelle: Baymard Checkout UX, FO10.
 
+**CV36 (M) Anmelden und Registrieren sind ein Weg.** Keine Tabs oder getrennten Formulare "Anmelden | Registrieren": oben die Plattform-Anmeldung (auf iOS "Mit Apple anmelden", sonst Google) bzw. Passkey, darunter ein Button "Mit E-Mail fortfahren". Ob das Konto neu ist oder existiert, entscheidet das System nach der E-Mail; ein Code bzw. Magic Link für beide Fälle verrät dabei nicht, ob ein Konto existiert. Die auf diesem Gerät zuletzt genutzte Methode ist markiert ("Zuletzt verwendet"), damit niemand über den falschen Anbieter ein zweites Konto anlegt. Bedienelemente im Daumenbereich (T9), Links zu Datenschutz und Nutzungsbedingungen sichtbar darunter. Drittanbieter-Login in iOS-Apps nur mit gleichwertiger datensparsamer Option (Guideline 4.8, `stacks.md`).
+Prüfen: Gibt es Anmelden/Registrieren als Tabs oder zwei Formulare? Mit einer bestehenden E-Mail "registrieren": landet der Nutzer ohne Fehlermeldung im Anmelden? Abmelden, Screen neu öffnen: ist die zuletzt genutzte Methode markiert?
+Quelle: R74 (Praxis), CV16, T9, Apple App Review Guidelines 4.8 und 5.1.1(i).
+
 **CV17 (H) Vorhersehbarkeit am Kaufen-Button:** In unmittelbarer Nähe steht, was nach dem Kauf passiert: Bestätigungsmail, Lieferzeitraum als Datum ("Zustellung Di 18.11. bis Do 20.11."), Sendungsverfolgung, Rückgabe (Frist, wer zahlt), Support-Kontakt. Offene Fragen in den letzten Sekunden kippen den Kauf.
 Quelle: R25 (Praxis), Baymard (20 % Lieferzeit, 13 % Rückgabe, 19 % Vertrauen).
 

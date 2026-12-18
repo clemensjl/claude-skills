@@ -101,8 +101,9 @@ Quelle: R22, SU Minimize Fields.
 **FO11 (M) Längenlimit sichtbar.** Feld mit `maxLength` zeigt den Zähler beim Tippen ("38/50"), spätestens ab 80 % des Limits. Frontend-Limit = Backend-Limit.
 Quelle: R22, BU Phase 1.
 
-**FO12 (M) Vorbefüllen, was bekannt ist.** Eingeloggt: E-Mail, Name, letzte Werte nicht erneut abfragen. Sinnvolle Defaults (heutiges Datum, letzte Einheit).
-Quelle: R22, A11Y 3.3.7, SU.
+**FO12 (M) Vorbefüllen, was bekannt ist.** Eingeloggt: E-Mail, Name, letzte Werte nicht erneut abfragen. Sinnvolle Defaults (heutiges Datum, letzte Einheit). Was sich ableiten lässt, wird abgeleitet statt abgefragt (Tesler): Ort aus der PLZ vorschlagen (bleibt änderbar, weil in AT eine PLZ mehrere Orte abdecken kann), Kartenmarke aus den ersten Ziffern, Land und Vorwahl aus dem Locale.
+Prüfen: Fragt das Formular nach PLZ und Ort, ohne den Ort vorzuschlagen? Fragt es die Kartenmarke ab? Befund.
+Quelle: R22, A11Y 3.3.7, SU, R75 (Tesler, Praxis).
 
 **FO13 (H) Eingaben überleben Fehler und Navigation.** Formular wird bei Fehler nicht geleert; Verlassen mit ungespeicherten Änderungen fragt nach oder speichert als Entwurf (Web `beforeunload`/Router-Guard, RN `usePreventRemove`/`beforeRemove`, Flutter `PopScope`).
 Quelle: SU Error Handling, WIG Forms, UDA 12.
@@ -114,8 +115,8 @@ Quelle: MN Baseline, UDA 14.
 **FO15 (H) Schrift in Web-Inputs mindestens 16 px.** Sonst zoomt iOS Safari beim Fokus. Nie per `maximum-scale=1` oder `user-scalable=no` lösen.
 Quelle: MN §4, WIG Anti-patterns.
 
-**FO16 (N) Formatierung tolerant.** Telefonnummer mit oder ohne Leerzeichen, Bindestrich, Klammern; E-Mail mit Leerzeichen am Ende; Tippfehler-Hinweis bei bekannten Domains ("gmial.com").
-Quelle: R22, SU Email.
+**FO16 (N) Formatierung tolerant.** Telefonnummer mit oder ohne Leerzeichen, Bindestrich, Klammern; E-Mail mit Leerzeichen am Ende; Tippfehler-Hinweis bei bekannten Domains ("gmial.com"). Angenommen wird unordentlich, gespeichert wird sauber (Postel): Leerzeichen trimmen, IBAN in Großbuchstaben ohne Leerzeichen, Telefonnummer im internationalen Format (E.164); angezeigt wird wieder gruppiert (N9).
+Quelle: R22, SU Email, R75 (Postel).
 
 **FO17 (H) Datei-Upload antwortet in jedem Schritt.** Dropzone reagiert schon beim Darüberziehen (Rahmen, Fläche, Text wechselt auf "Loslassen zum Hochladen"); Fortschritt als Prozent bzw. Balken, bei großen Dateien mit Restzeit, statt Spinner; Abbruch nennt den Grund ("Datei größer als 10 MB", "Format nicht unterstützt") und bietet "Erneut versuchen" inline, ohne die Datei neu wählen zu müssen; nach dem Upload Vorschau mit Thumbnail, Dateiname, Typ und Größe. Mehrere Dateien: jede mit eigenem Fortschritt und eigenem Retry, ein Fehler blockiert die anderen nicht. Format- und Größenlimit stehen vor der Auswahl sichtbar und werden vor dem Upload geprüft.
 Prüfen: Testfälle zu große Datei, falsches Format, Netz während des Uploads trennen, 10 Dateien mit einer defekten. Fehlt ein Zustand, Befund.
@@ -198,13 +199,17 @@ Quelle: R32, NNG.
 Prüfen: Liste scrollen, aktiven Tab antippen: Sprung an den Anfang? In eine Detailansicht gehen, aktiven Tab antippen: Rückkehr zur Wurzel des Tabs?
 Quelle: R65, N8.
 
+**N11 (M) Wiedererkennen statt Erinnern.** Was der Nutzer wählen kann, steht zur Auswahl da, statt aus dem Gedächtnis getippt zu werden: zuletzt verwendete Einträge, Vorschläge, Suche mit Autovervollständigung, sichtbare Optionen statt Kürzel. Was ein Schritt braucht, steht im Schritt selbst, z. B. (Praxis) Passwortregeln am Feld, Bestellsumme im Zahlungsschritt, Originalnachricht beim Antworten, Referenzwert neben dem Eingabefeld. Kein Wechsel auf einen anderen Screen, nur um nachzusehen.
+Prüfen: Muss der Nutzer in einem Flow einen Wert von einem früheren Screen abschreiben oder sich merken (Bestellnummer, Code, Regel)? Befund. Freitextfeld für eine Auswahl aus bekannter, kurzer Liste: Befund.
+Quelle: R70, NNG (Memory Recognition and Recall, Heuristik 6; nur der Grundsatz, Beispiele Praxis).
+
 ---
 
 ## L. Laden und gefühlte Geschwindigkeit
 
-**L1 (H) Inhalt lädt mit Skeleton in Inhaltsform, nicht mit zentralem Spinner.** Skeleton hat die Maße des echten Inhalts (kein Layout Shift). Spinner nur für Aktionen (im Button) und unbestimmte Kurzvorgänge.
-Prüfen: Netz drosseln, Screen öffnen: Spinner mitten im Inhalt (`ActivityIndicator`, `CircularProgressIndicator`, `<Spinner/>`) als einziger Ladezustand ist ein Befund. Layout-Sprung beim Eintreffen der Daten: Befund.
-Quelle: R01 (Skeleton), UDA 1, R24, BU States.
+**L1 (H) Inhalt lädt mit Skeleton in Inhaltsform, nicht mit zentralem Spinner.** Skeleton hat die Maße des echten Inhalts (kein Layout Shift): Zeilenzahl, Bildformat und Abstände entsprechen dem, was kommt, sodass beim Eintreffen nichts springt. Spinner nur für Aktionen (im Button) und unbestimmte Kurzvorgänge; ein einzelnes Modul fester Größe (Karte, Video) darf einen Spinner in seiner eigenen Fläche zeigen (W22). Skeleton gilt für Wartezeiten bis ca. 10 s; dauert es länger oder ist der Fortschritt messbar (Upload, Export, Import), zeigt ein Fortschrittsbalken Prozent bzw. Restzeit (FO17). Animation dezent: Shimmer von links nach rechts (Richtwert ca. 1,5 bis 2 s pro Durchlauf) oder dezentes Pulsieren, kein hektisches Blinken (Praxis); bei Reduced Motion statisch (M7).
+Prüfen: Netz drosseln, Screen öffnen: Spinner mitten im Inhalt (`ActivityIndicator`, `CircularProgressIndicator`, `<Spinner/>`) als einziger Ladezustand beim Laden einer ganzen Seite bzw. eines ganzen Screens ist ein Befund **H**; bei einem Teilbereich oder kurzer Wartezeit (ca. 2 bis 10 s, NN/g hält Spinner dort für passend) höchstens **M** oder Hinweis. Layout-Sprung beim Eintreffen der Daten: Befund. Netz so drosseln, dass das Laden länger als 10 s dauert: läuft das Skeleton weiter, ohne Fortschritt oder Hinweis? Befund (spätestens das Timeout aus E3 beendet es).
+Quelle: R01 (Skeleton), UDA 1, R24, BU States, R71, NNG Skeleton Screens 101 (unter 10 s, darüber Fortschrittsbalken; Animation Praxis, W22).
 
 **L2 (M) Unter ca. 200 ms nichts zeigen.** Inhalts-Ladeindikatoren (Skeleton, Spinner) erst nach Verzögerung oder mit Mindestdauer, damit nichts flackert. Gedrückt-Zustand und Sperre (Z1, Z2) kommen trotzdem sofort; nur der Spinner im Button darf verzögert erscheinen.
 Quelle: UDA 1.
@@ -241,9 +246,9 @@ Quelle: BU States, WIG Content.
 Prüfen: Antwort hängen lassen (Proxy oder gedrosseltes Netz, Verbindung bleibt offen): erscheint nach der Timeout-Zeit der Fehlerzustand statt eines endlos laufenden Skeletons oder Spinners? Konstante im Code finden und die Frist im Test abwarten.
 Quelle: R24 (schlechtes Netz testen), R68 (Timeouts; im Reel für externe API-Aufrufe, hier auf jeden Abruf der Oberfläche übertragen).
 
-**E4 (H) Lange Texte brechen nichts.** `min-width: 0` an Flex-Kindern mit Text, `overflow-wrap: anywhere` bei E-Mails/URLs, `flex-shrink: 0` an Icons/Avataren/Aktionen. RN: `numberOfLines` plus `flexShrink: 1`; Flutter: `Expanded`/`Flexible` plus `overflow: TextOverflow.ellipsis`. Entscheidung je Feld: umbrechen, Ende kürzen, Mitte kürzen, klemmen; Zahlen und Beträge nie kürzen.
-Prüfen: Extremdatensatz aus `verifikation.md` laden.
-Quelle: BU, WIG Content.
+**E4 (H) Lange Texte brechen nichts.** `min-width: 0` an Flex-Kindern mit Text, `overflow-wrap: anywhere` bei E-Mails/URLs, `flex-shrink: 0` an Icons/Avataren/Aktionen. RN: `numberOfLines` plus `flexShrink: 1`; Flutter: `Expanded`/`Flexible` plus `overflow: TextOverflow.ellipsis`. Entscheidung je Feld: umbrechen, Ende kürzen, Mitte kürzen, klemmen; Zahlen und Beträge nie kürzen. Dateinamen, Pfade, URLs, IDs und Hashes in der Mitte kürzen, damit Endung, Version und das unterscheidende Ende sichtbar bleiben (`Q3 Board Deck … v12.pdf`); Titel und Beschreibungen am Ende. Der volle Text bleibt erreichbar (Tooltip bzw. `title`, Detailansicht, zugänglicher Name). Web hat keine CSS-Kürzung in der Mitte: Anfang mit `text-overflow: ellipsis` plus festes Ende in eigenem Element mit `flex-shrink: 0`; RN `ellipsizeMode="middle"` (einzeilig); Flutter eigene Kürzung.
+Prüfen: Extremdatensatz aus `verifikation.md` laden. Zwei lange Dateinamen, die sich nur in Version oder Endung unterscheiden: sind sie in der Liste unterscheidbar? Sonst Befund.
+Quelle: BU (CATALOG: Dateiname, URL, UUID), WIG Content, R73.
 
 **E5 (M) Zahlen und Plural korrekt.** "1 Eintrag"/"2 Einträge" über `Intl.PluralRules` oder getrennte Strings; Tausendertrennzeichen und Dezimalkomma über `Intl.NumberFormat('de-AT')`; nie `NaN`, `undefined`, `null`, `0.30000000000000004` sichtbar.
 Quelle: BU Numbers, WIG Locale.
@@ -296,11 +301,12 @@ Quelle: EMIL, RA 1/2.
 **M2 (H) Dauer:** Press-Feedback 100 bis 160 ms, Tooltip 125 bis 200 ms, Dropdown 150 bis 250 ms, Modal/Drawer 200 bis 500 ms, sonstige UI unter 300 ms. Exit 20 bis 35 % kürzer als Enter (W5, W6).
 Quelle: EMIL, R10, MD timing.
 
-**M3 (H) Easing:** Ein- und Ausblenden `ease-out` mit starker Kurve (`cubic-bezier(0.23, 1, 0.32, 1)`), Bewegung auf dem Screen `ease-in-out` (`cubic-bezier(0.77, 0, 0.175, 1)`), nie `ease-in` auf UI (W4).
-Quelle: EMIL, RA 3, R10.
+**M3 (H) Easing:** Ein- und Ausblenden `ease-out` mit starker Kurve (`cubic-bezier(0.23, 1, 0.32, 1)`), Bewegung auf dem Screen `ease-in-out` (`cubic-bezier(0.77, 0, 0.175, 1)`), nie `ease-in` auf UI (W4). `linear` nur für gleichförmige Dauerbewegung (Spinner, Fortschrittsbalken, Marquee, Halten-zum-Bestätigen), nie für Ein- und Ausblenden oder Bewegung von A nach B.
+Quelle: EMIL, RA 3, R10, R72.
 
-**M4 (M) Nie aus `scale(0)`.** Start bei 0,9 bis 0,97 plus Opacity; Popover bei 0,95 aus dem Auslöser (`transform-origin` am Trigger), Modale zentriert. Press-Feedback `scale(0.97)` (W8).
-Quelle: EMIL, R10, RA 5.
+**M4 (M) Nie aus `scale(0)`.** Start bei 0,9 bis 0,97 plus Opacity; Popover bei 0,95 aus dem Auslöser (`transform-origin` am Trigger), Modale zentriert. Press-Feedback `scale(0.97)` (W8). Schließen kehrt das Öffnen um: gleicher Ursprung, gleiche Richtung zurück (Menü schrumpft in seinen Button, Sheet gleitet nach unten weg), nur kürzer nach M2; kein Menü, das aus dem Button wächst und nach oben wegfliegt.
+Prüfen: Menü bzw. Popover öffnen und schließen: wächst es aus dem Auslöser und kehrt dorthin zurück? Exit-Dauer kürzer als Enter?
+Quelle: EMIL, R10, RA 5, R72.
 
 **M5 (M) Nur `transform` und `opacity` animieren;** nie `transition: all`.
 Quelle: EMIL, WIG Animation, RA 7.

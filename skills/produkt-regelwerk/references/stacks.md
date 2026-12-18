@@ -89,7 +89,18 @@ Expo Web: Was als `Pressable` gebaut ist, wird ein `div` mit `role="button"`. Ta
 - Screenshots zeigen nur, was die App wirklich kann.
 - Bietet die App Drittanbieter-Login (Google, Facebook), gibt es zusätzlich eine gleichwertige datensparsame Option: nur Name und E-Mail, E-Mail verbergbar, keine Werbe-Auswertung ohne Einwilligung; in der Praxis "Mit Apple anmelden" (Guideline 4.8, Ausnahmen u. a. reines Eigen-Login, Firmen- oder Schul-Login).
 - Wer ein Konto anlegen kann, kann es in der App löschen (Guideline 5.1.1(v)), nicht nur per Mail.
-Quelle: R53, Apple App Review Guidelines.
+- App und Metadaten nennen keine anderen Mobilplattformen oder alternativen Marktplätze ("auch für Android", Play-Store-Badge), außer bei freigegebener Funktion (Guideline 2.3.10).
+- Link zur Datenschutzerklärung in App Store Connect und in der App leicht erreichbar (5.1.1(i)); vor dem Abo-Abschluss steht, was es für den Preis gibt (3.1.2(c), RT18).
+- Apple lehnt Apps und In-App-Käufe mit "irrationally high prices" ab (Einleitung Abschnitt 3); ein ungewöhnlicher Preis wird in den Review Notes begründet (Praxis).
+Quelle: R53, R78, Apple App Review Guidelines.
+
+**Einreichung, EU und Betrieb (iOS).**
+- Expedited Review nur bei kritischem Zeitproblem (schwerer Fehler, festes Ereignis); Apple kann bei Missbrauch künftige Anträge ablehnen.
+- EU: Trader-Status in App Store Connect erklären (DSA Art. 30/31); laut Apple-Hilfe ist die Erklärung auch ohne EU-Vertrieb nötig, die Seite ist dazu in sich uneinheitlich. Als Trader zeigt Apple Adresse, Telefon und E-Mail auf der Produktseite in den EU-Ländern; Einzelpersonen dürfen statt der Wohnadresse ein Postfach angeben (mit Nachweis). Ob man Trader ist, entscheidet der Entwickler, nicht Apple; im Zweifel `legal-at`. Wer sich als Nicht-Trader erklärt, bei dem weist Apple EU-Kunden darauf hin, dass Verbraucherrechte aus dem Verbraucherschutzrecht für Verträge mit ihm nicht gelten.
+- Small Business Program: 15 % statt Standardprovision nur nach Anmeldung, nicht automatisch. Bedingung: Umsatz nach Apple-Provision (proceeds) im Vorjahr und im laufenden Jahr unter 1 Mio. USD; wer die Grenze im laufenden Jahr überschreitet, zahlt für künftige Verkäufe den Standardsatz.
+- Ab Version 1.0 eine serverseitig abfragbare Mindestversion: liegt die installierte darunter, erscheint "Diese Version wird nicht mehr unterstützt" mit Button in den Store (Praxis; sonst bleiben alte Versionen nach API-Änderungen still kaputt). Android: Play In-App Updates.
+- Größere Releases optional über App Store Connect > Featuring > Nominations für redaktionelle Platzierung einreichen, 2 bis 3 Wochen Vorlauf empfohlen.
+Quelle: R77, R78, Apple App Review Guidelines (After You Submit), App Store Connect Hilfe (DSA Trader Requirements, Featuring Nominations), Apple Small Business Program.
 
 ---
 

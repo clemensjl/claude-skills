@@ -5,7 +5,7 @@ description: Use when building, changing or reviewing any user-facing product su
 
 # Produkt-Regelwerk
 
-Verbindliche Regeln für Bedienbarkeit, Webdesign, Conversion, Retention und Launch, branchenübergreifend für Apps, SaaS, Shops und Websites. Ersetzt `ux-regelwerk` und übernimmt alle seine Regeln. Gebündelt aus `ux-details-audit`, `emil-design-eng`, `apple-design`, `accessibility` (WCAG 2.2), Vercels Web Interface Guidelines, `signup`, `onboarding`, `review-animations`, `motion-design`, `break-ui`, `mobile-native`, 53 ausgewerteten Instagram-Reels (aus 516 gespeicherten Posts, zuletzt 11.12.2026) und einer Recherche in Primärquellen (Baymard, NN/g, W3C, web.dev, Stripe, Duolingo, RIS, EUR-Lex; Rechtsstand AT/EU 15.11.2026, gegengeprüft).
+Verbindliche Regeln für Bedienbarkeit, Webdesign, Conversion, Retention und Launch, branchenübergreifend für Apps, SaaS, Shops und Websites. Ersetzt `ux-regelwerk` und übernimmt alle seine Regeln. Gebündelt aus `ux-details-audit`, `emil-design-eng`, `apple-design`, `accessibility` (WCAG 2.2), Vercels Web Interface Guidelines, `signup`, `onboarding`, `review-animations`, `motion-design`, `break-ui`, `mobile-native`, 64 ausgewerteten Instagram-Reels (zuletzt 18.12.2026) und einer Recherche in Primärquellen (Baymard, NN/g, W3C, web.dev, Stripe, Duolingo, RIS, EUR-Lex; Rechtsstand AT/EU 15.11.2026, gegengeprüft).
 
 **Kernprinzip 1: Eine Regel gilt erst als erfüllt, wenn sie im laufenden Produkt nachweisbar ist.** Geschriebener Code, ein importiertes Paket oder ein CSS-Property ist kein Beleg. Die meisten Fehler entstehen, weil ein Zustand (Laden, Leer, Fehler, Doppeltap, langer Name, Tastatur offen, Zahlung abgelehnt, Kündigung) beim Bauen nie angesehen wurde.
 
@@ -46,7 +46,7 @@ Bedienbarkeit gilt immer. Die übrigen Domänen kommen dazu, sobald der Auftrag 
 **Touch, Navigation, Laden, Extremfälle**
 - T1 K: Trefferfläche 44 × 44 pt bzw. 48 dp (Untergrenze 24 × 24). T3/T4 H: Safe Areas, `dvh`/`svh` statt `100vh`.
 - N1 H: Genau eine dominante Hauptaktion pro Screen. N8 M: gewohnte Muster vor eigenen.
-- L1 H: Skeleton statt zentralem Spinner. E1/E2: Empty State und Fehlerzustand mit "Erneut versuchen" für jede Liste und jeden Abruf.
+- L1 H: Skeleton statt zentralem Spinner, über ca. 10 s Fortschrittsbalken. E1/E2: Empty State und Fehlerzustand mit "Erneut versuchen" für jede Liste und jeden Abruf.
 
 **Barrierefreiheit und Motion**
 - A1 K: Fokus sichtbar. A2 K: alles per Tastatur, echte Buttons. A3 K: Icon-Buttons haben Namen. A4 K: Kontrast 4,5:1 bzw. 3:1.
@@ -56,7 +56,7 @@ Bedienbarkeit gilt immer. Die übrigen Domänen kommen dazu, sobald der Auftrag 
 - WD1/WD3 H: Zeilen 45 bis 90 Zeichen, Text ≥ 16 px in `rem`. WD9 M: weder reines Schwarz noch reines Weiß als Textfläche. WD10/11 H: Dark Mode als eigene Palette, ohne Flash.
 - WD15 H: ein H1, lückenlose Überschriften, H1 sagt was und für wen. WD19/WD20 H: Hero beantwortet in 5 s was, für wen, welcher Nutzen; ein konkreter primärer CTA.
 - WD22 H: Desktop-Navigation sichtbar. WD25 H: LCP ≤ 2,5 s, CLS ≤ 0,1, Seite < 1,5 MB. WD29 H: Platz für deutschen Text, Buttons stapeln statt kürzen. WD31 H: `39,99 €` über `Intl`.
-- LA1 K: echte 404. LA2 bis LA5 H: Title, Description, OG-Bild, Favicon, robots/Sitemap. LA7 K: Impressum und Datenschutz im Footer (Inhalt über `legal-at`). WD32 H: Anfrageformular kurz, eine Frage pro Schritt.
+- LA1 K: echte 404. LA2 bis LA5 H: Title, Description, OG-Bild, Favicon, robots/Sitemap. LA7 K: Impressum und Datenschutz im Footer (Inhalt über `legal-at`). LA10 H: Kerninhalt im ersten HTML, nicht erst per Client-JS. WD32 H: Anfrageformular kurz, eine Frage pro Schritt.
 
 **Conversion**
 - CV1 K: Bestell-Button "zahlungspflichtig bestellen" oder gleichartig eindeutig. CV2 K: Gesamtpreis und Abo-Bedingungen direkt darüber.
@@ -101,7 +101,7 @@ Vor jedem "fertig" und in jedem Audit jede Zeile aktiv gegen Code und laufendes 
 | C22 | Rechtsfakten aus dem Gedächtnis: Widerrufsbutton mit Kündigungsbutton verwechselt, falscher Stichtag, falsche Norm | Rechtsaussage ohne Paragraf aus diesem Skill | CV9, RT1 |
 | C23 | Checkout ohne "was passiert danach", ohne Fortschritt zur Gratisversand-Schwelle (falls es eine gibt), ohne Danke-/Bestätigungsseite | Redirect auf `/` nach Erfolg | CV17, CV26, CV31 |
 | C24 | Kündigungs- oder Push-Flow mit Hürden gebaut, weil der Auftrag "möglichst wenige Kündigungen" sagt | Schrittzahl, Pflichtfrage, Mehrfach-Angebote | RT1, RT24, D11 bis D14 |
-| C25 | Launch ohne 404, OG, Favicon, Sitemap, Titel "Home" | `curl`, `<head>` lesen | LA1 bis LA5 |
+| C25 | Launch ohne 404, OG, Favicon, Sitemap, Titel "Home"; Inhalt nur clientseitig gerendert | `curl`, `<head>` lesen, Telefonnummer im Quelltext suchen | LA1 bis LA5, LA10 |
 | C26 | "Fertig" bzw. Bericht nur aus dem Code, ohne Sichtprüfung im Browser | kein Screenshot, kein Klickpfad im Bericht | Kernprinzip 1 |
 | C27 | Sichtprüfung nur am Desktop, Tastatur und Doppelklick als "nicht geprüft" abgehakt, Fix nach der Prüfung ungemessen | Abschnitt "Nicht geprüft" ohne technischen Grund | Harte Regeln |
 
@@ -170,4 +170,4 @@ Für Tiefe in einem Teilgebiet zusätzlich laden, falls installiert: `ux-details
 - `references/verifikation.md`: Start, agentfenster-Ablauf, Mess-Skripte, Extremdaten, Domänen-Prüfungen
 - `references/widersprueche.md`: W1 bis W22, welche Quelle wo nachgibt
 - `references/mythen.md`: Y1 bis Y22, Behauptungen, die nicht als Regel gelten
-- `references/quellen.md`: Skill-Kürzel, Reels R01 bis R68 mit Post-Code, Primärquellen
+- `references/quellen.md`: Skill-Kürzel, Reels R01 bis R79 mit Post-Code, Primärquellen
