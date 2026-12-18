@@ -3,11 +3,16 @@
 
 Aufruf:  python fanout.py <json> [<json> ...] [-o bericht.md]
 
-STATUS: Parser ist defensiv gegen die bekannte Struktur gebaut (mapping -> message ->
-metadata.search_model_queries / search_result_groups / content_references / citations).
-Gegen ein echtes Konversations-JSON ist er NICHT getestet (kein eingeloggter Browser beim
-Bau). Beim ersten echten Lauf die Zeile "Gefundene Felder" im Bericht prüfen: bleibt ein
-Abschnitt leer, obwohl ChatGPT gesucht hat, hat OpenAI die Feldnamen geändert.
+STATUS: Feldnamen am echten JSON aus chatgpt.com (Stand 18.12.2026, Konto ohne Plus, Deutsch)
+ermittelt, ein Prompt getestet. Gesucht wird in:
+  metadata.search_result_groups[].entries[]   abgerufene Seiten (an tool- und assistant-Nachrichten)
+  metadata.content_references[]               zitierte Seiten (safe_urls, items, sources)
+  metadata.citations[].metadata.url           zitierte Seiten (aeltere Struktur)
+  metadata.model_dil_v2.appData...            Seiten, die in Karten/Links der Antwort stehen
+  metadata.search_model_queries / search_queries   Fan-out-Queries (aeltere Struktur)
+In der getesteten Antwort standen KEINE Query-Texte im JSON (nur "9 Websites durchsucht").
+Bleibt ein Abschnitt leer, obwohl ChatGPT gesucht hat, zeigt "Gefundene Felder" im Bericht,
+was der Parser gesehen hat; dann Struktur neu ansehen.
 """
 import argparse, json, re, sys
 from collections import Counter, defaultdict
@@ -28,7 +33,7 @@ def norm(url):
         u = urlparse(url)
     except Exception:
         return url
-    q = "&".join(p for p in u.query.split("&") if p and not p.lower().startswith(("utm_", "ref=", "source=")))
+    q = "&".join(p for p in u.query.split("&") if p and not p.lower().startswith(("utm_", "ref=", "source=", "hl=", "platform=")))
     return f"{u.scheme}://{domain(url)}{u.path.rstrip('/')}" + (f"?{q}" if q else "")
 
 
@@ -93,20 +98,31 @@ def analyse(path):
                 if e.get("url"):
                     r["abgerufen"].setdefault(norm(e["url"]), {"url": e["url"], "titel": e.get("title"), "domain": domain(e["url"]) or g.get("domain") or ""})
         # Zitierte Seiten
+        def add_cited(u, titel=None):
+            if isinstance(u, str) and u.startswith("http") and "images.openai.com" not in u:
+                r["zitiert"].setdefault(norm(u), {"url": u, "titel": titel, "domain": domain(u)})
         for ref in meta.get("content_references") or []:
             r["felder"].add("metadata.content_references")
-            cands = list(ref.get("items") or []) + [{"url": u} for u in ref.get("safe_urls") or []]
-            if ref.get("url"):
-                cands.append(ref)
-            for it in cands:
-                u = it.get("url")
-                if u:
-                    r["zitiert"].setdefault(norm(u), {"url": u, "titel": it.get("title"), "domain": domain(u)})
+            for it in list(ref.get("items") or []) + list(ref.get("sources") or []):
+                if isinstance(it, dict):
+                    add_cited(it.get("url"), it.get("title"))
+            for u in ref.get("safe_urls") or []:
+                add_cited(u)
+            add_cited(ref.get("url"), ref.get("title"))
         for c in meta.get("citations") or []:
             r["felder"].add("metadata.citations")
             cm = c.get("metadata") or {}
-            if cm.get("url"):
-                r["zitiert"].setdefault(norm(cm["url"]), {"url": cm["url"], "titel": cm.get("title"), "domain": domain(cm["url"])})
+            add_cited(cm.get("url"), cm.get("title"))
+        if meta.get("model_dil_v2"):
+            for n in walk(meta["model_dil_v2"].get("appData") or {}):
+                for key in ("url", "source_url", "href"):
+                    if n.get(key):
+                        r["felder"].add("metadata.model_dil_v2.appData")
+                        add_cited(n[key], n.get("title"))
+        for blk in (meta.get("inline_cot_expandable_content") or {}).get("search_result_groups") or []:
+            for e in blk.get("entries") or []:
+                if e.get("url"):
+                    r["abgerufen"].setdefault(norm(e["url"]), {"url": e["url"], "titel": e.get("title"), "domain": domain(e["url"])})
     # Fallback: nichts gefunden -> grob alle Suchergebnis-Knoten im ganzen JSON
     if not r["abgerufen"]:
         for n in walk(conv):
@@ -115,8 +131,11 @@ def analyse(path):
                 r["abgerufen"].setdefault(norm(n["url"]), {"url": n["url"], "titel": n.get("title"), "domain": domain(n["url"])})
     seen = set()
     r["queries"] = [q for q in r["queries"] if not (q in seen or seen.add(q))]
-    for k in r["zitiert"]:  # zitiert ist immer auch abgerufen
-        r["abgerufen"].setdefault(k, r["zitiert"][k])
+    for k, v in r["zitiert"].items():  # zitiert ist immer auch abgerufen
+        if k in r["abgerufen"]:
+            v["titel"] = v.get("titel") or r["abgerufen"][k].get("titel")
+        else:
+            r["abgerufen"][k] = v
     r["verworfen"] = {k: v for k, v in r["abgerufen"].items() if k not in r["zitiert"]}
     return r
 
@@ -168,8 +187,7 @@ def main():
         open(a.out, "w", encoding="utf-8").write(md)
         print("geschrieben:", a.out)
     else:
-        sys.stdout.reconfigure(encoding="utf-8")
-        print(md)
+        sys.stdout.buffer.write(md.encode("utf-8"))
 
 
 if __name__ == "__main__":

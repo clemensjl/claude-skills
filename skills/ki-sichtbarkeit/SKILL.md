@@ -3,8 +3,8 @@ name: ki-sichtbarkeit
 description: Use when the user wants to know why a brand, product or website is or is not mentioned or cited in ChatGPT answers with web search, e.g. "warum empfiehlt ChatGPT uns nicht", "KI-Sichtbarkeit prüfen", "AI search ranking prüfen", "welche Seiten zitiert ChatGPT", "Fan-out-Queries", "ChatGPT Quellen auswerten", "wo müssen wir gelistet sein, damit KI uns empfiehlt". Evaluates the raw conversation JSON behind an answer (search queries, fetched pages, cited pages, discarded pages) and derives a ranked list of measures. For general AEO/GEO content work use ai-seo, for classic on-page SEO seo-audit, for structured data schema.
 license: MIT
 metadata:
-  version: "0.1.0"
-  status: "Parser und Abruf-Skript nicht gegen ein echtes ChatGPT-JSON getestet (siehe Grenzen)"
+  version: "0.2.0"
+  status: "Abruf und Parser am 18.12.2026 gegen ein echtes ChatGPT-JSON getestet (ein Prompt)"
 ---
 
 # KI-Sichtbarkeit (ChatGPT mit Websuche)
@@ -45,6 +45,8 @@ python -I scripts/fanout.py prompt-1.json prompt-2.json ... -o fanout.md
 
 Der Bericht enthält je Prompt die Fan-out-Queries, zitierte Seiten sowie abgerufene, aber verworfene Seiten (mit Domain), danach über alle Prompts: Domains nach Häufigkeit (zitiert, abgerufen, verworfen), mehrfach zitierte URLs, wiederkehrende Queries.
 
+Wo die Daten im JSON stehen (Stand 18.12.2026): abgerufene Seiten in `mapping.*.message.metadata.search_result_groups[].entries[]`, zitierte Seiten in `metadata.content_references[]` (`safe_urls`, `items`, `sources`) und in den Karten der Antwort (`metadata.model_dil_v2.appData`). **Fan-out-Queries standen im getesteten JSON nicht als Text**, nur als Hinweis "9 Websites durchsucht"; der Parser liest sie, wenn `metadata.search_model_queries` oder `search_queries` vorhanden sind (ältere Struktur). Fehlen Queries, Fan-out aus den abgerufenen Titeln und den Themen der Antwort ableiten und das so benennen.
+
 Zeile "Gefundene Felder" zuerst lesen. Fehlen dort Felder oder sind Abschnitte leer, obwohl ChatGPT gesucht hat, hat sich die Struktur geändert: ein JSON öffnen, die Schlüssel unter `mapping.*.message.metadata` ansehen und `fanout.py` anpassen. Nichts erfinden.
 
 ## Analyse-Prompt
@@ -63,7 +65,9 @@ Den Bericht `fanout.md` plus Marke, Domain und Wettbewerber geben und verlangen:
 
 ## Grenzen
 
-- **Inoffizielle Schnittstelle.** `backend-api/conversation` ist nicht dokumentiert und kann sich jederzeit ändern oder gesperrt werden. Feldnamen im Parser sind der bekannte Stand und nicht gegen ein echtes JSON verifiziert (beim Bau war kein eingeloggter Browser verfügbar). Erster echter Lauf ist der Test.
+- **Inoffizielle Schnittstelle.** `backend-api/conversation` ist nicht dokumentiert und kann sich jederzeit ändern oder gesperrt werden. Feldnamen im Parser sind am 18.12.2026 an einem einzigen echten JSON geprüft (Konto ohne Plus, deutsche Oberfläche); andere Modelle, Konten und Länder können anders aufgebaut sein.
+- **Zitiert ist eine Näherung.** Die neue Antwortdarstellung (Karten, Entity-Links) trennt "zitiert" nicht sauber von "gezeigt". Der Parser zählt jede URL, die in `content_references` oder in den Karten der Antwort steht. Unterschiedliche Plattform-Varianten derselben Seite (App Store, Google Play) erscheinen getrennt.
+- **Antwort kann leer ausgehen.** ChatGPT kann je nach Konto und Frage Listen ablehnen oder umformulieren; die Quellen sind trotzdem im JSON.
 - **Nur eigener Account**, eigene Konversationen, in kleinem Umfang. Automatisiertes Abrufen im großen Stil oder fremder Konten verstößt gegen die Nutzungsbedingungen von OpenAI und ist nicht gedeckt. Das Token nie ausgeben, speichern oder weitergeben.
 - **Stichprobe, keine Statistik.** Antworten schwanken je Lauf, Standort, Konto und Modell. Zitate sind eine Momentaufnahme.
 - Gilt für ChatGPT mit Websuche. Perplexity, Gemini, Claude und Google AI Overviews liefern andere Rohdaten: dafür `ai-seo`.
