@@ -79,7 +79,7 @@ Deutsche Pflichten wirken plausibel und werden unter Zeitdruck erfunden. Keine d
 | Einwilligungsalter 16 | 14 nach § 4 Abs 4 DSG |
 | Amtsgericht, Landgericht, Handelsregister, HRB | Bezirksgericht, Landesgericht, Firmenbuch, FN |
 | USt-IdNr. nach § 27a UStG | UID-Nummer, Format ATU |
-| Link auf die EU-ODR-Plattform | Abgeschaltet, siehe unten |
+| Link auf die EU-ODR-Plattform | Abgeschaltet, siehe oben |
 
 Kommt eine Pflicht in den Sinn, die sich nicht auf eine konkrete österreichische Norm zurückführen lässt, wird sie nicht behauptet, sondern als offene Frage gemeldet.
 
