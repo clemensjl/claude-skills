@@ -40,7 +40,7 @@ Scheitert meist: Prompts mit Film- oder Papierkorn (Modelle backen Schachbrettmu
 
 ## Bildquelle in dieser Reihenfolge `[u+t]`
 
-1. **Bildgenerierung, falls ein Tool verfügbar ist** (MCP für fal, Replicate, OpenAI Images, Higgsfield o. ä.). Vorher Prompt, Modell und Größe zeigen und fragen, weil Generierung Geld kostet. Einmal laufen lassen, Ergebnis gegen den einen Satz und die Palette prüfen, beim nächsten Versuch den Prompt ändern statt neu würfeln. Ergebnis in die Projekt-Assets speichern, keine temporäre URL. Mit dem Bild starten, sobald die Richtung bestätigt ist, und parallel die ersten Durchgänge machen.
+1. **Bildgenerierung, falls ein Tool verfügbar ist** (MCP für fal, Replicate, OpenAI Images, Higgsfield o. ä., oder eine installierte Agent-CLI mit eingebauter Bildgenerierung wie `agy` oder `codex`). Vorher Prompt, Modell und Größe zeigen und fragen, weil Generierung Geld kostet. Einmal laufen lassen, Ergebnis gegen den einen Satz und die Palette prüfen, beim nächsten Versuch den Prompt ändern statt neu würfeln. Ergebnis in die Projekt-Assets speichern, keine temporäre URL. Mit dem Bild starten, sobald die Richtung bestätigt ist, und parallel die ersten Durchgänge machen.
 2. **Echte Bilder:** vom Nutzer, von der Marke, offen lizenziert und erlaubt.
 3. **Nichts davon:** vor dem Visual-Durchgang sagen, dass ein Bild fehlt, und anbieten, ein Bildtool anzubinden. Überspringt der Nutzer das, bleibt ein leerer Slot: eine schlichte Flächenstufe in exakter Größe mit dem Radius des Layouts, **ohne Text darin**, damit nichts Unfertiges versehentlich live geht. Prompt, Größe und Dateiname in den Bericht, nicht auf die Seite.
 

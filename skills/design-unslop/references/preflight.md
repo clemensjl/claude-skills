@@ -48,9 +48,9 @@ Mit dem Kontrastwert aus DevTools oder einem Rechner, nicht nach Augenmaß:
 
 Seite lokal starten und mit dem `browser`-Tool von agentfenster öffnen (unsichtbarer Desktop). Nicht Playwright. Screenshots:
 
-1. Desktop 1440 breit, hell
-2. Desktop 1440 breit, dunkel (falls vorhanden)
-3. Mobil 390 breit
+1. Desktop-Breite, hell
+2. Desktop-Breite, dunkel (falls vorhanden)
+3. Mobil 390 breit: agentfenster setzt keine Fenstergröße, deshalb hier chrome-devtools `emulate` mit `viewport: "390x844x3,mobile,touch"`
 4. Hover und Fokus am primären CTA, ein Tab-Durchlauf über die Navigation
 5. Bei Bewegung: einmal mit reduzierter Bewegung (Emulation oder Systemeinstellung)
 
