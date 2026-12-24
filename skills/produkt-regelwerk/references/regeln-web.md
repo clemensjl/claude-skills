@@ -135,7 +135,7 @@ Quelle: Netflix Pseudo-Localization (bis 40 %, Beleg), R29.
 Prüfen: "Donaudampfschifffahrtsgesellschaft" in H1 bei 320 px ohne Überlauf.
 Quelle: Praxis.
 
-**WD31 (H) Formate nach Locale** über `Intl.*`: Datum `15.11.2026`, Zahl `1.234,56`, Betrag `39,99 €` (Betrag vor €, geschütztes Leerzeichen), nie `39.99` oder `€39.99` in deutscher UI. Anrede einheitlich (X3).
+**WD31 (H) Formate nach Locale** über `Intl.*`, eine Locale im ganzen Produkt: `de-AT` liefert `€ 39,99` und `1 234,56`, `de-DE` liefert `39,99 €` und `1.234,56`; beides ist richtig, solange es nicht gemischt wird. Österreichisches Angebot: `de-AT` (Datum dann `5. Jänner 2027`). Komma als Dezimaltrenner, geschütztes Leerzeichen am €, nie `39.99` oder `€39.99` in deutscher UI. Das Zeichen nicht von Hand vor oder hinter die Zahl setzen. Anrede einheitlich (X3).
 Quelle: E5, BU, WIG Locale.
 
 ---
