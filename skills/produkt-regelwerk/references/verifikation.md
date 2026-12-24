@@ -99,7 +99,7 @@ Shell: `curl -sI https://<domain>/gibt-es-nicht` (404 erwartet), `curl -sIL http
 
 **Conversion (CV)**, im laufenden Checkout mit Testdaten bzw. Test-Modus des Zahlungsanbieters:
 - Text des Bestell-Buttons wörtlich notieren (CV1); was steht im selben Sichtbereich darüber (CV2)?
-- Preisformat an Karte, Warenkorb, Summe (`39,99 €`, inkl. USt, Versandhinweis; CV3, WD31).
+- Preisformat an Karte, Warenkorb, Summe (überall dieselbe Locale, `€ 39,99` oder `39,99 €`, inkl. USt, Versandhinweis; CV3, WD31).
 - Gebühren je Schritt notieren: taucht im letzten Schritt etwas Neues auf (CV4)?
 - Alle Checkboxen im Ausgangszustand: keine vorangekreuzt (CV5, RT16).
 - Fehlerpfad: ungültige Karte bzw. Testkarte "declined", danach sind alle Eingaben noch da (CV19, CV20).

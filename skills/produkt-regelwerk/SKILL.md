@@ -55,7 +55,7 @@ Bedienbarkeit gilt immer. Die übrigen Domänen kommen dazu, sobald der Auftrag 
 **Webdesign und Launch**
 - WD1/WD3 H: Zeilen 45 bis 90 Zeichen, Text ≥ 16 px in `rem`. WD9 M: weder reines Schwarz noch reines Weiß als Textfläche. WD10/11 H: Dark Mode als eigene Palette, ohne Flash.
 - WD15 H: ein H1, lückenlose Überschriften, H1 sagt was und für wen. WD19/WD20 H: Hero beantwortet in 5 s was, für wen, welcher Nutzen; ein konkreter primärer CTA.
-- WD22 H: Desktop-Navigation sichtbar. WD25 H: LCP ≤ 2,5 s, CLS ≤ 0,1, Seite < 1,5 MB. WD29 H: Platz für deutschen Text, Buttons stapeln statt kürzen. WD31 H: `39,99 €` über `Intl`.
+- WD22 H: Desktop-Navigation sichtbar. WD25 H: LCP ≤ 2,5 s, CLS ≤ 0,1, Seite < 1,5 MB. WD29 H: Platz für deutschen Text, Buttons stapeln statt kürzen. WD31 H: Beträge über `Intl` in einer Locale (`de-AT` `€ 39,99`, `de-DE` `39,99 €`).
 - LA1 K: echte 404. LA2 bis LA5 H: Title, Description, OG-Bild, Favicon, robots/Sitemap. LA7 K: Impressum und Datenschutz im Footer (Inhalt über `legal-at`). LA10 H: Kerninhalt im ersten HTML, nicht erst per Client-JS. WD32 H: Anfrageformular kurz, eine Frage pro Schritt.
 
 **Conversion**

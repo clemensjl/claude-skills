@@ -93,6 +93,8 @@ Durchgang 11.12.2026 (30 neue Posts der Sammlung "KI"): R55 bis R68 aufgenommen.
 
 Durchgang 18.12.2026 (12 Kandidaten): R69 bis R79 aufgenommen. Ohne neue Regel: Dg_ZLhWy0RE (UI-Bauteile beim Namen nennen: Action Sheet, Context Menu, Picker Wheel; Vokabular für Aufträge an die KI, kein prüfbares Produktkriterium, Begriffe für Bewegung liefert `animation-vocabulary`, für Stile WD34). Aus R70 nicht übernommen: kontextuelle Bedienelemente, direkte Manipulation, Visualisierung statt Zahlenkolonnen (richtig, aber ohne prüfbare Grenze).
 
+Abgleich 24.12.2026 mit `ui-ux-pro-max` (nextlevelbuilder, v2.15.0, 141 UX-Richtlinien): keine neue Regel. Zwei Testläufe mit diesem Skill (Karte, Tabelle, Filter-Chips, KI-Chat, fehlschlagendes Speichern) lösten die geprüften Kandidaten ohne eigene Regel richtig: Kartennachweis, Popup-Inhalt als Text, umbrechende Chips mit `aria-pressed`, KI-Hinweis, Stopp und Wiederholen, bleibende Fehlermeldung, Enter bei IME-Eingabe. Dabei fiel der Widerspruch in WD31 auf (`de-AT` setzt das € voran), dort korrigiert.
+
 ## Primärquellen (Recherche 15.11., 11.12. und 18.12.2026)
 
 | Kürzel | Quelle |

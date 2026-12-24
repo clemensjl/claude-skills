@@ -142,7 +142,7 @@ Treffer sind Kandidaten, kein Befund; im laufenden Produkt bestätigen.
 | WD18 | `<head>` ohne `name="viewport"`; `maximum-scale\|user-scalable=no` | Viewport fehlt bzw. Zoom gesperrt |
 | T4, WD17 | `100vh\|h-screen` | auf Hero, App-Shell oder unten fixierten Elementen |
 | LA2, X6 | `<title>(Home\|Vite\|React App\|Document\|Untitled)` | Platzhaltertitel |
-| WD31, CV3 | `\d+\.\d{2}\b` in Preis-Strings; `€ ?\d`; `toFixed\(2\)` | Preis ohne `Intl.NumberFormat`, Punkt als Dezimaltrenner, € vor dem Betrag |
+| WD31, CV3 | `\d+\.\d{2}\b` in Preis-Strings; `€ ?\d`; `toFixed\(2\)` | Preis ohne `Intl.NumberFormat`, Punkt als Dezimaltrenner, `€ 39,99` und `39,99 €` gemischt (`€ 39,99` allein ist bei `de-AT` richtig) |
 | CV1 | Text des Submit im Checkout: `Submit\|Weiter\|Absenden\|Bestellen\b` | zahlungspflichtiger Schritt ohne "zahlungspflichtig bestellen" |
 | CV5, RT16, D4 | `type="checkbox"[^>]*checked\|defaultChecked\|value: ?true` bei Newsletter, Einwilligung, Zusatzleistung | Voreinstellung an |
 | D1, D2 | `Math.random` in Countdown-, Lager-, "viewers"-Komponenten; `setInterval` mit festem Start ohne Server-Enddatum | erfundene Knappheit bzw. Frist |
