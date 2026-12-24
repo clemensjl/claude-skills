@@ -24,6 +24,17 @@ rg -n "uppercase" $SRC                                                          
 rg -n "prefers-reduced-motion|useReducedMotion|motion-reduce:" $SRC              # vorhanden, sobald etwas animiert
 ```
 
+### Detektor auf der gerenderten Seite
+
+Findet, was die Suchmuster nicht sehen: zu wenig Kontrast, zu kleine Schrift, zu lange Zeilen, übersprungene Überschriften. `impeccable` von Paul Bakaus (Apache-2.0), ohne LLM und ohne Installation; nur `detect` benutzen, nicht den zugehörigen Skill oder Hook.
+
+```bash
+npx -y impeccable@4.13.20 detect http://localhost:PORT   # laufende Seite, volle Regeln
+npx -y impeccable@4.13.20 detect $SRC                    # nur Quelltext, findet weniger
+```
+
+- [ ] Jeder Treffer behoben oder mit Grund im Bericht. Null Treffer im Quelltext-Lauf sind kein Freispruch. Bei Widerspruch gelten die Regeln dieses Skills und die Marke des Projekts.
+
 Zählungen:
 
 - [ ] Eyebrows (kleine Versal- oder Mono-Labels über Abschnittsheadlines) höchstens `ceil(Abschnitte / 3)` `L`
