@@ -87,6 +87,8 @@ Kurzcode = Instagram-Post `instagram.com/p/<code>/`. Reels sind Anlass, nicht Be
 | R80 | DhU7oQGgXsM | metic.studio_official | Apple-Store-Karten: 1 % Vergrößerung beim Hover, 0,3 s, eigene Kurve (M18; am 25.12.2026 auf apple.com/store nachgemessen, stimmt) |
 | R81 | DhV7StXx1Sh | charles.unemployed | 10 UI-Animationen: wandernder Tooltip (Q9); schneller Modal-Ausgang deckt M2, Platz machen beim Ziehen M13 |
 | R82 | DhTFDXWRXoC | berkan.ki | Sieben UX-Gesetze: Peak-End (RT31), 60-30-10 (WD12); Rest N1, N8, RT3 |
+| R83 | x.com/aymenpursue/status/2136416706763612611 | aymenpursue (X-Post) | 10 UI-Bibliotheken gegen KI-Look (`bibliotheken.md`; HorizonX und Kobra nicht aufgenommen) |
+| R84 | x.com/MengTo/status/2136128931862651344 | MengTo (X-Post) | Shader-Quellen für Web und 3D (`bibliotheken.md`, `threejs-realismus`) |
 
 Ausgewertet, ohne neue Regel: Ddi5_OkoiDa (Tastatur, Alt-Text; deckt A2/A8, Zahlen Clickbait), DezZ8h7AnWZ (Werbung für Apple-HIG-Skills). 21 Grenzfälle (Tool-Listen, Inspirationsseiten) nicht aufgenommen.
 

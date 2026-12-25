@@ -170,4 +170,5 @@ Für Tiefe in einem Teilgebiet zusätzlich laden, falls installiert: `ux-details
 - `references/verifikation.md`: Start, agentfenster-Ablauf, Mess-Skripte, Extremdaten, Domänen-Prüfungen
 - `references/widersprueche.md`: W1 bis W22, welche Quelle wo nachgibt
 - `references/mythen.md`: Y1 bis Y22, Behauptungen, die nicht als Regel gelten
-- `references/quellen.md`: Skill-Kürzel, Reels R01 bis R82 mit Post-Code, Primärquellen
+- `references/bibliotheken.md`: freie UI- und Effekt-Bibliotheken mit Lizenz und Grenzen; lesen, bevor ein Baustein aus fremder Quelle übernommen wird
+- `references/quellen.md`: Skill-Kürzel, Reels R01 bis R84 mit Post-Code, Primärquellen

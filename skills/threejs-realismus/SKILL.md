@@ -93,6 +93,12 @@ gras.userData.u.sonne.value.copy(sonne.position).normalize().transformDirection(
 
 Prüfen: `node scripts/bausteine.test.mjs` (Mindestabstand, Kachelnähte). Grenzen: Der Schatten der Blätter folgt dem Wind nicht (dafür `customDepthMaterial` mit derselben Verschiebung), und das Durchlicht kennt keine Schatten.
 
+## Freie Shader-Quellen
+
+[`gokayfem/glsl-studies`](https://github.com/gokayfem/glsl-studies) (MIT, geprüft am 25.12.2026, nicht in three gerendert): 1000 Studien in GLSL ES 3.00 zu Fell, Gestein, Gelände, Eis, Textil und Abnutzung. Als Vorlage für Muster- und Rauschfunktionen, nicht als fertiges Material: Es sind Vollbild-Fragment-Shader mit eigener Kamera und Beleuchtung. In three mit `glslVersion: THREE.GLSL3` und nur unter `WebGLRenderer`. Kopf der Datei, `credit.md` und `THIRD_PARTY_NOTICES.md` lesen und Hinweise mitnehmen. Junges Repo (seit 27.11.2026).
+
+Paper Shaders, `shaders`, Canvas UI und vgpu haben eigene Renderer und liefern Flächeneffekte für Webseiten, keine Materialien für three-Szenen.
+
 ## Budget in Echtzeit
 
 - Zuerst messen, dann kürzen. Meist kosten Füllrate (Transparenz, Nachbearbeitung, Pixel Ratio über 2) und Draw Calls, selten Dreiecke.
