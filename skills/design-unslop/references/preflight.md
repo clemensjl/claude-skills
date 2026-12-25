@@ -65,6 +65,8 @@ Seite lokal starten und mit dem `browser`-Tool von agentfenster öffnen (unsicht
 4. Hover und Fokus am primären CTA, ein Tab-Durchlauf über die Navigation
 5. Bei Bewegung: einmal mit reduzierter Bewegung (Emulation oder Systemeinstellung)
 
+Vorher und nachher unter gleichen Bedingungen vergleichen `[n]`: dieselben Datensätze, Sortierung, Filter, Auswahl, Scrollposition, Breite und dasselbe Theme. Sonst zeigt der Vergleich den Zustand und nicht den Umbau. Ändert der Umbau einen Standardwert, das im Bericht nennen und beide auch vom neutralen Start zeigen.
+
 Am Screenshot abhaken:
 
 - [ ] Jeder Audit-Befund aus Schritt 2 ist sichtbar behoben oder steht begründet im Bericht
