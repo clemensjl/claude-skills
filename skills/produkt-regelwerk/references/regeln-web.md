@@ -54,8 +54,13 @@ Quelle: MAT3 Color Roles, R28.
 Quelle: web.dev (Praxis).
 
 **WD12 (M) Farben als Tokens, Palette aus einer Basis abgeleitet.** Eine Primärfarbe, 1 bis 2 neutrale Skalen mit 9 bis 11 Stufen, semantische Farben (Erfolg, Warnung, Fehler, Info). Primärfarbe auf höchstens ca. 10 % der Fläche (Faustregel 60-30-10: Grundfläche, zweite Fläche, Akzent; Richtwert aus der Gestaltung, kein Messwert). Palette in HSL/OKLCH aufbauen: Farbton fix, Helligkeit und Sättigung je Rolle getrennt gesteuert.
+Hat das Projekt eine `DESIGN.md`, folgt sie dem Format [google-labs-code/design.md](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md) (Stand `alpha`: Tokens als YAML, Abschnitte in fester Reihenfolge, auch Motion und Ton); `npx @google/design.md lint DESIGN.md` prüft Verweise und Kontrast. Widerspricht sie einer Regel, gilt die Regel (die Spezifikation lässt Elemente beschleunigt ausblenden, M3 verbietet `ease-in`).
 Prüfen: Hex-Werte direkt in Komponenten statt Tokens sind ein Befund (M).
-Quelle: MAT3, R28, R82 (Praxis).
+Quelle: MAT3, R28, R82 (Praxis), R87.
+
+**WD35 (N) Ein verlangter Verlauf ist ein Bild mit Lichtquelle, nicht zwei Farben diagonal.** Ob es überhaupt einen gibt, entscheiden Brief und Marke (`design-unslop` streicht unverlangte). Dann: eine Grundfläche (sehr dunkel oder sehr hell) nimmt den größten Teil ein; das Licht hat einen Ort und folgt einer Form (Horizont, Kante, Falte) statt gleichmäßig unter 135° zu laufen; die Helligkeit steigt in Stufen zur Lichtquelle, die hellste Zone bleibt schmal; feines Korn gegen Streifenbildung; Text steht in der ruhigen Grundfläche, Kontrast dort und an der hellsten Stelle unter Text nach WD8. Violett allein macht noch keinen Standardverlauf, die gleichmäßige Zwei-Farben-Fläche schon.
+Prüfen: Lässt sich sagen, woher das Licht kommt? Streifen (Banding) auf einem 8-Bit-Display? Liegt Text über dem Übergang?
+Quelle: R88 (Beobachtung an zehn Beispielen, kein Messwert).
 
 ---
 
@@ -185,3 +190,10 @@ Quelle: R41, R36 (Praxis).
 **LA10 (H) Kerninhalt steht im ersten HTML.** Hauptüberschrift, Fließtext, Preise, Kontakt (Telefon, Adresse, Öffnungszeiten), Navigation sowie Title und Description kommen in der Serverantwort an (SSR oder statisch generiert), nicht erst per Client-JavaScript; Interaktives darf clientseitig bleiben. Grund: Die KI-Crawler von OpenAI und Anthropic haben in einer Messung von Vercel und MERJ (12/2024) JavaScript-Dateien geladen, aber nicht ausgeführt, und lesen clientseitig gerenderten Inhalt deshalb nicht; die Crawler-Dokus der Hersteller sagen dazu nichts, das Verhalten kann sich ändern. Google rendert JavaScript, verlässt sich aber besser nicht allein darauf. Tiefe für KI-Sichtbarkeit: `ai-seo`.
 Prüfen: `curl -s https://domain/ | grep -i "<Telefonnummer>"`, ebenso Hauptüberschrift und einen Preis; bzw. Seitenquelltext (nicht das DevTools-DOM) durchsuchen. Fehlt es in der Serverantwort, Befund.
 Quelle: R79, Vercel/MERJ (The rise of the AI crawler, 17.12.2024), OpenAI Bots-Doku, Anthropic Hilfeartikel ClaudeBot.
+
+**LA11 (K) Mindestschutz und Betrieb, sobald es Server, Konten oder fremde Daten gibt.** Kein Ersatz für `security-review`.
+Schutz (K): Geheime Schlüssel nur am Server, nie im Client-Bundle oder Repo. Jede Anfrage wird am Server auf Berechtigung geprüft; ein ausgeblendeter Button ist kein Schutz. SQL nur parametrisiert. Passwörter mit Argon2id (mindestens 19 MiB, 2 Iterationen, Parallelität 1) oder beim Anmeldedienst. Sitzungs-Cookies `Secure`, `HttpOnly`, `SameSite=Lax` oder `Strict`. Rate-Limit auf Login, Passwort-Reset, Formularen und allem, was pro Aufruf Geld kostet.
+Betrieb (H): automatische Backups, das Zurückspielen mindestens einmal geprobt; Fehler-Tracking und Logs ohne Passwörter und Tokens; Timeout auf jedem Aufruf fremder Dienste (im Client E3); der Hauptfluss läuft vor jedem Deploy als Test; der Weg zurück zur vorigen Version ist bekannt.
+Skalierung erst bei gemessenem Bedarf (Praxis): Indizes, N+1-Abfragen und Caching-Header zuerst; Redis, wenn dieselbe teure Abfrage danach noch bremst; Load Balancer und mehrere Instanzen, wenn eine die gemessene Last nicht trägt oder ein Ausfall nicht hinnehmbar ist (dann ohne Zustand im Prozess); Queue, wenn Arbeit länger dauert als eine Anfrage warten darf; Circuit Breaker und verteiltes Tracing erst bei mehreren Diensten.
+Prüfen: gebautes Bundle nach Schlüsselmustern durchsuchen (`sk_live`, `service_role`, `PRIVATE KEY`); mit zweitem Konto fremde IDs abrufen (403 oder 404); Login 20-mal falsch (429 oder Sperre); `Set-Cookie` in der Antwort lesen; Datum des letzten geprobten Restores nennen.
+Quelle: R85; OWASP Cheat Sheets (Secrets Management, Authorization, SQL Injection Prevention, Password Storage, Logging), OWASP API Security 2023 (API4), MDN Secure Cookie Configuration, CISA #StopRansomware Guide; Tests, Rückweg und Skalierungsschwellen sind Praxis.

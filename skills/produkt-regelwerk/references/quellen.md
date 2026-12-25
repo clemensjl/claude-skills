@@ -89,6 +89,10 @@ Kurzcode = Instagram-Post `instagram.com/p/<code>/`. Reels sind Anlass, nicht Be
 | R82 | DhTFDXWRXoC | berkan.ki | Sieben UX-Gesetze: Peak-End (RT31), 60-30-10 (WD12); Rest N1, N8, RT3 |
 | R83 | x.com/aymenpursue/status/2136416706763612611 | aymenpursue (X-Post) | 10 UI-Bibliotheken gegen KI-Look (`bibliotheken.md`; HorizonX und Kobra nicht aufgenommen) |
 | R84 | x.com/MengTo/status/2136128931862651344 | MengTo (X-Post) | Shader-Quellen für Web und 3D (`bibliotheken.md`, `threejs-realismus`) |
+| R85 | x.com/Manixh02/status/2136334089724801319 | Manixh02 (X-Post) | 32 Stichworte zum Reparieren KI-gebauter Apps (LA11; Tempo- und UI-Punkte deckten L1, L4, E1, Z2, Z4, WD25 bis WD28 schon) |
+| R86 | x.com/DailyAIObserver/status/2136276957780484282 | DailyAIObserver (X-Post) | 20 Design-Quellen, die freien in `design-quellen.md` |
+| R87 | x.com/Linwzot/status/2136133549963010197 | Linwzot (X-Post) | Googles Design-Werkzeuge für KI (WD12: DESIGN.md-Format) |
+| R88 | x.com/lutzvis/status/2136171706389541152 | lutzvis (X-Post) | Zehn Verläufe als Bilder, nur beschrieben, nicht übernommen (WD35) |
 
 Ausgewertet, ohne neue Regel: Ddi5_OkoiDa (Tastatur, Alt-Text; deckt A2/A8, Zahlen Clickbait), DezZ8h7AnWZ (Werbung für Apple-HIG-Skills). 21 Grenzfälle (Tool-Listen, Inspirationsseiten) nicht aufgenommen.
 
@@ -114,6 +118,7 @@ Abgleich 24.12.2026 mit `ui-ux-pro-max` (nextlevelbuilder, v2.15.0, 141 UX-Richt
 | web.dev | LCP, Optimize LCP, Fetch Priority, Viewport Units, Carousels |
 | Stripe | docs.stripe.com: Idempotent Requests, Payment Intents, Decline Codes, 3-D Secure |
 | Duolingo | blog.duolingo.com: Improving the Streak, How Streaks Keep Learners Committed |
+| Sicherheit (25.12.) | cheatsheetseries.owasp.org (Secrets Management, Authorization, SQL Injection Prevention, Password Storage, Logging), owasp.org API Security Top 10 2023 (API4), developer.mozilla.org (Secure cookie configuration), cisa.gov (#StopRansomware Guide) |
 | Recht AT | RIS: FAGG (§ 4, § 8, § 13a, § 19, § 20 idF BGBl. I 59/2026), KSchG § 6c, PrAG § 9/§ 9a, ZaDiG 2018 § 56, TKG 2021 § 174, UWG § 1a und Anhang (idF BGBl. I 58/2026), ECG § 5 |
 | Recht EU | VRRL 2011/83/EU idF 2023/2673 und 2024/825, RL 98/6/EG Art. 6a, UCPD 2005/29/EG, DSA Art. 25, DSGVO Art. 4/7/20, EDPB Guidelines 03/2022, EuGH C-249/21, C-330/23, Kommissionsleitlinie 2021/C 526/02, CPC-Sweep 2022, DFA-Vorschlag COM(2026) 1100 |
 | Hersteller | Recurly, Recharge, Churnkey/ChurnWard, ChartMogul, Airship: nur Größenordnung, keine Kausalität |
