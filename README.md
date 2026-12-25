@@ -77,6 +77,7 @@ Diese Skills schreiben keine Rechtstexte, sondern entscheiden, ob die Implementi
 | [ux-details-audit](./skills/ux-details-audit/SKILL.md) | App oder Website auf 20 unsichtbare UX-Details prüfen (Skeletons, Optimistic Updates, Command Menu, Undo-Toasts, Safe Areas, Idempotency Keys und weitere) und die fehlenden priorisiert umsetzen, für Web, React/Next.js, Flutter und Electron |
 | [design-unslop](./skills/design-unslop/SKILL.md) | KI-generierte Landing Pages, Dashboards und App-Screens entslopen: Merkmal-Katalog mit Suchmustern, Richtung und Dials, neun Durchgänge, Pre-Flight. Bearbeitung von [unslop](https://github.com/heydamir/unslop) (Damir Sokolovsky) und [taste-skill](https://github.com/Leonxlnx/taste-skill), daher CC BY 4.0 |
 | [ki-sichtbarkeit](./skills/ki-sichtbarkeit/SKILL.md) | Prüfen, warum eine Marke in ChatGPT-Antworten mit Websuche vorkommt oder fehlt: Konversations-JSON holen, Fan-out-Queries, abgerufene, zitierte und verworfene Seiten auswerten, Maßnahmen ranken. Abruf-Skript und Parser (an einem echten JSON getestet) |
+| [threejs-realismus](./skills/threejs-realismus/SKILL.md) | Three.js-Szenen glaubwürdiger machen: Mangel, Fachbegriff und Umsetzung in neun Stufen, Versionstabelle (was in 0.188 fehlt), getestete Bausteine für Poisson-Verteilung, Wang-Kacheln, Durchlicht und Wind |
 
 ## Warum das nicht aus dem Modellgedächtnis kommt
 

@@ -349,6 +349,10 @@ Quelle: R50.
 Prüfen: Tab wechseln: gleitet der Marker (Transition vorhanden) oder springt er? Menge ändern: zählt der Zähler, wird nur der Endwert angesagt, und steht der Preis ohne Zählen sofort da?
 Quelle: R55 (Praxis).
 
+**M18 (N) Klickbare Karten heben sich beim Hover kaum merklich.** Vergrößerung 1 bis 2 %, dazu ein etwas tieferer Schatten, ca. 300 ms mit sofort anlaufender Kurve. Vorbild Apple Store (gemessen 25.12.2026, alle 80 Karten): `scale(1.01)`, `0.3s cubic-bezier(0, 0, .5, 1)`, Schatten von `2px 4px 12px rgb(0 0 0 / .08)` auf `2px 4px 16px rgb(0 0 0 / .16)`. Ab etwa 5 % springt die Karte und Text wird unscharf. Nur mit Zeiger (Z8), derselbe Zustand bei Tastaturfokus (A1). Karten ohne Klickziel bekommen keinen Hover-Effekt.
+Prüfen: `hover:scale-105` oder größer auf Karten ist ein Befund; ebenso Hover-Anhebung auf Karten, die nirgends hinführen.
+Quelle: R80, eigene Messung auf apple.com/store.
+
 ---
 
 ## X. Texte und Mikrocopy
@@ -404,8 +408,8 @@ Quelle: R35.
 **Q8 (M) Idempotency Keys für alles, was Geld kostet oder Daten anlegt** (Z2, CV21).
 Quelle: R35, UDA 19.
 
-**Q9 (N) Tooltips: nur der erste wartet.** Erster Tooltip nach ca. 400 bis 600 ms Verweilzeit; ist einer offen, erscheinen benachbarte sofort und ohne Animation, bis der Zeiger die Gruppe verlässt.
-Quelle: R50, EMIL.
+**Q9 (N) Tooltips: nur der erste wartet.** Erster Tooltip nach ca. 400 bis 600 ms Verweilzeit; ist einer offen, erscheinen benachbarte sofort und ohne Animation, bis der Zeiger die Gruppe verlässt. Zulässige Variante in einer Werkzeugleiste: ein einziger Tooltip gleitet zum nächsten Button (unter 200 ms, Text sofort lesbar).
+Quelle: R50, EMIL, R81.
 
 **Q10 (N) Scrollbereiche zeigen, dass es weitergeht.** Horizontale Leisten und Listen mit abgeschnittenem Inhalt bekommen an der Kante eine weiche Ausblendung (`mask-image: linear-gradient(...)`) oder einen angeschnittenen nächsten Eintrag, statt hart abzuschneiden. Die Ausblendung verschwindet am Ende.
 Quelle: R51.

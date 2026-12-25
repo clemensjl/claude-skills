@@ -5,7 +5,7 @@ description: Use when building, changing or reviewing any user-facing product su
 
 # Produkt-Regelwerk
 
-Verbindliche Regeln für Bedienbarkeit, Webdesign, Conversion, Retention und Launch, branchenübergreifend für Apps, SaaS, Shops und Websites. Gebündelt aus `ux-details-audit`, `emil-design-eng`, `apple-design`, `accessibility` (WCAG 2.2), Vercels Web Interface Guidelines, `signup`, `onboarding`, `review-animations`, `motion-design`, `break-ui`, `mobile-native`, 64 ausgewerteten Instagram-Reels (zuletzt 18.12.2026) und einer Recherche in Primärquellen (Baymard, NN/g, W3C, web.dev, Stripe, Duolingo, RIS, EUR-Lex; Rechtsstand AT/EU 15.11.2026, gegengeprüft).
+Verbindliche Regeln für Bedienbarkeit, Webdesign, Conversion, Retention und Launch, branchenübergreifend für Apps, SaaS, Shops und Websites. Gebündelt aus `ux-details-audit`, `emil-design-eng`, `apple-design`, `accessibility` (WCAG 2.2), Vercels Web Interface Guidelines, `signup`, `onboarding`, `review-animations`, `motion-design`, `break-ui`, `mobile-native`, 67 ausgewerteten Instagram-Reels (zuletzt 25.12.2026) und einer Recherche in Primärquellen (Baymard, NN/g, W3C, web.dev, Stripe, Duolingo, RIS, EUR-Lex; Rechtsstand AT/EU 15.11.2026, gegengeprüft).
 
 **Kernprinzip 1: Eine Regel gilt erst als erfüllt, wenn sie im laufenden Produkt nachweisbar ist.** Geschriebener Code, ein importiertes Paket oder ein CSS-Property ist kein Beleg. Die meisten Fehler entstehen, weil ein Zustand (Laden, Leer, Fehler, Doppeltap, langer Name, Tastatur offen, Zahlung abgelehnt, Kündigung) beim Bauen nie angesehen wurde.
 
@@ -170,4 +170,4 @@ Für Tiefe in einem Teilgebiet zusätzlich laden, falls installiert: `ux-details
 - `references/verifikation.md`: Start, agentfenster-Ablauf, Mess-Skripte, Extremdaten, Domänen-Prüfungen
 - `references/widersprueche.md`: W1 bis W22, welche Quelle wo nachgibt
 - `references/mythen.md`: Y1 bis Y22, Behauptungen, die nicht als Regel gelten
-- `references/quellen.md`: Skill-Kürzel, Reels R01 bis R79 mit Post-Code, Primärquellen
+- `references/quellen.md`: Skill-Kürzel, Reels R01 bis R82 mit Post-Code, Primärquellen
