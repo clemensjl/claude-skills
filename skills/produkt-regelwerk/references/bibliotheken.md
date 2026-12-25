@@ -1,6 +1,6 @@
 # Freie UI- und Effekt-Bibliotheken
 
-Geprüft am 25.12.2026: Lizenz im Repo gelesen, Stichprobe im Quelltext, nichts installiert oder gerendert. Lizenz, Umfang und Preisgrenze vor dem Einsatz neu prüfen. Anlass: R83, R84.
+Geprüft am 25.12.2026: Lizenz im Repo gelesen, Stichprobe im Quelltext, nichts installiert oder gerendert. Lizenz, Umfang und Preisgrenze vor dem Einsatz neu prüfen. Anlass: R83, R84, R89.
 
 **Eine Bibliothek ersetzt keine Designrichtung.** Stil, Schrift und Farben kommen aus dem Projekt (`frontend-design`, `design-unslop`); das Regelwerk gibt Verhalten und Grenzen vor. Jeder übernommene Baustein wird wie eigener Code geprüft (C1 bis C27, A2, M7, M10, WD25).
 
@@ -17,6 +17,22 @@ Geprüft am 25.12.2026: Lizenz im Repo gelesen, Stichprobe im Quelltext, nichts 
 | [bencho.dev](https://bencho.dev) (`cabralorenzo/bencho`) | verspielte Einzelstücke (Drag, Press); React, `framer-motion`, CSS | MIT: 44 Blöcke | `npx shadcn@latest add https://bencho.dev/r/<name>.json` | nicht für Hauptaktionen: `slide-confirm` hat keinen Tastaturweg (verletzt A2, T7) |
 | [evilcharts.com](https://evilcharts.com) (`legions-developer/evilcharts`) | animierte Charts; Recharts oder ECharts, shadcn | MIT: ganz | `npx shadcn@latest add @evilcharts/<name>` | nüchterne Datenansicht; `accessibilityLayer` je Chart nachsehen |
 | [transitions.dev](https://transitions.dev) (`Jakubantalik/transitions.dev`) | Übergänge als CSS-Schnipsel, frameworkunabhängig, mit Reduced-Motion-Guard | eigene Lizenz: 51 Übergänge frei, auch kommerziell, nicht als eigene Bibliothek weitergeben; 15 Pro | von der Seite kopieren oder `npx transitions-dev add <name>` | Werte gegen M2 bis M5 prüfen |
+
+## Animation: welches Werkzeug
+
+Die erste Zeile, die reicht, gewinnt. Ob überhaupt animiert wird und die Stufen CSS, WAAPI, Motion stehen in `animate` (Schritt 3) und `pick-ui-library`, falls installiert; Werte und Grenzen in M1 bis M18. Stand 25.12.2026 (R89), Größen sind Herstellerangaben.
+
+| Bedarf | Werkzeug | Lizenz | Reduced Motion (M7) und Größe |
+|---|---|---|---|
+| Hover, Drücken, Erscheinen, feste Abläufe | CSS-Transitions, `@starting-style`, Keyframes; per Skript WAAPI | Plattform | `@media (prefers-reduced-motion: reduce)`; keine Bytes |
+| Ansichtswechsel, Element wandert von Ansicht zu Ansicht | View Transition API (im selben Dokument Baseline seit 2025) | Plattform | ohne Unterstützung direkt umschalten (`if (!document.startViewTransition)`); Bewegung selbst per `@media` abschalten |
+| Federn, Layout- und Exit-Animationen, Gesten | [Motion](https://motion.dev) (`motiondivision/motion`) | MIT | `<MotionConfig reducedMotion="user">` schaltet Transform- und Layout-Animationen ab. Laut motion.dev: `useAnimate` mini rund 3 KB, `motion`-Komponente rund 33 KB, mit `LazyMotion` ab rund 5 KB |
+| Zeitleisten, Stagger, SVG-Zeichnen, ohne React | [Anime.js](https://animejs.com) (`juliangarnier/anime`) | MIT | im Quelltext keine Abfrage gefunden: selbst per `matchMedia`. Laut animejs.com rund 10 KB für Timer und Animation, 49 KB mit allen Modulen |
+| viele bewegliche 2D-Objekte, die man anklickt und zieht (Editor, Sitzplan, Markierungen) | [Konva](https://konvajs.org) (`konvajs/konva`), Canvas | MIT | keine Abfrage eingebaut; Canvas-Inhalt ist für Tastatur und Screenreader unsichtbar: DOM-Alternative bauen (A2, A3, T7) |
+| gezeichnete Formen, wahlweise als SVG, Canvas oder WebGL | [Two.js](https://two.js.org) (`jonobr1/two.js`) | MIT | wie Konva |
+| fertige Animationsdatei aus der Gestaltung (Lottie, `.lottie`) | [dotLottie Web](https://github.com/LottieFiles/dotlottie-web) | MIT | keine Abfrage gefunden: bei Reduced Motion Standbild; Player lädt nach, Größe messen (WD25) |
+
+Nicht neu einbauen, weil sie ruhen: `airbnb/lottie-web` (letzter Commit 11/2024), `CreateJS/TweenJS` (2021), `lume/lume` (Hauptzweig seit 10/2025 still, Alpha).
 
 ## Effekte (Canvas, WebGL, WebGPU)
 
