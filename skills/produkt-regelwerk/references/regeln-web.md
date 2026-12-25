@@ -53,9 +53,9 @@ Quelle: MAT3 Color Roles, R28.
 **WD11 (H) Dark Mode technisch vollständig:** `color-scheme: light dark`, `prefers-color-scheme` plus gespeicherter manueller Umschalter, `<meta name="theme-color">` je Schema, kein weißer Blitz beim Laden, Logos und Bilder mit Dark-Variante geprüft, Autofill gestaltet (FO9).
 Quelle: web.dev (Praxis).
 
-**WD12 (M) Farben als Tokens, Palette aus einer Basis abgeleitet.** Eine Primärfarbe, 1 bis 2 neutrale Skalen mit 9 bis 11 Stufen, semantische Farben (Erfolg, Warnung, Fehler, Info). Primärfarbe auf höchstens ca. 10 % der Fläche. Palette in HSL/OKLCH aufbauen: Farbton fix, Helligkeit und Sättigung je Rolle getrennt gesteuert.
+**WD12 (M) Farben als Tokens, Palette aus einer Basis abgeleitet.** Eine Primärfarbe, 1 bis 2 neutrale Skalen mit 9 bis 11 Stufen, semantische Farben (Erfolg, Warnung, Fehler, Info). Primärfarbe auf höchstens ca. 10 % der Fläche (Faustregel 60-30-10: Grundfläche, zweite Fläche, Akzent; Richtwert aus der Gestaltung, kein Messwert). Palette in HSL/OKLCH aufbauen: Farbton fix, Helligkeit und Sättigung je Rolle getrennt gesteuert.
 Prüfen: Hex-Werte direkt in Komponenten statt Tokens sind ein Befund (M).
-Quelle: MAT3, R28 (Praxis).
+Quelle: MAT3, R28, R82 (Praxis).
 
 ---
 

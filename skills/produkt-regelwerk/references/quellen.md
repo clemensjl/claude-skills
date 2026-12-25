@@ -16,7 +16,7 @@
 | BU | `break-ui` und dessen `CATALOG.md` |
 | MN | `mobile-native` |
 
-## Reels (Instagram, gespeichert von Clemens; ausgewertet 31.10., 15.11., 29.11., 11.12. und 18.12.2026)
+## Reels (Instagram, gespeichert von Clemens; ausgewertet 31.10., 15.11., 29.11., 11.12., 18.12. und 25.12.2026)
 
 Kurzcode = Instagram-Post `instagram.com/p/<code>/`. Reels sind Anlass, nicht Beleg: Wo eine Reel-Zahl ohne Quelle war, steht in der Regel eine Primärquelle daneben oder die Regel ist als Praxis markiert.
 
@@ -84,6 +84,9 @@ Kurzcode = Instagram-Post `instagram.com/p/<code>/`. Reels sind Anlass, nicht Be
 | R77 | Dgfh2K8gUN4 | eeshan.devs | App Store: andere Plattformen in Metadaten, DSA-Trader-Adresse, Small Business Program, Force-Update, Featuring-Nominierung (`stacks.md`; Behauptung "Solo-Dev zeigt Wohnadresse" widerlegt, Postfach erlaubt) |
 | R78 | DgwrQW-T4Lz | aidendjohnston | Schneller durchs Review: alles durchklicken, Rechtliches und Preise vollständig, ungewöhnliche Preise begründen, Expedited nur im Notfall (`stacks.md`; Durchklicken deckt X6 und Kernprinzip 1) |
 | R79 | Dg5lPm9uvAB | byizayuh | Die gemessenen KI-Crawler (OpenAI, Anthropic u. a., Stand 12/2024) führen kein JavaScript aus, Inhalt serverseitig rendern, Prüfung per Seitenquelltext (LA10) |
+| R80 | DhU7oQGgXsM | metic.studio_official | Apple-Store-Karten: 1 % Vergrößerung beim Hover, 0,3 s, eigene Kurve (M18; am 25.12.2026 auf apple.com/store nachgemessen, stimmt) |
+| R81 | DhV7StXx1Sh | charles.unemployed | 10 UI-Animationen: wandernder Tooltip (Q9); schneller Modal-Ausgang deckt M2, Platz machen beim Ziehen M13 |
+| R82 | DhTFDXWRXoC | berkan.ki | Sieben UX-Gesetze: Peak-End (RT31), 60-30-10 (WD12); Rest N1, N8, RT3 |
 
 Ausgewertet, ohne neue Regel: Ddi5_OkoiDa (Tastatur, Alt-Text; deckt A2/A8, Zahlen Clickbait), DezZ8h7AnWZ (Werbung für Apple-HIG-Skills). 21 Grenzfälle (Tool-Listen, Inspirationsseiten) nicht aufgenommen.
 
@@ -92,6 +95,8 @@ Durchgang 29.11.2026 (26 neue Posts der Sammlung "KI"): R43 bis R54 aufgenommen.
 Durchgang 11.12.2026 (30 neue Posts der Sammlung "KI"): R55 bis R68 aufgenommen. Ohne neue Regel, weil schon abgedeckt: DfaudXHIA9K (Fehler beim Verlassen zeigen, bei Korrektur ausblenden, FO2; die Frage "jede Ziffer oder alle 16" beantwortet Baymard, jetzt in FO2). Anderer Skill: Dgs7P7HOEqh (Schutz vor KI-Klonen, `security-review`). Nur Werkzeug-Hinweise: Dfrhmo1veqI (GameDev-Skills), DgzwS5qpYlP (GitHub-Repos), Dghu02nIVbv (Komponentenbibliothek Bencho), DfPGngMg3mx (Awwwards- und Apple-Design-Skills), DgnR4v4IO-t (Scroll-Effekte als Inspiration), DglR6-yseJG und DgeL7IxosZL (3D-Werkzeug Forma). Nicht Thema: DgqOogHyStY (Prompt-Pyramide), DgnZjX_izKI (KI-Kurse), DgfYFitShio (Reel-Automation), DgiCNMfI60I (Sprach-KI), DgSd987hcDW (Lernvideos), DfpNtCJMnmv (Rezept), DeeR2JyNrx- (ohne Inhalt). Bewusst nicht aufgenommen aus R55, R60, R61: Magnetic Button, Mouse Spotlight, Expanding Button und Hover-Effekt-Buttons (Dekoration oder nur per Hover, Z8; keine prüfbaren Werte) sowie Hold-to-confirm und Slide-to-confirm (Bestätigung bei Unumkehrbarem deckt Z5, Gesten brauchen eine Alternative nach T7, keine prüfbaren Werte).
 
 Durchgang 18.12.2026 (12 Kandidaten): R69 bis R79 aufgenommen. Ohne neue Regel: Dg_ZLhWy0RE (UI-Bauteile beim Namen nennen: Action Sheet, Context Menu, Picker Wheel; Vokabular für Aufträge an die KI, kein prüfbares Produktkriterium, Begriffe für Bewegung liefert `animation-vocabulary`, für Stile WD34). Aus R70 nicht übernommen: kontextuelle Bedienelemente, direkte Manipulation, Visualisierung statt Zahlenkolonnen (richtig, aber ohne prüfbare Grenze).
+
+Durchgang 25.12.2026 (15 neue Posts der Sammlung "KI"): R80 bis R82 aufgenommen. Ohne neue Regel: DhUn2-bxxE4 (10 Übergänge; Ziffernrolle M17, Karte öffnet M12, Kopiert-Haken und Fehler-Schütteln Z9/M14, Umsortieren M13, Gummiband M11; Theme-Welle widerspricht M16, Dock-Vergrößerung und Schieben-zum-Zahlen bleiben Geschmack). Anderer Skill: DhWBc0Jxbiy, DhVKMwOzeMP, DhIxDTipAzn und DhRUwEmip4p (3D-Realismus, Wang-Kacheln, `threejs-realismus`).
 
 Abgleich 24.12.2026 mit `ui-ux-pro-max` (nextlevelbuilder, v2.15.0, 141 UX-Richtlinien): keine neue Regel. Zwei Testläufe mit diesem Skill (Karte, Tabelle, Filter-Chips, KI-Chat, fehlschlagendes Speichern) lösten die geprüften Kandidaten ohne eigene Regel richtig: Kartennachweis, Popup-Inhalt als Text, umbrechende Chips mit `aria-pressed`, KI-Hinweis, Stopp und Wiederholen, bleibende Fehlermeldung, Enter bei IME-Eingabe. Dabei fiel der Widerspruch in WD31 auf (`de-AT` setzt das € voran), dort korrigiert.
 

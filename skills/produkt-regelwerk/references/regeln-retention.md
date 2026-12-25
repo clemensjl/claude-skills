@@ -31,6 +31,10 @@ Quelle: MAT3 Notifications.
 **RT5 (M) Leere Zustände sind Onboarding:** jede leere Liste erklärt den Bereich und bietet die Aktion zum ersten Eintrag, optional mit Beispieldaten (E1).
 Quelle: ON, E1.
 
+**RT31 (N) Das Ende einer Aufgabe ist gestaltet, nicht nur vorbei.** Nach dem Kernablauf (Lektion, Bestellung, Export, Einrichtung) folgt ein eigener Abschluss: was erreicht wurde, mit echten Werten, und genau ein sinnvoller nächster Schritt. Aufwand nach Bedeutung: Routine bekommt nur die Bestätigung nach Z3, eine Feier ist seltenen Meilensteinen vorbehalten und blockiert nie. Kein Upsell und keine Bewertungsbitte vor der Bestätigung. Wichtiger als ein schönes Ende ist, den schlimmsten Moment des Ablaufs zu beseitigen (Fehler, Datenverlust, Wartezeit), denn auch der bleibt hängen.
+Prüfen: Kernablauf bis zum Schluss durchspielen: endet er mit Ergebnis und nächstem Schritt oder fällt man kommentarlos auf die Liste zurück?
+Quelle: R82, NN/g (Peak-End Rule, 2018; beruft sich auf Kahneman u. a. 1993, für Produkt-Oberflächen nur übertragen).
+
 ---
 
 ## RT-B. Gewohnheit und Streaks
