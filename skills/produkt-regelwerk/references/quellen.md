@@ -93,6 +93,7 @@ Kurzcode = Instagram-Post `instagram.com/p/<code>/`. Reels sind Anlass, nicht Be
 | R86 | x.com/DailyAIObserver/status/2136276957780484282 | DailyAIObserver (X-Post) | 20 Design-Quellen, die freien in `design-quellen.md` |
 | R87 | x.com/Linwzot/status/2136133549963010197 | Linwzot (X-Post) | Googles Design-Werkzeuge für KI (WD12: DESIGN.md-Format) |
 | R88 | x.com/lutzvis/status/2136171706389541152 | lutzvis (X-Post) | Zehn Verläufe als Bilder, nur beschrieben, nicht übernommen (WD35) |
+| R89 | x.com/maxinspo/status/2136424710351020410 | maxinspo (X-Post) | 14 Animations-Repos (`bibliotheken.md`, Abschnitt Animation; Video- und Exportwerkzeuge nicht aufgenommen) |
 
 Ausgewertet, ohne neue Regel: Ddi5_OkoiDa (Tastatur, Alt-Text; deckt A2/A8, Zahlen Clickbait), DezZ8h7AnWZ (Werbung für Apple-HIG-Skills). 21 Grenzfälle (Tool-Listen, Inspirationsseiten) nicht aufgenommen.
 
