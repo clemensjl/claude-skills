@@ -56,7 +56,7 @@ Bedienbarkeit gilt immer. Die übrigen Domänen kommen dazu, sobald der Auftrag 
 - WD1/WD3 H: Zeilen 45 bis 90 Zeichen, Text ≥ 16 px in `rem`. WD9 M: weder reines Schwarz noch reines Weiß als Textfläche. WD10/11 H: Dark Mode als eigene Palette, ohne Flash.
 - WD15 H: ein H1, lückenlose Überschriften, H1 sagt was und für wen. WD19/WD20 H: Hero beantwortet in 5 s was, für wen, welcher Nutzen; ein konkreter primärer CTA.
 - WD22 H: Desktop-Navigation sichtbar. WD25 H: LCP ≤ 2,5 s, CLS ≤ 0,1, Seite < 1,5 MB. WD29 H: Platz für deutschen Text, Buttons stapeln statt kürzen. WD31 H: Beträge über `Intl` in einer Locale (`de-AT` `€ 39,99`, `de-DE` `39,99 €`).
-- LA1 K: echte 404. LA2 bis LA5 H: Title, Description, OG-Bild, Favicon, robots/Sitemap. LA7 K: Impressum und Datenschutz im Footer (Inhalt über `legal-at`). LA10 H: Kerninhalt im ersten HTML, nicht erst per Client-JS. WD32 H: Anfrageformular kurz, eine Frage pro Schritt.
+- LA1 K: echte 404. LA2 bis LA5 H: Title, Description, OG-Bild, Favicon, robots/Sitemap. LA7 K: Impressum und Datenschutz im Footer (Inhalt über `legal-at`). LA10 H: Kerninhalt im ersten HTML, nicht erst per Client-JS. LA11 K: Schlüssel und Berechtigungsprüfung am Server, Rate-Limit; Backup mit geprobtem Restore. WD32 H: Anfrageformular kurz, eine Frage pro Schritt.
 
 **Conversion**
 - CV1 K: Bestell-Button "zahlungspflichtig bestellen" oder gleichartig eindeutig. CV2 K: Gesamtpreis und Abo-Bedingungen direkt darüber.
@@ -171,4 +171,5 @@ Für Tiefe in einem Teilgebiet zusätzlich laden, falls installiert: `ux-details
 - `references/widersprueche.md`: W1 bis W22, welche Quelle wo nachgibt
 - `references/mythen.md`: Y1 bis Y22, Behauptungen, die nicht als Regel gelten
 - `references/bibliotheken.md`: freie UI- und Effekt-Bibliotheken mit Lizenz und Grenzen; lesen, bevor ein Baustein aus fremder Quelle übernommen wird
-- `references/quellen.md`: Skill-Kürzel, Reels R01 bis R84 mit Post-Code, Primärquellen
+- `references/design-quellen.md`: freie Icons, Schriften, Illustrationen und Werkzeuge mit Lizenz; lesen, bevor fremdes Material ins Produkt kommt
+- `references/quellen.md`: Skill-Kürzel, Posts R01 bis R88, Primärquellen
