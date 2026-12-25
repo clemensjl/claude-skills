@@ -37,7 +37,7 @@ Die Reihenfolge ist Absicht: Licht und Form tragen das Bild, Effekte überdecken
 | 3 Material | glatte Flächen | Normal Map | Risse, Poren, Holzmaserung; Silhouette bleibt unverändert, dafür Stufe 2 |
 | 3 Material | fabrikneu | Weathering, Edge Wear | Moos nach Normale (oben), Schmutz in Vertiefungen, abgeriebene Kanten heller |
 | 4 Verteilung | Kopien in Reihe | Instancing + Poisson-Disc | `InstancedMesh`, Position aus `poisson()`, dazu Drehung, Größe, Farbton streuen |
-| 4 Verteilung | Boden wiederholt sich | Wang-Kacheln | `wangAtlas()` + `wangMaterial()`; auffällige Details in die Kachelmitte, am Rand kommen sie öfter vor |
+| 4 Verteilung | Boden wiederholt sich | Wang-Kacheln | `wangTextur()` + `wangMaterial()`; auffällige Details in die Kachelmitte, am Rand kommen sie öfter vor |
 | 4 Verteilung | harte Grenze zwischen Gras und Fels | Texture Splatting | Texturen nach Höhe, Neigung und Rauschen mischen |
 | 5 Tiefe | Fugen und Ecken zu hell | Ambient Occlusion | siehe Versionstabelle; statische Szenen: AO einbacken (`aoMap`) |
 | 5 Tiefe | Ferne so klar wie Nähe | Luftperspektive | `FogExp2` in Himmelsfarbe; Lichtstrahlen siehe Tabelle |
@@ -77,17 +77,11 @@ Ein Projekt auf `WebGLRenderer`, das AO oder SSR per Pass nutzt, hebt three also
 `scripts/bausteine.mjs` ins Projekt kopieren (keine Abhängigkeiten, nur `WebGLRenderer`):
 
 ```js
-import { poisson, zufall, wangAtlas, wangMaterial, blattMaterial } from './bausteine.mjs'
+import { poisson, zufall, wangTextur, wangMaterial, blattMaterial } from './bausteine.mjs'
 
-// Boden ohne sichtbare Wiederholung: muster(id, x, y) → [r,g,b], kachelbar mit Periode 1
-const { daten, groesse } = wangAtlas(muster, 128)
-const atlas = new THREE.DataTexture(daten, groesse, groesse)
-atlas.colorSpace = THREE.SRGBColorSpace
-atlas.magFilter = THREE.LinearFilter
-atlas.minFilter = THREE.LinearMipmapLinearFilter
-atlas.generateMipmaps = true
-atlas.needsUpdate = true
-const boden = wangMaterial(new THREE.MeshStandardMaterial({ map: atlas, roughness: 1 }), 128)
+// Boden ohne sichtbare Wiederholung: muster(id, x, y) → [r,g,b] von 0 bis 1, kachelbar mit Periode 1
+// (Beispiel `wiese` in bausteine.test.mjs). [20, 20] = Kacheln über die ganze Fläche.
+const boden = wangMaterial(THREE, new THREE.MeshStandardMaterial({ roughness: 1 }), wangTextur(THREE, muster), [20, 20])
 
 // Gras: Punkte mit Mindestabstand, Gegenlicht und Wind
 const punkte = poisson(16, 12, 0.4, zufall(7))
@@ -97,7 +91,7 @@ gras.userData.u.zeit.value = uhr
 gras.userData.u.sonne.value.copy(sonne.position).normalize().transformDirection(camera.matrixWorldInverse)
 ```
 
-Prüfen: `node bausteine.mjs --test` (Mindestabstand, Kachelnähte). Grenzen: Der Schatten der Blätter folgt dem Wind nicht (dafür `customDepthMaterial` mit derselben Verschiebung), und das Durchlicht kennt keine Schatten.
+Prüfen: `node scripts/bausteine.test.mjs` (Mindestabstand, Kachelnähte). Grenzen: Der Schatten der Blätter folgt dem Wind nicht (dafür `customDepthMaterial` mit derselben Verschiebung), und das Durchlicht kennt keine Schatten.
 
 ## Budget in Echtzeit
 

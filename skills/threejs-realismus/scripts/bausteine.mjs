@@ -1,5 +1,5 @@
 // Bausteine für threejs-realismus. Reines JS ohne Abhängigkeit, three kommt als Parameter.
-// Selbsttest: node bausteine.mjs --test
+// Test: node bausteine.test.mjs (nicht mit ins Projekt kopieren)
 
 /** Reproduzierbarer Zufall (mulberry32), damit eine Szene bei jedem Lauf gleich aussieht. */
 export function zufall(saat = 1) {
@@ -82,40 +82,54 @@ export function wangFarbe(muster, nr, x, y, rand = 0.22) {
   )
 }
 
-/** 4x4-Atlas mit allen 16 Kacheln als RGBA-Bytes (für THREE.DataTexture). */
-export function wangAtlas(muster, px = 128) {
-  const n = px * 4
-  const daten = new Uint8Array(n * n * 4)
+/** Alle 16 Kacheln als Array-Textur, eine Ebene je Kachel: Mipmaps mischen so nie fremde Nachbarn hinein. */
+export function wangTextur(THREE, muster, px = 128) {
+  const daten = new Uint8Array(px * px * 4 * 16)
+  let k = 0
   for (let nr = 0; nr < 16; nr++)
     for (let j = 0; j < px; j++)
       for (let i = 0; i < px; i++) {
-        const f = wangFarbe(muster, nr, i / (px - 1), j / (px - 1))
-        const k = ((Math.floor(nr / 4) * px + j) * n + (nr % 4) * px + i) * 4
-        for (let c = 0; c < 3; c++) daten[k + c] = Math.max(0, Math.min(255, f[c] * 255))
-        daten[k + 3] = 255
+        for (const v of wangFarbe(muster, nr, (i + 0.5) / px, (j + 0.5) / px))
+          daten[k++] = Math.max(0, Math.min(255, v * 255))
+        daten[k++] = 255
       }
-  return { daten, groesse: n, kachel: px }
+  const t = new THREE.DataArrayTexture(daten, px, px, 16)
+  t.format = THREE.RGBAFormat
+  t.colorSpace = THREE.SRGBColorSpace
+  t.magFilter = THREE.LinearFilter
+  t.minFilter = THREE.LinearMipmapLinearFilter
+  t.generateMipmaps = true
+  t.anisotropy = 8
+  t.needsUpdate = true
+  return t
 }
 
-/** Lässt ein Material mit `map` = Wang-Atlas die Kacheln zufällig und passend auslegen. uv zählt Kacheln. */
-export function wangMaterial(material, kachelPx = 128) {
+/**
+ * Lässt ein Standard- oder Physical-Material die Kacheln zufällig und passend auslegen.
+ * `kacheln` = [Anzahl in u, Anzahl in v] über den UV-Bereich 0 bis 1. Belegt `material.map`.
+ */
+export function wangMaterial(THREE, material, textur, kacheln) {
+  const weiss = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1)
+  weiss.repeat.set(kacheln[0], kacheln[1])
+  weiss.needsUpdate = true
+  material.map = weiss // liefert nur die skalierten UVs
   material.onBeforeCompile = (s) => {
+    s.uniforms.uWang = { value: textur }
     s.fragmentShader = s.fragmentShader
       .replace(
         '#include <common>',
         `#include <common>
+uniform highp sampler2DArray uWang;
 float wKante(vec2 p, float s) { return step(.5, fract(sin(dot(p, vec2(127.1, 311.7)) + s) * 43758.5453)); }
-vec4 wangTex(sampler2D t, vec2 uv) {
-  vec2 c = floor(uv), f = fract(uv);
+vec4 wangTex(vec2 uv) {
+  vec2 c = floor(uv);
   float nr = wKante(c, 0.) + 2. * wKante(c + vec2(1., 0.), 0.) + 4. * wKante(c, 7.) + 8. * wKante(c + vec2(0., 1.), 7.);
-  float h = .5 / ${kachelPx.toFixed(1)};
-  vec2 a = (vec2(mod(nr, 4.), floor(nr / 4.)) + mix(vec2(h), vec2(1. - h), f)) / 4.;
-  return textureGrad(t, a, dFdx(uv) / 4., dFdy(uv) / 4.);
+  return textureGrad(uWang, vec3(uv - c, nr), dFdx(uv), dFdy(uv));
 }`
       )
-      .replace('#include <map_fragment>', 'diffuseColor *= wangTex(map, vMapUv);')
+      .replace('#include <map_fragment>', 'diffuseColor *= wangTex(vMapUv);')
   }
-  material.customProgramCacheKey = () => `wang_${kachelPx}`
+  material.customProgramCacheKey = () => 'wang'
   return material
 }
 
@@ -154,36 +168,4 @@ transformed.x += (sin(uZeit * 1.6 + wPhase) + .4 * sin(uZeit * 4.3 + wPhase * 2.
   material.customProgramCacheKey = () => `blatt_${staerke}_${wind}`
   material.userData.u = u
   return material
-}
-
-/** Kachelbares Beispielmuster (Periode 1) aus Sinuswellen, nur für Test und Demo. */
-export function wiese(id, x, y) {
-  const r = zufall(id * 97 + 5)
-  let v = 0
-  for (let k = 0; k < 14; k++) {
-    const fx = Math.floor(r() * 17) - 8
-    const fy = Math.floor(r() * 17) - 8
-    v += Math.sin((fx * x + fy * y + r()) * Math.PI * 2) / 14
-  }
-  const t = 0.5 + v * 1.6
-  return [0.12 + 0.2 * t, 0.28 + 0.3 * t, 0.07 + 0.1 * t]
-}
-
-if (typeof process !== 'undefined' && process.argv?.includes('--test')) {
-  const { strict: assert } = await import('node:assert')
-  const p = poisson(20, 20, 1)
-  let min = Infinity
-  p.forEach((a, i) => p.slice(i + 1).forEach((b) => (min = Math.min(min, Math.hypot(a[0] - b[0], a[1] - b[1])))))
-  assert(min >= 1, 'Mindestabstand')
-  assert(p.length > 230, 'dicht genug')
-  let max = 0
-  for (let a = 0; a < 16; a++)
-    for (let b = 0; b < 16; b++)
-      for (let t = 0; t <= 1; t += 1 / 32) {
-        const diff = (f, g) => Math.max(...f.map((v, i) => Math.abs(v - g[i])))
-        if (((a >> 1) & 1) === (b & 1)) max = Math.max(max, diff(wangFarbe(wiese, a, 1, t), wangFarbe(wiese, b, 0, t)))
-        if (((a >> 3) & 1) === ((b >> 2) & 1)) max = Math.max(max, diff(wangFarbe(wiese, a, t, 1), wangFarbe(wiese, b, t, 0)))
-      }
-  assert(max < 1e-9, `Naht ${max}`)
-  console.log(`ok: ${p.length} Punkte, kleinster Abstand ${min.toFixed(3)}, größte Naht ${max.toExponential(1)}`)
 }
