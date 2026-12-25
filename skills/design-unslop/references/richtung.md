@@ -57,6 +57,15 @@ Was die Dials steuern:
 
 Die Beispiele zeigen nur die Form. Die Antwort kommt aus dem Produkt, auch wenn ein Beispiel zufällig passt.
 
+### Referenzen, wenn keine Marke da ist `[d]`
+
+Vor dem ersten Screen, besonders wenn mehrere Richtungen zur Wahl stehen:
+
+- Zum Charakter ein Gegenwort je Eigenschaft: nicht das Gegenteil, sondern das naheliegende Misslingen (ruhig, aber nicht schläfrig).
+- Je Referenz eine Zeile "Übernommen:" mit genau einer benannten Sache und eine Zeile "Nicht übernommen:". Ein Teil der Referenzen kommt von außerhalb von Oberflächen (Druck, Beschilderung, Verpackung, Räume). Nur nennen, was wirklich angesehen wurde.
+- Mehrere Richtungen unterscheiden sich auf mindestens zwei Achsen (warm oder kühl, dicht oder luftig, Serif oder Grotesk, still oder bewegt), nicht nur im Akzent.
+- Jede Richtung an einer kleinen Probe zeigen (Überschrift, Absatz, Button, Eingabefeld, eine Datenzeile), nicht nur an Farbfeldern.
+
 ## 5. Fundament wählen `[t]`
 
 Ein echtes Design-System hat Vorrang vor selbstgebautem CSS. Ein System pro Projekt, nie zwei mischen. Offizielle Pakete installieren, nicht nachbauen. Vor jedem Import `package.json` prüfen und fehlende Pakete mit Installationsbefehl nennen.

@@ -11,6 +11,14 @@ Zusammenführung von zwei offenen Skills:
 | [unslop](https://github.com/heydamir/unslop) | Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), Urheber der "Unslopping"-Serie | CC BY 4.0 | Ablauf (Audit, Ausmaß, Richtung, neun Durchgänge, Check), Slop-Merkmale, fünf Zeilen Richtung, Tokens, Visual- und Prompt-Regeln |
 | [taste-skill](https://github.com/Leonxlnx/taste-skill) (`design-taste-frontend`) | Leonxlnx | MIT | Design Read, drei Dials, Design-System-Wahl, Layout-Disziplin für Landing Pages, Produktionstest-Merkmale, Em-Dash-Verbot, Pre-Flight-Struktur, Redesign-Schutzregeln |
 
+Später ergänzt, in eigenen Worten und ohne übernommenen Text (Stand 25.12.2026):
+
+| Kürzel | Quelle | Lizenz | Ergänzt |
+|---|---|---|---|
+| `[n]` | [no-slop-ui](https://github.com/LeoStehlik/no-slop-ui) (Leo Stehlik) | MIT | K15, D6, B16, Vergleich unter gleichen Bedingungen |
+| `[d]` | [no-slop-design](https://github.com/agshinrajabov/no-slop-design) (Agshin Rajabov u. a.) | MIT | B17, M12, X6, X7, Referenzen und Gegenworte |
+| `[a]` | [design-anti-slop](https://github.com/prathameshagrawal/design-anti-slop) (prathameshagrawal) | keine Lizenzdatei, nur Ideen | D5, D6 |
+
 Jede Regel in `references/` trägt ein Kürzel `[u]`, `[t]` oder `[u+t]` für ihre Herkunft. Wo sich beide widersprechen, entscheidet `references/entscheidungen.md` und nennt den Grund.
 
 Nicht übernommen: unslops Story-Video und Playwright-Skripte, Referenzbilder und Glyph-Effekte; taste's GSAP-Code-Gerüste, Pattern-Vokabular, Block-Library-Schema und Design-System-Anhänge. Wer das braucht, nutzt die Originale.

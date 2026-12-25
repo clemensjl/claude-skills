@@ -94,6 +94,8 @@ Kurzcode = Instagram-Post `instagram.com/p/<code>/`. Reels sind Anlass, nicht Be
 | R87 | x.com/Linwzot/status/2136133549963010197 | Linwzot (X-Post) | Googles Design-Werkzeuge für KI (WD12: DESIGN.md-Format) |
 | R88 | x.com/lutzvis/status/2136171706389541152 | lutzvis (X-Post) | Zehn Verläufe als Bilder, nur beschrieben, nicht übernommen (WD35) |
 | R89 | x.com/maxinspo/status/2136424710351020410 | maxinspo (X-Post) | 14 Animations-Repos (`bibliotheken.md`, Abschnitt Animation; Video- und Exportwerkzeuge nicht aufgenommen) |
+| R90 | x.com/DailyAIObserver/status/2136245221700858315 | DailyAIObserver (X-Post) | UI-Bibliotheken (`bibliotheken.md`: React Bits; Motion Primitives, Cult UI, Animate UI und Aceternity nicht aufgenommen) |
+| R91 | x.com/maxinspo/status/2136057735317733417 | maxinspo (X-Post) | 10 Skills gegen KI-Look (keine neue Regel hier; Erkennungsmerkmale in Skill `design-unslop`) |
 
 Ausgewertet, ohne neue Regel: Ddi5_OkoiDa (Tastatur, Alt-Text; deckt A2/A8, Zahlen Clickbait), DezZ8h7AnWZ (Werbung für Apple-HIG-Skills). 21 Grenzfälle (Tool-Listen, Inspirationsseiten) nicht aufgenommen.
 

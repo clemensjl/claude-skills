@@ -4,7 +4,7 @@ Jede Gruppe durchgehen, jeden Fund mit ID und Ort notieren. Jede Zeile: **Merkma
 
 Spalte **Modus**: `L` nur Landing/Portfolio, `A` nur App/Dashboard, ohne Angabe beide.
 
-Herkunft: `[u]` unslop, `[t]` taste-skill, `[u+t]` beide.
+Herkunft: `[u]` unslop, `[t]` taste-skill, `[u+t]` beide, `[n]` Ergänzung nach no-slop-ui, `[d]` nach no-slop-design, `[a]` nach design-anti-slop (Herkunft in `README.md`).
 
 ## F: Fläche und Farbe
 
@@ -73,6 +73,7 @@ Herkunft: `[u]` unslop, `[t]` taste-skill, `[u+t]` beide.
 - **K12** Poetische Abschnittslabels ("Field notes", "Aus der Werkstatt", "Quietly trusted by") `L` `[t]`. Fix: funktionales Label ("Kundenstimmen") oder keins.
 - **K13** Generische Schrittlabels (Step 1, Stage 1, Phase 01) `[t]`. Fix: das Verb ist das Label ("Installieren", "Einrichten").
 - **K14** Doppelte CTA-Absicht ("Kontakt" plus "Lass uns reden" plus "Projekt starten") `L` `[t]`. Fix: ein Label je Absicht, überall gleich.
+- **K15** Überschrift, Unterzeile, Hülle oder Zähler, ohne die nichts verloren geht ("Alle 8" über acht sichtbaren Einträgen) `[n]`. Prüfung: probeweise entfernen. Er bleibt, wenn damit eine Unterscheidung ("2 von 8"), eine Anweisung, ein zugänglicher Name oder ein Rückweg fehlen würde. Fix: streichen.
 
 ## D: Daten und Inhalte
 
@@ -80,6 +81,8 @@ Herkunft: `[u]` unslop, `[t]` taste-skill, `[u+t]` beide.
 - **D2** Erfundene Präzision auf Marketingseiten (`92 %`, `4.1×`, `5.8 mm`) ohne Quelle `L` `[t]`. Fix: aus echten Daten oder weg.
 - **D3** Generische Namen und Marken (John Doe, Jane Doe, Max Mustermann, Acme, Nexus, SmartFlow, Cloudly) `[t]`. Suche: `John Doe|Jane Doe|Mustermann|Acme|Nexus|SmartFlow|Cloudly|Lorem`. Fix: realistische, ortsübliche Namen.
 - **D4** Generische Avatare (Ei-SVG, User-Icon im Kreis) als Personenbild `[t]`. Fix: glaubwürdiger Platzhalter oder Initialen.
+- **D5** Diagramm ohne Achsen, Einheit oder Zeitraum, das keine benennbare Frage beantwortet `[a]`. Prüfung: die Frage als einen Satz aufschreiben. Geht das nicht, ist es Füllung. Fix: Frage als Titel, Achsen und Zeitraum ergänzen, sonst im Bericht zum Streichen vorschlagen.
+- **D6** Kennzahlen ohne Bezugsgröße, gewählt, weil vier in eine Reihe passen, als Einstieg eines Screens, dessen Aufgabe eine Liste oder eine Bearbeitung ist `A` `[a+n]`. Prüfung: je Karte sagen, welche Entscheidung sie stützt und wann der Wert gut ist (Ziel, Vorzeitraum). Fix: Arbeitsinhalt nach oben, Zahlen ohne Antwort zum Streichen vorschlagen.
 
 ## B: Bauteile
 
@@ -98,6 +101,8 @@ Herkunft: `[u]` unslop, `[t]` taste-skill, `[u+t]` beide.
 - **B13** Logo-Wand mit Text-Wortmarken statt Logos oder mit Kategorielabel unter jedem Logo `L` `[t]`. Fix: echte SVG-Logos (Simple Icons) nur mit Erlaubnis bzw. echten Kunden, ohne Labels.
 - **B14** Fehlende Zustände: nur der Erfolgsfall gebaut, kein Hover, kein sichtbarer Fokus, kein Laden, Leer, Fehler `[u+t]`. Fix: alle Zustände in der Palette, Fokusring sichtbar.
 - **B15** Placeholder als Label in Formularen `[t]`. Fix: Label über dem Feld, Fehler darunter.
+- **B16** Karte in Karte, um einzelne Felder zu trennen `[n]`. Prüfung: jede verschachtelte Fläche braucht einen eigenen Geltungsbereich oder eine eigene Aktion. Fix: Abstand oder Trennlinie.
+- **B17** Farbiger Balken an der linken Kante von Karten, Zitaten oder Hinweisen als Schmuck `[d]`. Suche: `border-l-(2|4|8)\b|border-left:\s*[2-8]px`. Fix: entfernen, Hierarchie über Typo oder ein kleines Zeichen. Bleibt, wo die Farbe einen Zustand meldet.
 
 ## H: Hero und Landing (Modus L)
 
@@ -151,6 +156,7 @@ Herkunft: `[u]` unslop, `[t]` taste-skill, `[u+t]` beide.
 - **M9** `window.addEventListener('scroll'`, Scroll-Position in React-State `[t]`. Suche: `addEventListener\(\s*['"]scroll|setScroll|window\.scrollY`. Fix: `useScroll`, ScrollTrigger, IntersectionObserver oder CSS Scroll-driven Animations.
 - **M10** Eigener Mauszeiger `[t]`. Suche: `cursor:\s*url|cursor-none`. Fix: Systemcursor.
 - **M11** Mehrere Easing-Kurven und beliebige Dauern quer über den Screen `[u]`. Fix: eine Kurve, wenige Dauern (`tokens.md`).
+- **M12** Inhalt ist bis zum Skript oder Scrollen unsichtbar (`opacity: 0` als Ruhezustand, Einblenden auf jedem Abschnitt) `[d]`. Suche: `initial=\{\{\s*opacity:\s*0|whileInView|data-aos`. Prüfung: ganze Seite als Screenshot ohne vorher zu scrollen, einmal ohne JavaScript. Fix: sichtbar ausliefern, Bewegung nur obendrauf.
 
 ## X: Template-Look (nach dem Umbau prüfen)
 
@@ -161,6 +167,8 @@ Kein Slop im engeren Sinn, aber das, worauf ein bereinigter Screen zurückfällt
 - **X3** Hero-Visual ist eine leere Box oder ein beliebiges Bild. Fix: Produktvorschau oder Bild aus der Welt.
 - **X4** Inter plus `slate-900`, drei gleiche Karten, zentrierter Hero auf dunklem Mesh. Das ist der LLM-Default. Fix: die Richtung entscheiden lassen.
 - **X5** Derselbe Look wie das letzte Projekt (gleiche Palette, gleiche Serif, gleiches Layout). Fix: Palettenfamilie und Schrift wechseln.
+- **X6** Gegenreaktion als Kostüm: Monospace überall mit `[ ]` und `//` als Deko, riesige Ziffern mit Haarlinien und "Vol. 01", oder nur schwarze Rahmen mit harten Schatten, ohne dass Produkt oder Markt das verlangen `[d]`. Fix: die Richtung aus dem Produkt entscheiden lassen. Ein Entwicklerwerkzeug darf Mono, ein Verlag darf Serif.
+- **X7** Tabellen aus Bezeichnung und Wert als Gestaltungsmittel für die meisten Abschnitte einer Seite `L` `[d]`. Prüfung: Abschnitte zählen, die nur daraus bestehen; ab dem dritten ist es ein Befund. Fix: Tabelle nur für echte Daten (Preise, Zeiten, technische Angaben), sonst das Gemeinte zeigen.
 
 ---
 
