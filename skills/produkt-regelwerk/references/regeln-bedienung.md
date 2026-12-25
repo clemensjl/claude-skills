@@ -53,9 +53,9 @@ Quelle: R31, R06, R60 (Dauer Praxis).
 **Z10 (H) Antwort auf eine Aktion innerhalb von 400 ms** (Doherty-Schwelle), sonst Fortschritt zeigen (L1, Z2). Das Feedback selbst beginnt nach Z1 in 100 ms.
 Quelle: R32.
 
-**Z11 (M) Badges sind Zählung oder Status, nie beides.** Punkt = "etwas ist neu", Zahl = "wie viel"; Zahl ab 100 als "99+", damit die Form stabil bleibt. Badge sitzt fest an der oberen Ecke des Icons, das Icon verschiebt sich bei 1 oder 3 Ziffern nicht. Farbe hat eine Bedeutung (Rot = Handlung nötig, Grün = online) und wird nicht für Deko verwendet. Badge verschwindet, sobald der Nutzer die Ansicht öffnet (gilt für Neu-Hinweise; Mengenzähler wie am Warenkorb bleiben stehen, bis sich die Menge ändert). Steigt die Zahl, zählt sie hoch, statt kurz auf 0 zu springen. Nur Dinge mit Badge, die eine Entscheidung brauchen.
+**Z11 (M) Badges sind Zählung oder Status, nie beides.** Punkt = "etwas ist neu", Zahl = "wie viel"; Zahl ab 100 als "99+", damit die Form stabil bleibt. Badge sitzt fest an der oberen Ecke des Icons, das Icon verschiebt sich bei 1 oder 3 Ziffern nicht. Farbe hat eine Bedeutung (Rot = Handlung nötig, Grün = online) und wird nicht für Deko verwendet. Badge verschwindet, sobald der Nutzer die Ansicht öffnet (gilt für Neu-Hinweise; Mengenzähler wie am Warenkorb bleiben stehen, bis sich die Menge ändert). Steigt die Zahl, zählt sie hoch, statt kurz auf 0 zu springen. Nur Dinge mit Badge, die eine Entscheidung brauchen. Ein Status-Badge an Listenzeilen markiert die Abweichung vom Normalfall ("Verspätet"); der Normalfall steht als Text oder gar nicht. Trägt jede Zeile eines, hebt keines etwas hervor. Ausnahme: Es gibt keinen Normalfall oder der Screen dient dem Vergleich der Status (Board, Prüfliste); dann eine eigene Spalte, als Text mit ruhiger Markierung.
 Prüfen: Testfall 1, 9, 100, 250 ungelesen: Form und Icon-Position gleich? Ansicht öffnen, zurück: Neu-Badge weg? Zeigt ein Screen mehr als 3 Badges gleichzeitig, Befund.
-Quelle: R48.
+Quelle: R48, R92.
 
 ---
 
@@ -163,6 +163,10 @@ Quelle: APL §15, A11Y 1.4.4, BU Environment.
 Prüfen: Karte langsam knapp über die Hälfte ziehen und loslassen: verlässt sie den Bildschirm von selbst? Kurz und schnell flicken (unter der Hälfte): zählt es? Langsam bis etwa ein Drittel ziehen und loslassen: kehrt sie weich zurück? Beim Ziehen: ist ein Abstand zwischen Finger und Element (Verzögerung) zu sehen? Befund.
 Quelle: R59, R65, T8, M11 (Schwellen: T8 belegt, Hälfte Praxis).
 
+**T12 (M) Führt eine Listenzeile oder Karte zu genau einem Ziel, ist die ganze Fläche die Trefferfläche,** nicht nur ein kleiner "Ansehen"-Link am Rand. Web: ein echtes `<a>` um den Namen, per `::after { position: absolute; inset: 0 }` über die Zeile gestreckt (Zeile `position: relative`); Hover und Fokus zeigen sich an der ganzen Zeile, ein Chevron darf den Weg andeuten. Kein `onClick` auf `div` oder `tr` als einziger Weg (A2, N5). Ausnahmen: Hat die Zeile eigene Bedienelemente (Checkbox, Menü, Button), bleiben das getrennte Ziele, die über der gestreckten Fläche liegen (`position: relative; z-index: 1`) und nie im `<a>` stehen (HTML verbietet interaktive Inhalte darin). Müssen Werte markiert und kopiert werden (Datentabelle mit Nummern oder Adressen), wird nur die Namenszelle verlinkt, weil die gestreckte Fläche das Markieren verhindert.
+Prüfen: Auf eine leere Stelle der Zeile klicken: öffnet sich das Ziel? Mit Tab: ein Fokusschritt je Zeile plus je eigenem Bedienelement? Ist der Linkname der Name des Eintrags und nicht der ganze Zeileninhalt? Lässt sich Text markieren, den Nutzer kopieren wollen?
+Quelle: R92, HTML Living Standard (Inhaltsmodell von `a`), Inclusive Components "Cards" (gestrecktes Pseudo-Element und seine Grenze beim Markieren).
+
 ---
 
 ## N. Navigation und Entscheidungen
@@ -189,8 +193,8 @@ Quelle: APL §16 Familiarity, A11Y 3.2.3/3.2.4.
 **N7 (M) Onboarding: erster Erfolg ohne Umweg.** Kein Pflicht-Tutorial vor dem Kern; Touren höchstens 3 bis 5 Schritte, jederzeit überspringbar, nicht automatisch wiederholt, aber manuell wieder aufrufbar (RT3).
 Quelle: ON.
 
-**N8 (M) Gewohnte Muster vor eigenen (Jakob's Law).** Warenkorb oben rechts, Logo links führt zur Startseite, Suche mit Lupe, Einstellungen mit Zahnrad, Plattform-Navigation (Tab-Bar unten auf iOS, Zurück-Geste und Predictive Back auf Android). Abweichung nur mit Grund.
-Quelle: R32, APL §16 Familiarity.
+**N8 (M) Gewohnte Muster vor eigenen (Jakob's Law).** Warenkorb oben rechts, Logo links führt zur Startseite, Suche mit Lupe, Einstellungen mit Zahnrad, Plattform-Navigation (Tab-Bar unten auf iOS, Zurück-Geste und Predictive Back auf Android). Abweichung nur mit Grund. Vor dem Bauen eines üblichen Screens (Kasse, Einstellungen, Posteingang) denselben Screen in zwei bis drei ausgelieferten Produkten ansehen und übernehmen, was alle gleich lösen (etwa Gesamtbetrag direkt beim Bestell-Button, für Verbraucher ohnehin CV2). Verbreitung rechtfertigt nie ein Muster aus `verboten.md`.
+Quelle: R32, APL §16 Familiarity, R92.
 
 **N9 (M) Inhalte in Häppchen (Chunking):** lange Formulare in Abschnitte oder Schritte, Zahlen gruppiert (IBAN, Telefon, Kartennummer in Blöcken), Listen mit Zwischenüberschriften. Keine starre "höchstens 7 Menüpunkte"-Regel (Mythos, `mythen.md`).
 Quelle: R32, NNG.
@@ -203,13 +207,19 @@ Quelle: R65, N8.
 Prüfen: Muss der Nutzer in einem Flow einen Wert von einem früheren Screen abschreiben oder sich merken (Bestellnummer, Code, Regel)? Befund. Freitextfeld für eine Auswahl aus bekannter, kurzer Liste: Befund.
 Quelle: R70, NNG (Memory Recognition and Recall, Heuristik 6; nur der Grundsatz, Beispiele Praxis).
 
+**N12 (M) Höchstens ein Dialog zur Zeit.** Kein Modal öffnet ein weiteres Modal. Ein Teilschritt kommt in denselben Dialog (Auswahlfeld mit Vorschlägen und Chips, aufklappender Abschnitt, Schritt mit "Zurück") oder die Aufgabe bekommt eine eigene Seite. Ausnahmen: die Rückfrage, bevor beim Schließen Eingaben verloren gehen (Z5), und Dialoge des Systems (Dateiauswahl, Berechtigung, Zahlungsbestätigung). Popover, Menü oder Combobox im Dialog sind kein zweites Modal.
+Prüfen: Jeden Button im Dialog auslösen: Liegt danach ein zweites Overlay mit eigener Abdunklung darüber? Befund. Esc schließt immer nur die oberste Ebene.
+Quelle: R92, Apple HIG "Modality" (ein Modal schließen, bevor das nächste erscheint).
+
 ---
 
 ## L. Laden und gefühlte Geschwindigkeit
 
 **L1 (H) Inhalt lädt mit Skeleton in Inhaltsform, nicht mit zentralem Spinner.** Skeleton hat die Maße des echten Inhalts (kein Layout Shift): Zeilenzahl, Bildformat und Abstände entsprechen dem, was kommt, sodass beim Eintreffen nichts springt. Spinner nur für Aktionen (im Button) und unbestimmte Kurzvorgänge; ein einzelnes Modul fester Größe (Karte, Video) darf einen Spinner in seiner eigenen Fläche zeigen (W22). Skeleton gilt für Wartezeiten bis ca. 10 s; dauert es länger oder ist der Fortschritt messbar (Upload, Export, Import), zeigt ein Fortschrittsbalken Prozent bzw. Restzeit (FO17). Animation dezent: Shimmer von links nach rechts (Richtwert ca. 1,5 bis 2 s pro Durchlauf) oder dezentes Pulsieren, kein hektisches Blinken (Praxis); bei Reduced Motion statisch (M7).
 Prüfen: Netz drosseln, Screen öffnen: Spinner mitten im Inhalt (`ActivityIndicator`, `CircularProgressIndicator`, `<Spinner/>`) als einziger Ladezustand beim Laden einer ganzen Seite bzw. eines ganzen Screens ist ein Befund **H**; bei einem Teilbereich oder kurzer Wartezeit (ca. 2 bis 10 s, NN/g hält Spinner dort für passend) höchstens **M** oder Hinweis. Layout-Sprung beim Eintreffen der Daten: Befund. Netz so drosseln, dass das Laden länger als 10 s dauert: läuft das Skeleton weiter, ohne Fortschritt oder Hinweis? Befund (spätestens das Timeout aus E3 beendet es).
-Quelle: R01 (Skeleton), UDA 1, R24, BU States, R71, NNG Skeleton Screens 101 (unter 10 s, darüber Fortschrittsbalken; Animation Praxis, W22).
+Ein Ladevorgang zeigt einen Platzhalter, vom Start bis zum Inhalt: keine Folge aus Spinner, anders geformtem Skeleton und Inhalt, und nie den Empty State (E1) oder "0 Einträge", bevor die Antwort da ist (**H**, weil es etwas Falsches behauptet). Unabhängige Bereiche dürfen je ihren eigenen Platzhalter haben und einzeln eintreffen; bereits bekannte Daten bleiben stehen (L3).
+Prüfen: Netz drosseln, Screen neu laden und aufnehmen: Erscheinen nacheinander verschiedene Platzhalter oder kurz "Noch keine Einträge"? Befund. Im Code: Der Leerzweig prüft auch, dass das Laden beendet ist (`!isLoading && items.length === 0`), nicht nur die Länge.
+Quelle: R01 (Skeleton), UDA 1, R24, BU States, R71, NNG Skeleton Screens 101 (unter 10 s, darüber Fortschrittsbalken; Animation Praxis, W22), R92.
 
 **L2 (M) Unter ca. 200 ms nichts zeigen.** Inhalts-Ladeindikatoren (Skeleton, Spinner) erst nach Verzögerung oder mit Mindestdauer, damit nichts flackert. Gedrückt-Zustand und Sperre (Z1, Z2) kommen trotzdem sofort; nur der Spinner im Button darf verzögert erscheinen.
 Quelle: UDA 1.

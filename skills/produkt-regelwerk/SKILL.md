@@ -44,8 +44,8 @@ Bedienbarkeit gilt immer. Die übrigen Domänen kommen dazu, sobald der Auftrag 
 - FO5 K: Codes, PLZ, Telefon, Karten nie `type="number"`. FO7 H: richtige Tastatur und `autocomplete`. FO13 H: Eingaben überleben Fehler. FO17 H: Upload mit Dragover, echtem Fortschritt, Retry, Vorschau.
 
 **Touch, Navigation, Laden, Extremfälle**
-- T1 K: Trefferfläche 44 × 44 pt bzw. 48 dp (Untergrenze 24 × 24). T3/T4 H: Safe Areas, `dvh`/`svh` statt `100vh`.
-- N1 H: Genau eine dominante Hauptaktion pro Screen. N8 M: gewohnte Muster vor eigenen.
+- T1 K: Trefferfläche 44 × 44 pt bzw. 48 dp (Untergrenze 24 × 24). T3/T4 H: Safe Areas, `dvh`/`svh` statt `100vh`. T12 M: ganze Zeile klickbar, eigene Knöpfe getrennt.
+- N1 H: Genau eine dominante Hauptaktion pro Screen. N8 M: gewohnte Muster vor eigenen. N12 M: kein Modal im Modal.
 - L1 H: Skeleton statt zentralem Spinner, über ca. 10 s Fortschrittsbalken. E1/E2: Empty State und Fehlerzustand mit "Erneut versuchen" für jede Liste und jeden Abruf.
 
 **Barrierefreiheit und Motion**
@@ -172,4 +172,4 @@ Für Tiefe in einem Teilgebiet zusätzlich laden, falls installiert: `ux-details
 - `references/mythen.md`: Y1 bis Y22, Behauptungen, die nicht als Regel gelten
 - `references/bibliotheken.md`: freie UI- und Effekt-Bibliotheken und die Wahl des Animationswerkzeugs, mit Lizenz und Grenzen; lesen, bevor ein Baustein aus fremder Quelle übernommen wird
 - `references/design-quellen.md`: freie Icons, Schriften, Illustrationen und Werkzeuge mit Lizenz; lesen, bevor fremdes Material ins Produkt kommt
-- `references/quellen.md`: Skill-Kürzel, Posts R01 bis R91, Primärquellen
+- `references/quellen.md`: Skill-Kürzel, Posts R01 bis R92, Primärquellen
