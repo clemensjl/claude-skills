@@ -96,6 +96,7 @@ Kurzcode = Instagram-Post `instagram.com/p/<code>/`. Reels sind Anlass, nicht Be
 | R89 | x.com/maxinspo/status/2136424710351020410 | maxinspo (X-Post) | 14 Animations-Repos (`bibliotheken.md`, Abschnitt Animation; Video- und Exportwerkzeuge nicht aufgenommen) |
 | R90 | x.com/DailyAIObserver/status/2136245221700858315 | DailyAIObserver (X-Post) | UI-Bibliotheken (`bibliotheken.md`: React Bits; Motion Primitives, Cult UI, Animate UI und Aceternity nicht aufgenommen) |
 | R91 | x.com/maxinspo/status/2136057735317733417 | maxinspo (X-Post) | 10 Skills gegen KI-Look (keine neue Regel hier; Erkennungsmerkmale in Skill `design-unslop`) |
+| R92 | x.com/RoundtableSpace/status/2136276994354446766 | RoundtableSpace (X-Post, Video von @gkurttech) | 10 Korrekturen gegen KI-Look (neu T12, N12; ergänzt L1, N8, Z11; Skill `design-unslop` K12, K15) |
 
 Ausgewertet, ohne neue Regel: Ddi5_OkoiDa (Tastatur, Alt-Text; deckt A2/A8, Zahlen Clickbait), DezZ8h7AnWZ (Werbung für Apple-HIG-Skills). 21 Grenzfälle (Tool-Listen, Inspirationsseiten) nicht aufgenommen.
 

@@ -70,10 +70,10 @@ Herkunft: `[u]` unslop, `[t]` taste-skill, `[u+t]` beide, `[n]` Ergänzung nach 
 - **K9** Gedankenstrich als Stilmittel oder Trenner in sichtbarem Text `[t]`. Suche: `—|–` (auch `&mdash;|&ndash;`). Fix: Punkt, Komma, Doppelpunkt, Klammer; Bereiche mit Bindestrich.
 - **K10** KI-Kauderwelsch: schief klingende Wortspiele, unklare Bezüge, pseudo-poetische Mikro-Meta ("Die Liste bleibt mit Absicht kurz.") `[t]`. Prüfung: jeden sichtbaren String laut lesen. Fix: schlichter funktionaler Satz.
 - **K11** Gemischte Register auf einer Seite (Terminal-Mono, Prosa, Marketing-Punch nebeneinander) `L` `[t]`. Fix: ein Register.
-- **K12** Poetische Abschnittslabels ("Field notes", "Aus der Werkstatt", "Quietly trusted by") `L` `[t]`. Fix: funktionales Label ("Kundenstimmen") oder keins.
+- **K12** Poetische Abschnittslabels ("Field notes", "Aus der Werkstatt", "Quietly trusted by") `L` `[t]`, in Apps Slogans als Zeilen- oder Seitentitel ("Room to breathe" statt "Speicher", "Los geht's!" statt "Dateien hochladen"). Fix: funktionales Label ("Kundenstimmen", "Speicher") oder keins; Buttons nennen die Aktion.
 - **K13** Generische Schrittlabels (Step 1, Stage 1, Phase 01) `[t]`. Fix: das Verb ist das Label ("Installieren", "Einrichten").
 - **K14** Doppelte CTA-Absicht ("Kontakt" plus "Lass uns reden" plus "Projekt starten") `L` `[t]`. Fix: ein Label je Absicht, überall gleich.
-- **K15** Überschrift, Unterzeile, Hülle oder Zähler, ohne die nichts verloren geht ("Alle 8" über acht sichtbaren Einträgen) `[n]`. Prüfung: probeweise entfernen. Er bleibt, wenn damit eine Unterscheidung ("2 von 8"), eine Anweisung, ein zugänglicher Name oder ein Rückweg fehlen würde. Fix: streichen.
+- **K15** Überschrift, Unterzeile, Hülle oder Zähler, ohne die nichts verloren geht ("Alle 8" über acht sichtbaren Einträgen) `[n]`. Prüfung: probeweise entfernen. Er bleibt, wenn damit eine Unterscheidung ("2 von 8"), eine Anweisung, ein zugänglicher Name oder ein Rückweg fehlen würde. Fix: streichen. Gleiches gilt für Erklärzeilen unter Feldern und unter dem Button, die nur das Label oder die Buttonbeschriftung wiederholen ("Wähle das Konto, aus dem du exportieren willst"). Bleiben: Formatvorgaben, Folgen einer Aktion, Fristen und Rechtstexte.
 
 ## D: Daten und Inhalte
 

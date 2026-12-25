@@ -100,6 +100,8 @@ Am Screenshot abhaken:
 - [ ] Zitate höchstens drei Zeilen, Name plus Rolle `L`
 - [ ] Unverändert: URLs, Nav-Labels, Formularfeldnamen, Produktname, Rechts- und Consent-Texte (außer ausdrücklich beauftragt)
 
+- [ ] Letzter Durchgang, der nur streicht: Jedes Element kurz wegdenken (Begrüßung, Kennzahlenkarten, Filterchips, Zusatzangaben je Zeile). Fehlt niemandem etwas, fällt Text und Deko weg; Funktionen und Daten nicht eigenmächtig entfernen, sondern im Bericht vorschlagen `A`
+
 ## 5. Template-Test
 
 - [ ] Produktnamen gedanklich gegen den eines anderen Produkts tauschen. Passt der Screen noch, Richtung in Copy, Visual und Signatur härter durchziehen und erneut prüfen.
